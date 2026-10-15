@@ -150,6 +150,7 @@ export default function DesignEvolution() {
   const [isFullscreenPdf, setIsFullscreenPdf] = useState<boolean>(false);
   const carouselContainerRef = useRef<HTMLDivElement>(null);
   const thumbnailStripRef = useRef<HTMLDivElement>(null);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
 
   // Auto-advance carousel
   useEffect(() => {
@@ -172,6 +173,15 @@ export default function DesignEvolution() {
     }
   }, [currentSlideIdx]);
 
+  const closePdfViewer = useCallback(() => {
+    setPdfModalOpen(false);
+    setActivePdf(null);
+    setIsFullscreenPdf(false);
+    if (lastFocusedElementRef.current) {
+      lastFocusedElementRef.current.focus();
+    }
+  }, []);
+
   // Handle keyboard events for modal & carousel
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -179,8 +189,7 @@ export default function DesignEvolution() {
         if (isFullscreenPdf) {
           setIsFullscreenPdf(false);
         } else if (pdfModalOpen) {
-          setPdfModalOpen(false);
-          setActivePdf(null);
+          closePdfViewer();
         }
       } else if (!pdfModalOpen) {
         if (e.key === "ArrowLeft") {
@@ -192,9 +201,10 @@ export default function DesignEvolution() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [pdfModalOpen, isFullscreenPdf]);
+  }, [pdfModalOpen, isFullscreenPdf, closePdfViewer]);
 
   const openPdfViewer = (epoch: EvolutionEpoch) => {
+    lastFocusedElementRef.current = (document.activeElement as HTMLElement) || null;
     setActivePdf({
       url: epoch.pdfUrl,
       title: epoch.pdfTitle,
@@ -245,7 +255,7 @@ export default function DesignEvolution() {
                 key={epoch.year}
                 type="button"
                 onClick={() => openPdfViewer(epoch)}
-                className="group relative px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer bg-white/70 dark:bg-[#101422] border border-black/10 dark:border-[rgba(212,175,55,0.3)] hover:border-[#D4AF37] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] text-[#111318] dark:text-white"
+                className="group relative px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer bg-white/70 dark:bg-[#101422] border border-black/10 dark:border-[rgba(212,175,55,0.3)] hover:border-[#D4AF37] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] text-[#111318] dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               >
                 <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>{epoch.year} PDF Deck</span>
@@ -262,47 +272,48 @@ export default function DesignEvolution() {
             return (
               <div
                 key={epoch.year}
-                role="button"
-                tabIndex={0}
                 data-epoch-card={epoch.year}
                 onClick={() => setSelectedEpoch(epoch.year)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setSelectedEpoch(epoch.year);
-                  }
-                }}
                 className={`relative p-6 rounded-2xl transition-all duration-300 cursor-pointer border ${
                   isSelected
                     ? "bg-gradient-to-b from-white/90 to-white/70 dark:from-[#111628] dark:to-[#0A0D18] border-[#D4AF37] shadow-[0_8px_30px_rgba(212,175,55,0.22)] ring-1 ring-[#D4AF37]/50"
                     : "bg-white/50 dark:bg-[#0A0D16]/60 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 hover:bg-white/80 dark:hover:bg-[#0E1322]"
                 }`}
               >
-                {/* Year and Badge */}
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-2xl font-black text-[#0B0F19] dark:text-white tracking-tight">
-                      {epoch.year}
-                    </span>
-                    <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400">
-                      ({epoch.period})
+                {/* Epoch Selection Button */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedEpoch(epoch.year)}
+                  className="w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-xl cursor-pointer"
+                  aria-label={`Select ${epoch.year} Epoch: ${epoch.title}`}
+                  aria-pressed={isSelected}
+                >
+                  {/* Year and Badge */}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-2xl font-black text-[#0B0F19] dark:text-white tracking-tight">
+                        {epoch.year}
+                      </span>
+                      <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400">
+                        ({epoch.period})
+                      </span>
+                    </div>
+                    <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${
+                      isSelected
+                        ? "bg-[#D4AF37] text-black shadow-sm"
+                        : "bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
+                    }`}>
+                      {epoch.badge}
                     </span>
                   </div>
-                  <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${
-                    isSelected
-                      ? "bg-[#D4AF37] text-black shadow-sm"
-                      : "bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300"
-                  }`}>
-                    {epoch.badge}
-                  </span>
-                </div>
 
-                <h3 className="text-base font-bold text-[#0B0F19] dark:text-white mb-2 leading-snug">
-                  {epoch.title}
-                </h3>
-                <p className="text-xs text-[#555C68] dark:text-[#9BA1B0] line-clamp-2 leading-relaxed mb-4">
-                  {epoch.subtitle}
-                </p>
+                  <h3 className="text-base font-bold text-[#0B0F19] dark:text-white mb-2 leading-snug">
+                    {epoch.title}
+                  </h3>
+                  <p className="text-xs text-[#555C68] dark:text-[#9BA1B0] line-clamp-2 leading-relaxed mb-4">
+                    {epoch.subtitle}
+                  </p>
+                </button>
 
                 {/* Inspect Button with Glowing Trigger */}
                 <div className="pt-3 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
@@ -315,7 +326,8 @@ export default function DesignEvolution() {
                       e.stopPropagation();
                       openPdfViewer(epoch);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#B8941F] hover:text-black dark:text-[#F5BA42] dark:hover:text-black transition-all cursor-pointer shadow-[0_0_10px_rgba(212,175,55,0.15)] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#D4AF37]/15 hover:bg-[#D4AF37] text-[#B8941F] hover:text-black dark:text-[#F5BA42] dark:hover:text-black transition-all cursor-pointer shadow-[0_0_10px_rgba(212,175,55,0.15)] hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                    aria-label={`View ${epoch.year} PDF Deck`}
                   >
                     <span>View PDF</span>
                     <ArrowUpRight className="w-3 h-3" />
@@ -396,7 +408,7 @@ export default function DesignEvolution() {
                 <button
                   type="button"
                   onClick={() => openPdfViewer(activeEpochData)}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm tracking-wide text-black bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#AA7C11] shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_28px_rgba(212,175,55,0.6)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm tracking-wide text-black bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#AA7C11] shadow-[0_4px_20px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_28px_rgba(212,175,55,0.6)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Inspect {activeEpochData.year} PDF Deck</span>
@@ -406,7 +418,7 @@ export default function DesignEvolution() {
                   href={activeEpochData.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm tracking-wide text-[#0A0F1D] dark:text-[#E2E8F0] border border-black/15 dark:border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm tracking-wide text-[#0A0F1D] dark:text-[#E2E8F0] border border-black/15 dark:border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <span>Open Full PDF in New Tab</span>
                   <ExternalLink className="w-4 h-4" />
@@ -417,8 +429,17 @@ export default function DesignEvolution() {
             {/* Right Preview Card */}
             <div className="lg:col-span-5">
               <div 
+                role="button"
+                tabIndex={0}
                 onClick={() => openPdfViewer(activeEpochData)}
-                className="group relative rounded-2xl overflow-hidden bg-black/40 border border-[#D4AF37]/40 shadow-[0_15px_35px_rgba(0,0,0,0.3)] cursor-pointer transform hover:scale-[1.02] transition-all duration-300"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openPdfViewer(activeEpochData);
+                  }
+                }}
+                aria-label={`Preview and inspect ${activeEpochData.pdfTitle}`}
+                className="group relative rounded-2xl overflow-hidden bg-black/40 border border-[#D4AF37]/40 shadow-[0_15px_35px_rgba(0,0,0,0.3)] cursor-pointer transform hover:scale-[1.02] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               >
                 <div className="relative aspect-[16/10] w-full">
                   <Image
@@ -468,7 +489,7 @@ export default function DesignEvolution() {
               <button
                 type="button"
                 onClick={() => setIsPlayingCarousel(!isPlayingCarousel)}
-                className="p-2 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 title={isPlayingCarousel ? "Pause Carousel" : "Auto-Play Carousel"}
                 aria-label={isPlayingCarousel ? "Pause Carousel" : "Play Carousel"}
               >
@@ -478,7 +499,7 @@ export default function DesignEvolution() {
               <button
                 type="button"
                 onClick={() => setCurrentSlideIdx((prev) => (prev === 0 ? ARTWORK_SLIDES.length - 1 : prev - 1))}
-                className="p-2 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 title="Previous Slide"
                 aria-label="Previous Slide"
               >
@@ -488,7 +509,7 @@ export default function DesignEvolution() {
               <button
                 type="button"
                 onClick={() => setCurrentSlideIdx((prev) => (prev + 1) % ARTWORK_SLIDES.length)}
-                className="p-2 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-gray-600 dark:text-gray-300 hover:text-[#D4AF37] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 title="Next Slide"
                 aria-label="Next Slide"
               >
@@ -565,7 +586,7 @@ export default function DesignEvolution() {
                     const epochMatch = EPOCHS.find((e) => e.year === (currentSlide.year === "2020" ? "2020" : currentSlide.year === "2024" ? "2024" : "2026")) || EPOCHS[2];
                     openPdfViewer(epochMatch);
                   }}
-                  className="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-black bg-[#D4AF37] hover:bg-[#F3E5AB] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_2px_12px_rgba(212,175,55,0.3)]"
+                  className="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-black bg-[#D4AF37] hover:bg-[#F3E5AB] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-[0_2px_12px_rgba(212,175,55,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Inspect Verified Master PDF Deck</span>
@@ -575,7 +596,7 @@ export default function DesignEvolution() {
                   href="/Prashant_Senior_Product_Designer_Portfolio_26Pages.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#0A0F1D] dark:text-[#E2E8F0] border border-black/15 dark:border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-[#0A0F1D] dark:text-[#E2E8F0] border border-black/15 dark:border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <span>Download Complete 26-Page PDF (57 MB)</span>
                   <Download className="w-3.5 h-3.5" />
@@ -588,6 +609,8 @@ export default function DesignEvolution() {
           <div 
             ref={thumbnailStripRef}
             className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-[#D4AF37]/30"
+            role="region"
+            aria-label="Artwork thumbnail navigation"
           >
             {ARTWORK_SLIDES.map((slide, idx) => {
               const isActive = idx === currentSlideIdx;
@@ -599,13 +622,14 @@ export default function DesignEvolution() {
                     setCurrentSlideIdx(idx);
                     setIsPlayingCarousel(false);
                   }}
-                  className={`flex-shrink-0 relative w-16 h-12 rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer ${
+                  className={`flex-shrink-0 relative w-16 h-12 rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
                     isActive
                       ? "border-[#D4AF37] ring-2 ring-[#D4AF37]/50 scale-105"
                       : "border-black/10 dark:border-white/10 opacity-60 hover:opacity-100 hover:border-gray-400"
                   }`}
                   title={`${slide.id}. ${slide.title}`}
                   aria-label={`Jump to slide ${slide.id}: ${slide.title}`}
+                  aria-current={isActive ? "true" : undefined}
                 >
                   <Image
                     src={slide.path}
@@ -628,12 +652,12 @@ export default function DesignEvolution() {
         {pdfModalOpen && activePdf && (
           <div 
             className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xl"
-            onClick={() => {
-              setPdfModalOpen(false);
-              setActivePdf(null);
-            }}
+            onClick={closePdfViewer}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activePdf.title}
               initial={{ scale: 0.82, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.85, opacity: 0, y: 20 }}
@@ -647,16 +671,16 @@ export default function DesignEvolution() {
               }}
             >
               {/* Modal Top Telemetry Header */}
-              <div className="flex items-center justify-between px-5 py-3.5 bg-[#0D1220] border-b border-[#D4AF37]/30 text-white">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/60 flex items-center justify-center text-[#D4AF37] font-mono font-bold text-xs">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-[#0D1220] border-b border-[#D4AF37]/30 text-white gap-2">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="w-8 h-8 flex-shrink-0 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/60 flex items-center justify-center text-[#D4AF37] font-mono font-bold text-xs">
                     {activePdf.year}
                   </div>
-                  <div>
-                    <h4 className="text-sm sm:text-base font-extrabold text-white truncate max-w-[280px] sm:max-w-md">
+                  <div className="min-w-0">
+                    <h4 className="text-xs sm:text-base font-extrabold text-white truncate max-w-[140px] xs:max-w-[200px] sm:max-w-md">
                       {activePdf.title}
                     </h4>
-                    <span className="text-[11px] font-mono text-gray-400">
+                    <span className="text-[10px] sm:text-[11px] font-mono text-gray-400 block truncate">
                       Authentic PDF Archive • {activePdf.size}
                     </span>
                   </div>
@@ -681,11 +705,11 @@ export default function DesignEvolution() {
                 </div>
 
                 {/* Header Action Buttons */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
                   <a
                     href={activePdf.url}
                     download
-                    className="p-2 rounded-xl bg-white/10 hover:bg-[#D4AF37] hover:text-black text-white transition-colors"
+                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#D4AF37] hover:text-black text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     title="Download PDF"
                     aria-label="Download PDF File"
                   >
@@ -696,7 +720,7 @@ export default function DesignEvolution() {
                     href={activePdf.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-xl bg-white/10 hover:bg-[#D4AF37] hover:text-black text-white transition-colors"
+                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white/10 hover:bg-[#D4AF37] hover:text-black text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     title="Open Full Screen in New Tab"
                     aria-label="Open Full Screen in New Tab"
                   >
@@ -706,7 +730,7 @@ export default function DesignEvolution() {
                   <button
                     type="button"
                     onClick={() => setIsFullscreenPdf(!isFullscreenPdf)}
-                    className="hidden sm:flex p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                    className="hidden sm:flex p-2 min-w-[36px] min-h-[36px] items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     title={isFullscreenPdf ? "Exit Fullscreen" : "Toggle Fullscreen"}
                     aria-label="Toggle Fullscreen"
                   >
@@ -715,11 +739,8 @@ export default function DesignEvolution() {
 
                   <button
                     type="button"
-                    onClick={() => {
-                      setPdfModalOpen(false);
-                      setActivePdf(null);
-                    }}
-                    className="p-2 rounded-xl bg-white/10 hover:bg-red-500/80 text-white transition-colors cursor-pointer"
+                    onClick={closePdfViewer}
+                    className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-white/10 hover:bg-red-500/80 text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                     title="Close (Escape)"
                     aria-label="Close PDF Viewer"
                   >

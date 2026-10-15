@@ -436,9 +436,11 @@ export default function ClientWebsites() {
                 ref={videoRef}
                 src={selectedVideoCut === "app" ? "/videos/veronixx-app-preview.mp4" : "/videos/veronixx-client-showcase.mp4"}
                 poster={selectedVideoCut === "app" ? "/images/clients/veronixx/veronixx.png" : "/images/clients/veronixx/veronixx-web-banner.png"}
+                preload="metadata"
                 playsInline
                 loop
                 muted={isMuted}
+                aria-label={`Veronixx ${selectedVideoCut === "app" ? "Platform Application" : "Storefront Showcase"} Video Preview`}
                 onTimeUpdate={handleTimeUpdate}
                 onLoadedMetadata={handleLoadedMetadata}
                 onClick={togglePlay}

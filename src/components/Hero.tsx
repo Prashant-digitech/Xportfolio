@@ -27,10 +27,10 @@ export default function Hero({ profile }: HeroProps) {
   };
 
   const softwareIcons = [
-    { name: "Ps", color: "bg-[#001d3d] border-[#00f0ff] text-[#00f0ff]", style: "top-[15%] right-[5%]", delay: "0s" },
-    { name: "Ai", color: "bg-[#2c1a04] border-[#ff9f1c] text-[#ff9f1c]", style: "top-[45%] right-[-10px]", delay: "1.5s" },
-    { name: "Ae", color: "bg-[#1d003d] border-[#9d4edd] text-[#9d4edd]", style: "bottom-[20%] right-[5%]", delay: "0.8s" },
-    { name: "Pr", color: "bg-[#210029] border-[#ea00d9] text-[#ea00d9]", style: "bottom-[5%] left-[20%]", delay: "2.1s" },
+    { name: "Ps", color: "bg-[#001d3d]/90 backdrop-blur-md border border-[#00f0ff]/60 text-[#00f0ff] shadow-md", style: "top-[15%] right-[5%]", delay: "0s" },
+    { name: "Ai", color: "bg-[#2c1a04]/90 backdrop-blur-md border border-[#ff9f1c]/60 text-[#ff9f1c] shadow-md", style: "top-[45%] right-[-10px]", delay: "1.5s" },
+    { name: "Ae", color: "bg-[#1d003d]/90 backdrop-blur-md border border-[#9d4edd]/60 text-[#9d4edd] shadow-md", style: "bottom-[20%] right-[5%]", delay: "0.8s" },
+    { name: "Pr", color: "bg-[#210029]/90 backdrop-blur-md border border-[#ea00d9]/60 text-[#ea00d9] shadow-md", style: "bottom-[5%] left-[20%]", delay: "2.1s" },
   ];
 
   const stats = [
@@ -119,8 +119,7 @@ export default function Hero({ profile }: HeroProps) {
                 onClick={() => scrollToSection("work")}
                 className="px-6 py-3 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all duration-200 shadow-md cursor-pointer"
               >
-                <span>EXPLORE WORK</span>
-                <span className="text-[10px] font-mono opacity-80 font-bold">• VIEW SELECTED WORK</span>
+                <span>EXPLORE SELECTED WORK</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </button>
               <button
@@ -189,7 +188,7 @@ export default function Hero({ profile }: HeroProps) {
               ))}
 
               {/* Floating Figma Icon */}
-              <div className="absolute top-[5%] left-[5%] w-10 h-10 rounded-md border border-white/10 bg-[#0d0d0d] shadow-lg flex items-center justify-center animate-float" style={{ animationDelay: "2.5s" }}>
+              <div className="absolute top-[5%] left-[5%] w-10 h-10 rounded-md border border-white/20 bg-[#0d0d0d]/90 backdrop-blur-md shadow-lg flex items-center justify-center animate-float" style={{ animationDelay: "2.5s" }}>
                 <svg className="w-5 h-5" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M19 0C10.7157 0 4 6.71573 4 15C4 20.4069 6.86438 25.1423 11.2 27.8C6.86438 30.4577 4 35.1931 4 40.6C4 48.8843 10.7157 55.6 19 55.6C27.2843 55.6 34 48.8843 34 40.6C34 35.1931 31.1356 30.4577 26.8 27.8C31.1356 25.1423 34 20.4069 34 15C34 6.71573 27.2843 0 19 0Z" fill="url(#figma_grad)" />
                   <defs>
@@ -207,7 +206,7 @@ export default function Hero({ profile }: HeroProps) {
               {/* Floating Live Product Showcase Widget */}
               <div 
                 onClick={() => scrollToSection("work")}
-                className="absolute top-[70%] sm:top-[74%] right-[-15px] sm:right-[-25px] w-48 sm:w-56 p-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#0A0E17]/95 backdrop-blur-xl shadow-[0_15px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(0,245,160,0.2)] hover:border-[#00F5A0] hover:scale-105 transition-all duration-300 animate-float z-20 group/hud cursor-pointer" 
+                className="absolute top-[70%] sm:top-[74%] right-[-15px] sm:right-[-25px] w-48 sm:w-56 p-2.5 rounded-xl border border-[#D4AF37]/40 dark:border-[#D4AF37]/50 bg-white/95 dark:bg-[#0A0E17]/95 backdrop-blur-xl shadow-[0_15px_35px_rgba(0,0,0,0.35),0_0_20px_rgba(0,245,160,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(0,245,160,0.2)] hover:border-[#00F5A0] hover:scale-105 transition-all duration-300 animate-float z-20 group/hud cursor-pointer" 
                 style={{ animationDelay: "1s" }}
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-1.5 mb-1.5">
@@ -248,8 +247,9 @@ export default function Hero({ profile }: HeroProps) {
               {/* Card 1: Product Design */}
               <div 
                 onClick={() => scrollToSection("work")}
-                className="group p-6 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(0,229,255,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
               >
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#003882]/40 dark:via-[#00E5FF]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#00E5FF]/10 border border-blue-200 dark:border-[#00E5FF]/20 flex items-center justify-center text-[#003882] dark:text-[#00E5FF] group-hover:scale-110 transition-transform duration-300">
                     <Layers className="w-5 h-5" />
@@ -264,8 +264,9 @@ export default function Hero({ profile }: HeroProps) {
               {/* Card 2: AI Interfaces */}
               <div 
                 onClick={() => scrollToSection("lab")}
-                className="group p-6 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#5B21B6] dark:hover:border-[#9d4edd] shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#5B21B6] dark:hover:border-[#9D4EDD]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(157,78,221,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
               >
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B21B6]/40 dark:via-[#9D4EDD]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-[#9d4edd]/10 border border-purple-200 dark:border-[#9d4edd]/20 flex items-center justify-center text-[#5B21B6] dark:text-[#9d4edd] group-hover:scale-110 transition-transform duration-300">
                     <Film className="w-5 h-5" />
@@ -280,8 +281,9 @@ export default function Hero({ profile }: HeroProps) {
               {/* Card 3: Visual Identity */}
               <div 
                 onClick={() => scrollToSection("work")}
-                className="group p-6 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#8C6D0F] dark:hover:border-gold shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#8C6D0F] dark:hover:border-gold/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(212,175,55,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
               >
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#8C6D0F]/40 dark:via-gold/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#D4A017]/10 border border-amber-200 dark:border-[#D4A017]/20 flex items-center justify-center text-[#8C6D0F] dark:text-gold group-hover:scale-110 transition-transform duration-300">
                     <PenTool className="w-5 h-5" />

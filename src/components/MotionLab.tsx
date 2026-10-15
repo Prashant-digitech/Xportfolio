@@ -322,6 +322,7 @@ export default function MotionLab() {
                   ref={videoRef}
                   src={currentProject.videoUrl}
                   poster={currentProject.poster}
+                  preload="metadata"
                   muted={isMuted}
                   playsInline
                   loop
@@ -558,9 +559,11 @@ export default function MotionLab() {
                   <video
                     src={activeModalProject.videoUrl}
                     poster={activeModalProject.poster}
+                    preload="metadata"
                     controls
                     autoPlay
-                    aria-label={`${activeModalProject.title} — full video`}
+                    playsInline
+                    aria-label={`${activeModalProject.title} — full video playback`}
                     className="w-full h-full object-cover"
                   />
                 </div>

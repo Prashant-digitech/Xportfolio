@@ -5,8 +5,20 @@ import { MoveHorizontal, Eye, Compass } from "lucide-react";
 
 export default function BeforeAfter() {
   const [position, setPosition] = useState(50); // percentage (0-100)
+  const [containerWidth, setContainerWidth] = useState<number>(750);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
+
+  useEffect(() => {
+    const updateWidth = () => {
+      if (containerRef.current) {
+        setContainerWidth(containerRef.current.clientWidth);
+      }
+    };
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+    return () => window.removeEventListener("resize", updateWidth);
+  }, []);
 
   const handleMove = (clientX: number) => {
     if (!containerRef.current) return;
@@ -69,7 +81,7 @@ export default function BeforeAfter() {
           {/* Slider Container */}
           <div 
             ref={containerRef}
-            className="relative w-full max-w-[750px] aspect-[16/10] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#080808] select-none cursor-ew-resize"
+            className="relative w-full max-w-[750px] aspect-[16/10] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#080808] select-none cursor-ew-resize touch-none"
             onMouseDown={handleMouseDown}
             onTouchStart={handleMouseDown}
           >
@@ -106,8 +118,11 @@ export default function BeforeAfter() {
               className="absolute inset-0 h-full overflow-hidden p-8 flex flex-col justify-between bg-gradient-to-b from-[#050505] to-[#0d0d0d] text-white"
               style={{ width: `${position}%` }}
             >
-              {/* Inner wrapper matching parent width to prevent compression scaling */}
-              <div className="absolute inset-0 w-[750px] p-8 flex flex-col justify-between bg-gradient-to-b from-[#050505] to-[#0d0d0d] pointer-events-none">
+              {/* Inner wrapper matching measured parent width to prevent compression scaling across all viewports */}
+              <div 
+                className="absolute inset-0 p-8 flex flex-col justify-between bg-gradient-to-b from-[#050505] to-[#0d0d0d] pointer-events-none"
+                style={{ width: `${containerWidth}px` }}
+              >
                 <div className="flex justify-between items-center border-b border-gold/20 pb-3">
                   <div className="flex items-center space-x-1.5 text-gold">
                     <Eye className="w-4 h-4 animate-pulse" />
@@ -159,7 +174,7 @@ export default function BeforeAfter() {
 
             {/* DRAG HANDLE BAR */}
             <div 
-              className="absolute top-0 bottom-0 w-[2px] bg-gold dark:bg-[#FFCC4D] shadow-[0_0_10px_#D4A017] cursor-ew-resize flex items-center justify-center z-20"
+              className="absolute top-0 bottom-0 w-[2px] bg-gold dark:bg-[#FFCC4D] shadow-[0_0_10px_#D4A017] cursor-ew-resize flex items-center justify-center z-20 pointer-events-none"
               style={{ left: `${position}%` }}
             >
               <div 
@@ -169,6 +184,7 @@ export default function BeforeAfter() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-label="Before and after interface transformation comparison slider"
+                aria-valuetext={`${Math.round(position)}% High-Fidelity, ${100 - Math.round(position)}% Wireframe`}
                 onKeyDown={(e) => {
                   if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
                     e.preventDefault();
@@ -184,7 +200,7 @@ export default function BeforeAfter() {
                     setPosition(100);
                   }
                 }}
-                className="w-8 h-8 rounded-full bg-gold text-black border-2 border-white dark:border-[#050505] flex items-center justify-center shadow-lg transform -translate-x-1/2 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-gold text-black border-2 border-white dark:border-[#050505] flex items-center justify-center shadow-lg cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-[#D4AF37] pointer-events-auto"
                 onMouseDown={handleMouseDown}
                 onTouchStart={handleMouseDown}
               >

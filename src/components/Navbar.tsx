@@ -374,18 +374,18 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                   ? "bg-[#78350F] text-white dark:bg-[#F5C84B] dark:text-black border-[#78350F] dark:border-[#F5C84B] shadow-md"
                   : "bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] border-gray-300 dark:border-[#2A3441] hover:bg-gray-50 dark:hover:bg-[#111827] hover:border-[#003882] dark:hover:border-[#00E5FF]"
               }`}
-              title="Toggle Recruiter Mode"
-              aria-label="Toggle Recruiter Mode"
+              title={recruiterMode ? "Exit Recruiter View" : "Enable Recruiter View"}
+              aria-label={recruiterMode ? "Exit Recruiter View" : "Enable Recruiter View"}
               aria-pressed={recruiterMode}
             >
               <Briefcase className="w-3.5 h-3.5 text-[#003882] dark:text-[#00E5FF]" />
-              <span className="hidden xl:inline">{recruiterMode ? "Recruiter" : "Recruiter"}</span>
+              <span className="hidden xl:inline">{recruiterMode ? "Exit Recruiter" : "Recruiter View"}</span>
             </button>
 
             {/* 4. Intelligent Upload Engine Button */}
             <button
               onClick={onOpenUpload}
-              className="h-[38px] w-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] transition-all duration-200 cursor-pointer flex items-center justify-center shadow-sm"
+              className="h-[38px] w-[38px] min-w-[38px] min-h-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] transition-all duration-200 cursor-pointer flex items-center justify-center shadow-sm"
               title="Asset Intelligence Studio (Upload Anything — Ctrl+U)"
               aria-label="Upload Anything Engine"
             >
@@ -395,7 +395,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
             {/* 5. Settings Gear */}
             <button 
               onClick={() => setSettingsOpen(true)}
-              className="h-[38px] w-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:rotate-90 transition-all duration-300 flex items-center justify-center cursor-pointer shadow-sm"
+              className="h-[38px] w-[38px] min-w-[38px] min-h-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:rotate-90 transition-all duration-300 flex items-center justify-center cursor-pointer shadow-sm"
               title="Settings"
               aria-label="Settings"
             >
@@ -405,7 +405,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
             {/* 6. Avatar Profile */}
             <button 
               onClick={() => setAvatarOpen(!avatarOpen)}
-              className="h-[38px] w-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] flex items-center justify-center shadow-sm hover:border-[#003882] dark:hover:border-[#00E5FF] transition-all duration-300 cursor-pointer overflow-hidden relative"
+              className="h-[38px] w-[38px] min-w-[38px] min-h-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] flex items-center justify-center shadow-sm hover:border-[#003882] dark:hover:border-[#00E5FF] transition-all duration-300 cursor-pointer overflow-hidden relative"
               title="Profile"
               aria-label="Profile Avatar"
             >
@@ -602,9 +602,11 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                       ? "bg-[#78350F] text-white dark:bg-[#F5C84B] dark:text-black border-[#78350F] dark:border-[#F5C84B] shadow-md"
                       : "bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] border-gray-300 dark:border-[#2A3441]"
                   }`}
+                  aria-pressed={recruiterMode}
+                  aria-label={recruiterMode ? "Exit Recruiter View" : "Enable Recruiter View"}
                 >
                   <Briefcase className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
-                  <span>{recruiterMode ? "Recruiter Mode Active" : "Enable Recruiter Mode"}</span>
+                  <span>{recruiterMode ? "Exit Recruiter View" : "Recruiter View"}</span>
                 </button>
 
                 <button
@@ -617,15 +619,17 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                 <div className="flex space-x-4">
                   <button 
                     onClick={() => { setMobileMenuOpen(false); setSettingsOpen(true); }}
-                    className="p-3 bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#0A0F1D] dark:text-gray-300 shadow-sm cursor-pointer"
+                    className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#0A0F1D] dark:text-gray-300 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
                     title="Settings"
+                    aria-label="Settings"
                   >
                     <Settings className="w-6 h-6 text-[#003882] dark:text-[#00E5FF]" />
                   </button>
                   <button 
                     onClick={() => { setMobileMenuOpen(false); setAvatarOpen(true); }}
-                    className="p-3 bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#003882] dark:text-[#00E5FF] shadow-sm cursor-pointer"
+                    className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#003882] dark:text-[#00E5FF] shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
                     title="Profile"
+                    aria-label="Profile Avatar"
                   >
                     <User className="w-6 h-6" />
                   </button>

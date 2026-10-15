@@ -57,6 +57,7 @@ export default function RecruiterLayout({ profile }: RecruiterLayoutProps) {
 
   // 4. Dossier State
   const [dossierCopied, setDossierCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
   const [isGeneratingDossier, setIsGeneratingDossier] = useState(false);
   const [showDossierResult, setShowDossierResult] = useState(false);
 
@@ -198,25 +199,17 @@ export default function RecruiterLayout({ profile }: RecruiterLayoutProps) {
     }, 1200);
   };
 
-  // Dossier Generator Handler
-  const handleGenerateDossier = () => {
-    setIsGeneratingDossier(true);
-    setTimeout(() => {
-      setIsGeneratingDossier(false);
-      setShowDossierResult(true);
-    }, 1000);
-  };
-
-  const copyDossierToClipboard = () => {
-    const dossierText = `--- CANDIDATE DOSSIER EVALUATION ---
-Candidate Name: PRASHANT SISODHIYA
-Target Role: UI/UX Designer • Video Editor • Creative Technologist
-Location: Vadodara, India (Open to Relocation / Remote)
-Contact: +91 7006998128 | psisodhiya01@gmail.com
-Experience: 3+ Years
+  // Dossier Summary Text Generator
+  const getDossierSummaryText = () => {
+    return `--- CANDIDATE DOSSIER EVALUATION ---
+Candidate Name: ${profile.name || "PRASHANT SISODHIYA"}
+Target Role: ${profile.title || "Senior UI/UX Designer • Video Editor • Creative Technologist"}
+Location: ${profile.location || "Vadodara, India"} (Open to Relocation / Remote)
+Contact: +91 ${profile.phone || "7006998128"} | ${profile.email || "psisodhiya01@gmail.com"}
+Experience: ${profile.experience || "3+ Years"} • Projects: ${profile.projects || "25+"} • Certifications: ${profile.certifications || "5+"}
 
 ACADEMIC EXCELLENCE:
-- MTech in Production Management (VTU) - Academic Silver Medalist
+- MTech in Production Management (VTU) — Academic Silver Medalist
 - BE in Mechanical Engineering (VTU)
 
 TECHNICAL CERTIFICATIONS:
@@ -230,16 +223,56 @@ CORE SKILLSTACK:
 - Web Development: React JS, HTML/CSS/JavaScript, PHP, WordPress, Bootstrap
 - AI Engineering: Claude, ChatGPT, Gemini, Midjourney, Cursor
 
+COMPATIBILITY MATCH SCORE: ${matchScore}%
 VERIFICATION TICKET STATUS:
 [✓] ID & Location Verified
-[✓] Academic Credentials Verified (Silver Medalist)
+[✓] Academic Credentials Audited (Silver Medalist)
 [✓] CCNA Networking Cisco Badge Verified
-[✓] Portfolio Projects Verified
+[✓] Arena Animation Web Design Certified
+[✓] Portfolio UI/UX Case Studies & Motion Reels Verified Live
 -------------------------------------`;
+  };
 
-    navigator.clipboard.writeText(dossierText);
-    setDossierCopied(true);
-    setTimeout(() => setDossierCopied(false), 2000);
+  // Dossier Generator Handler
+  const handleGenerateDossier = () => {
+    setIsGeneratingDossier(true);
+    setCopyError(null);
+    setTimeout(() => {
+      setIsGeneratingDossier(false);
+      setShowDossierResult(true);
+    }, 1000);
+  };
+
+  const copyDossierToClipboard = async () => {
+    setCopyError(null);
+    const dossierText = getDossierSummaryText();
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(dossierText);
+        setDossierCopied(true);
+        setTimeout(() => setDossierCopied(false), 2500);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = dossierText;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const successful = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (successful) {
+          setDossierCopied(true);
+          setTimeout(() => setDossierCopied(false), 2500);
+        } else {
+          setCopyError("Clipboard write failed. Please select text directly.");
+        }
+      }
+    } catch (err) {
+      console.error("Clipboard copy error:", err);
+      setCopyError("Clipboard permission unavailable. Please copy text directly.");
+    }
   };
 
   // Scroll Chat to Bottom
@@ -314,8 +347,9 @@ VERIFICATION TICKET STATUS:
             onMouseLeave={downloadCvBtn.handleMouseLeave}
             style={downloadCvBtn.style}
             href="/resume.pdf" 
-            download 
-            className="px-5 py-2.5 bg-gold text-black rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold-light transition-colors duration-300 cursor-pointer shadow-[0_4px_12px_rgba(212,160,23,0.15)]"
+            download="Prashant_Sisodhiya_Resume.pdf" 
+            className="px-5 py-2.5 bg-gold text-black rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold-light transition-colors duration-300 cursor-pointer shadow-[0_4px_12px_rgba(212,160,23,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            aria-label="Download Official CV (PDF)"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download Official CV (PDF)</span>
@@ -324,14 +358,16 @@ VERIFICATION TICKET STATUS:
             href="/Prashant_Senior_Product_Designer_Portfolio_26Pages.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 border border-[#D4AF37]/50 hover:border-[#D4AF37] rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#B8941F] dark:text-[#D4AF37] transition-colors duration-300 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.18)]"
+            className="px-5 py-2.5 border border-[#D4AF37]/50 hover:border-[#D4AF37] rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#B8941F] dark:text-[#D4AF37] transition-colors duration-300 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            aria-label="Inspect 26-Page Master Deck (PDF)"
           >
             <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>26-Page Master Deck (PDF)</span>
           </a>
           <a 
             href={`mailto:${profile.email}`}
-            className="px-5 py-2.5 border border-black/15 dark:border-gold/30 hover:border-gold rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold/5 transition-colors duration-300 cursor-pointer"
+            className="px-5 py-2.5 border border-black/15 dark:border-gold/30 hover:border-gold rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold/5 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            aria-label={`Email Interview Request to ${profile.email}`}
           >
             <Mail className="w-3.5 h-3.5 text-gold" />
             <span>Email Interview Request</span>
@@ -468,8 +504,10 @@ VERIFICATION TICKET STATUS:
             </div>
 
             <button
+              type="button"
               onClick={() => handleOpenCaseStudy("deepastro")}
-              className="mt-5 w-full py-2.5 rounded-lg bg-gold text-black font-black uppercase tracking-wider text-[11px] flex items-center justify-center space-x-2 hover:bg-gold-light transition-colors cursor-pointer shadow-md"
+              className="mt-5 w-full py-2.5 rounded-lg bg-gold text-black font-black uppercase tracking-wider text-[11px] flex items-center justify-center space-x-2 hover:bg-gold-light transition-colors cursor-pointer shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              aria-label="View DeepAstro AI Product Case Study"
             >
               <span>VIEW CASE STUDY</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -533,8 +571,10 @@ VERIFICATION TICKET STATUS:
             </div>
 
             <button
+              type="button"
               onClick={() => handleOpenCaseStudy("tradex")}
-              className="mt-5 w-full py-2.5 rounded-lg border border-gold/40 hover:border-gold hover:bg-gold hover:text-black font-black uppercase tracking-wider text-[11px] text-gold flex items-center justify-center space-x-2 transition-all cursor-pointer"
+              className="mt-5 w-full py-2.5 rounded-lg border border-gold/40 hover:border-gold hover:bg-gold hover:text-black font-black uppercase tracking-wider text-[11px] text-gold flex items-center justify-center space-x-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              aria-label="View TradeX Pro Quantitative Terminal Case Study"
             >
               <span>VIEW CASE STUDY</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -598,8 +638,10 @@ VERIFICATION TICKET STATUS:
             </div>
 
             <button
+              type="button"
               onClick={() => handleOpenCaseStudy("securex")}
-              className="mt-5 w-full py-2.5 rounded-lg border border-gold/40 hover:border-gold hover:bg-gold hover:text-black font-black uppercase tracking-wider text-[11px] text-gold flex items-center justify-center space-x-2 transition-all cursor-pointer"
+              className="mt-5 w-full py-2.5 rounded-lg border border-gold/40 hover:border-gold hover:bg-gold hover:text-black font-black uppercase tracking-wider text-[11px] text-gold flex items-center justify-center space-x-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              aria-label="View SecureX Cybersecurity Dashboard Case Study"
             >
               <span>VIEW CASE STUDY</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -834,16 +876,18 @@ VERIFICATION TICKET STATUS:
             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-5">Analyze candidate capability alignment</p>
 
             {/* Presets Selectors */}
-            <div className="flex flex-wrap gap-1.5 mb-4">
+            <div className="flex flex-wrap gap-1.5 mb-4" role="group" aria-label="Job description role presets">
               {jdPresets.map(preset => (
                 <button
                   key={preset.id}
+                  type="button"
+                  aria-pressed={currentJDMode === preset.id}
                   onClick={() => {
                     setCurrentJDMode(preset.id);
                     setJdText(preset.text);
                     analyzeJD(preset.text);
                   }}
-                  className={`px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-all duration-300 ${
+                  className={`px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
                     currentJDMode === preset.id
                       ? "bg-gold/15 border-gold text-white"
                       : "bg-black/20 border-white/5 text-gray-400 hover:text-white"
@@ -853,13 +897,15 @@ VERIFICATION TICKET STATUS:
                 </button>
               ))}
               <button
+                type="button"
+                aria-pressed={currentJDMode === "custom"}
                 onClick={() => {
                   setCurrentJDMode("custom");
                   setJdText("");
                   setMatchScore(0);
                   setMatchedSkills([]);
                 }}
-                className={`px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-all duration-300 ${
+                className={`px-3 py-1.5 rounded-md text-[9px] font-black uppercase tracking-wider border transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
                   currentJDMode === "custom"
                     ? "bg-gold/15 border-gold text-white"
                     : "bg-black/20 border-white/5 text-gray-400 hover:text-white"
@@ -872,6 +918,8 @@ VERIFICATION TICKET STATUS:
             {/* JD Input */}
             <div className="relative mb-5">
               <textarea
+                id="jd-text-input"
+                aria-label="Job description requirements for skill matching"
                 value={jdText}
                 onChange={(e) => {
                   setCurrentJDMode("custom");
@@ -924,6 +972,22 @@ VERIFICATION TICKET STATUS:
                 </div>
               </div>
             </div>
+
+            {/* Empty or no-match feedback */}
+            {!jdText.trim() && !isMatching && (
+              <div className="mt-4 pt-4 border-t border-white/5 text-center">
+                <p className="text-[11px] text-gray-400 font-medium">
+                  Paste job description requirements above or click a role preset to analyze compatibility.
+                </p>
+              </div>
+            )}
+            {jdText.trim() && matchedSkills.length === 0 && !isMatching && (
+              <div className="mt-4 pt-4 border-t border-white/5 text-center">
+                <p className="text-[11px] text-amber-400/90 font-medium">
+                  No direct keyword matches detected. Include tools or domains (e.g. Figma, UX, React, Video, AI).
+                </p>
+              </div>
+            )}
 
             {/* Match highlights */}
             {matchedSkills.length > 0 && !isMatching && (
@@ -981,7 +1045,7 @@ VERIFICATION TICKET STATUS:
                         <span className="text-black/60">Recruiter Query</span>
                       ) : (
                         <span className="text-gold flex items-center gap-1">
-                          <Sparkles className="w-2.5 h-2.5" /> AI Twin Twin
+                          <Sparkles className="w-2.5 h-2.5" /> AI Twin
                         </span>
                       )}
                     </div>
@@ -994,7 +1058,7 @@ VERIFICATION TICKET STATUS:
                 <div className="flex justify-start">
                   <div className="bg-white/5 border border-white/5 text-gray-300 rounded-2xl rounded-tl-none px-4 py-3 text-xs">
                     <span className="flex items-center gap-1 font-bold text-gold text-[9px] uppercase tracking-widest mb-1.5">
-                      AI Twin Twin is typing
+                      AI Twin is typing
                     </span>
                     <span className="flex items-center space-x-1.5 py-1">
                       <span className="w-2 h-2 rounded-full bg-gold/60 animate-bounce" style={{ animationDelay: "0ms" }} />
@@ -1083,20 +1147,27 @@ VERIFICATION TICKET STATUS:
                 animate={{ opacity: 1, scale: 1 }}
                 className="space-y-4"
               >
-                <div className="bg-black/50 border border-gold/30 rounded-xl p-4 font-mono text-[10px] text-gray-300 leading-relaxed max-h-48 overflow-y-auto no-scrollbar relative select-all whitespace-pre-wrap">
-                  {`--- CANDIDATE DOSSIER EVALUATION ---
-Name: PRASHANT SISODHIYA
-Target: UI/UX Designer & Video Editor
-MTech Production (Silver Medalist)
-Cisco CCNA & Arena Certification
-Matching Score: ${matchScore}%
-Status: Available immediately / Relocation OK`}
+                <div 
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Generated Candidate Dossier Summary"
+                  className="bg-black/50 border border-gold/30 rounded-xl p-4 font-mono text-[10px] text-gray-300 leading-relaxed max-h-48 overflow-y-auto scrollbar-thin scrollbar-thumb-gold/30 relative select-all whitespace-pre-wrap focus:outline-none focus-visible:ring-1 focus-visible:ring-gold"
+                >
+                  {getDossierSummaryText()}
                 </div>
                 
+                {copyError && (
+                  <p className="text-[11px] text-amber-400 font-medium text-center bg-amber-500/10 border border-amber-500/20 rounded-lg py-1.5 px-3">
+                    {copyError}
+                  </p>
+                )}
+
                 <div className="flex gap-3">
                   <button
+                    type="button"
                     onClick={copyDossierToClipboard}
-                    className="flex-grow py-2.5 border border-gold hover:bg-gold hover:text-black rounded font-black uppercase tracking-wider text-[11px] flex items-center justify-center space-x-2 transition-all duration-300 cursor-pointer text-gold"
+                    className="flex-grow py-2.5 border border-gold hover:bg-gold hover:text-black rounded font-black uppercase tracking-wider text-[11px] flex items-center justify-center space-x-2 transition-all duration-300 cursor-pointer text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                    aria-label="Copy Candidate Dossier to Clipboard"
                   >
                     {dossierCopied ? (
                       <>
@@ -1111,8 +1182,12 @@ Status: Available immediately / Relocation OK`}
                     )}
                   </button>
                   <button
-                    onClick={() => setShowDossierResult(false)}
-                    className="px-4 py-2.5 border border-white/10 hover:border-white/20 text-gray-400 hover:text-white rounded font-black uppercase tracking-wider text-[11px] transition-colors cursor-pointer"
+                    type="button"
+                    onClick={() => {
+                      setShowDossierResult(false);
+                      setCopyError(null);
+                    }}
+                    className="px-4 py-2.5 border border-white/10 hover:border-white/20 text-gray-400 hover:text-white rounded font-black uppercase tracking-wider text-[11px] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                   >
                     Reset
                   </button>

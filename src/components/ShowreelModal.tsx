@@ -250,7 +250,8 @@ export default function ShowreelModal({
               controls
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
+              aria-label={`${currentReel.title} — 4K playback`}
               className="w-full h-full object-contain"
             >
               Your browser does not support high definition HTML5 video.

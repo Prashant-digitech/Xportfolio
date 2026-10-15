@@ -536,18 +536,47 @@ html.dark .adaptive-card {
 
 /* Accessible Focus States (WCAG 2.2 AA) */
 :focus-visible {
-  outline: 2px solid var(--gold) !important;
-  outline-offset: 3px !important;
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(0, 56, 130, 0.2) !important;
 }
 
-/* Prefers Reduced Motion System */
+html.dark :focus-visible {
+  outline: 2px solid var(--cyan) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.25) !important;
+}
+
+:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Targeted Prefers Reduced Motion System (WCAG 2.2 AA) */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float,
+  .animate-pulse-slow,
+  .animate-spin-slow,
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin,
+  .hero-halo,
+  [class*="animate-float"],
+  [class*="animate-spin-slow"],
+  [class*="animate-pulse-slow"] {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Retain smooth micro-transitions for interactive clarity */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 0.05s !important;
   }
 }
+
