@@ -79,6 +79,20 @@ export const SHOWREELS: ShowreelItem[] = [
     accent: "#EC4899",
   },
   {
+    id: "avatar-trailer",
+    title: "Avatar: Rise of the Dragon — 4K Movie Trailer",
+    subtitle: "Sci-Fi Fantasy Cinematic Mashup Teaser • 4K UHD",
+    category: "Movie Trailer",
+    duration: "00:30",
+    resolution: "HD / 4K Remaster (1920×1080)",
+    fps: "24 FPS",
+    software: ["Premiere Pro", "After Effects", "3D CGI Compositing", "Spatial Audio"],
+    description: "Epic sci-fi fantasy movie trailer mashup featuring cinematic 3D CGI compositing, volumetric Pandora atmosphere, dynamic helicopter tracking, Dragon creature animation, and Hollywood sound design.",
+    videoUrl: "/videos/avatar_trailer.mp4",
+    thumbnail: "/images/avatar_trailer_thumbnail.png",
+    accent: "#00F0FF",
+  },
+  {
     id: "vfx-showreel",
     title: "VFX & CGI Showreel 4K",
     subtitle: "Visual Effects Breakdown, Compositing & Digital Matte • 4K UHD",
@@ -263,7 +277,7 @@ export default function ShowreelModal({
                       }`}
                     >
                       <Film className="w-3 h-3" />
-                      <span>{reel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
+                      <span>{reel.title.replace("Avatar: Rise of the Dragon — 4K Movie Trailer", "Avatar Trailer").replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                       <span className="text-[9px] opacity-75">({reel.duration})</span>
                     </button>
                   );
@@ -318,7 +332,7 @@ export default function ShowreelModal({
                     }`}
                   >
                     <Film className="w-3.5 h-3.5 shrink-0" />
-                    <span>{reel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
+                    <span>{reel.title.replace("Avatar: Rise of the Dragon — 4K Movie Trailer", "Avatar Trailer").replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                   </button>
                 );
               })}
@@ -369,7 +383,7 @@ export default function ShowreelModal({
                     onClick={() => handleSelectReel(otherReel.id)}
                     className="text-xs font-bold text-[#D4AF37] hover:text-white underline underline-offset-4 cursor-pointer flex items-center space-x-1"
                   >
-                    <span>Play {otherReel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
+                    <span>Play {otherReel.title.replace("Avatar: Rise of the Dragon — 4K Movie Trailer", "Avatar Trailer").replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                     <Play className="w-3 h-3 fill-current ml-0.5" />
                   </button>
                 ))}

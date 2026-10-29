@@ -522,6 +522,19 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       year: "2026" 
     },
     { 
+      title: "Avatar: Rise of the Dragon — 4K Movie Trailer", 
+      category: "video", 
+      description: "Epic sci-fi action movie trailer mashup featuring cinematic 3D CGI compositing, volumetric Pandora atmosphere, dynamic helicopter tracking, Dragon creature animation, and Hollywood sound design.", 
+      img: "/images/avatar_trailer_thumbnail.png", 
+      caseStudy: "Launch Trailer", 
+      figmaUrl: "#work", 
+      statsBadge: "Sci-Fi 4K • Hollywood Trailer", 
+      videoUrl: "/videos/avatar_trailer.mp4", 
+      tags: ["Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio", "DaVinci Resolve"], 
+      role: "VFX Compositor · Trailer Editor", 
+      year: "2026" 
+    },
+    { 
       title: "VFX & CGI Showreel 4K", 
       category: "video", 
       description: "Comprehensive visual effects showreel detailing 3D camera tracking, green screen keying, particle simulations, atmospheric lighting, and digital matte painting composites.", 
@@ -573,6 +586,20 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       tags: ["Next.js", "Client App", "POS Billing", "Production"],
       role: "Product Walkthrough · Screen Capture",
       year: "2025"
+    },
+    { 
+      title: "Veronixx Grand Opening // Commercial Launch Video", 
+      category: "video", 
+      description: "Dynamic promotional launch video celebrating the grand opening of Veronixx retail store and digital commerce platform with energetic cuts and typography motion.", 
+      img: "/images/veronixx_grand_opening.png", 
+      caseStudy: "Watch Commercial", 
+      figmaUrl: "/case-studies/veronixx/index.html",
+      uxProjectId: "veronixx",
+      statsBadge: "Commercial Launch • Retail Client",
+      videoUrl: "/videos/veronixx_grand_opening.mp4",
+      tags: ["Premiere Pro", "After Effects", "Color Grading", "Commercial"],
+      role: "Commercial Director · Video Editor",
+      year: "2026"
     },
     { 
       title: "Executive Master Deck (26 Pages)", 

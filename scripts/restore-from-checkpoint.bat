@@ -13,6 +13,7 @@ echo  Local Backup:  C:\D drive\Projects\Xportfolio_Backups
 echo =====================================================================
 echo.
 echo Choose a restoration method:
+echo   [0] Restore to latest checkpoint (tag: checkpoint-pre-asset-sync)
 echo   [1] Restore from Git Tag (Clean hard reset to v1.0.0-restore-point)
 echo   [2] Restore from Git Branch (Switch to restore-point branch)
 echo   [3] Restore from Local Disk Backup (Copy verified files back)
@@ -20,7 +21,16 @@ echo   [4] Run Verification Check (npm run build)
 echo   [5] Exit
 echo.
 
-set /p choice="Enter option [1-5]: "
+set /p choice="Enter option [0-5]: "
+
+if "%choice%"=="0" (
+    echo.
+    echo [*] Fetching and resetting working tree to tag checkpoint-pre-asset-sync...
+    git reset --hard checkpoint-pre-asset-sync
+    echo [✓] Workspace successfully restored to checkpoint-pre-asset-sync!
+    pause
+    exit /b 0
+)
 
 if "%choice%"=="1" (
     echo.

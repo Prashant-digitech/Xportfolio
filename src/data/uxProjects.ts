@@ -138,6 +138,7 @@ export const uxProjectsList: UXProject[] = [
     featured: true,
     htmlCaseStudyUrl: "/case-studies/deepastro/index.html",
     htmlCaseStudyTitle: "DeepAstro Full Interactive Case Study Deck (10 Boards)",
+    pdfUrl: "/case-studies/deepastro/DeepAstro-UX-Case-Study.pdf",
     image: "/images/ux/deepastro-hero.jpg",
     gallery: [
       {

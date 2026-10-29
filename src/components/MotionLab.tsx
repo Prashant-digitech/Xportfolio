@@ -136,6 +136,19 @@ export default function MotionLab() {
       highlights: ["High-impact suspense sound design", "Hollywood-grade title typography motion", "Dramatic low-light contrast grading"],
     },
     {
+      id: "avatar-trailer",
+      title: "Avatar: Rise of the Dragon // 4K Movie Trailer",
+      category: "Sci-Fi Fantasy Teaser",
+      role: "VFX Compositor, Trailer Editor & Sound Designer",
+      tools: ["Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio", "DaVinci Resolve"],
+      duration: "00:30",
+      description: "Epic sci-fi fantasy movie trailer mashup featuring cinematic 3D CGI compositing, volumetric Pandora atmosphere, dynamic helicopter tracking, Dragon creature animation, and Hollywood sound design.",
+      poster: "/images/avatar_trailer_thumbnail.png",
+      videoUrl: "/videos/avatar_trailer.mp4",
+      statsBadge: "Sci-Fi 4K • Hollywood Trailer",
+      highlights: ["High-impact 3D camera tracking & CGI compositing", "Hollywood theatrical sound design & sub-bass drops", "Multi-pass water & aerial VFX integration"],
+    },
+    {
       id: "vfx-showreel",
       title: "VFX & CGI Showreel 4K",
       category: "Visual Effects & Compositing",
@@ -186,6 +199,19 @@ export default function MotionLab() {
       videoUrl: "/videos/veronixx-app-preview.mp4",
       statsBadge: "Full App Preview • Production Client",
       highlights: ["Live app e-commerce interface", "Automated GST thermal receipts", "Offline-first catalog indexing"],
+    },
+    {
+      id: "veronixx-grand-opening",
+      title: "Veronixx Grand Opening // Commercial Launch Video",
+      category: "Retail Brand Launch",
+      role: "Commercial Director & Video Editor",
+      tools: ["Premiere Pro", "After Effects", "Color Grading"],
+      duration: "00:10",
+      description: "Dynamic promotional launch video celebrating the grand opening of Veronixx retail store and digital commerce platform with energetic cuts and typography motion.",
+      poster: "/images/veronixx_grand_opening.png",
+      videoUrl: "/videos/veronixx_grand_opening.mp4",
+      statsBadge: "Commercial Launch • Retail Client",
+      highlights: ["High-energy commercial cut rhythm", "Branded typography animation", "Vibrant retail color grading"],
     },
   ];
 
@@ -249,6 +275,7 @@ export default function MotionLab() {
       proj.id === "travel-showreel" ||
       proj.id === "brand-showreel" ||
       proj.id === "witch-trailer" ||
+      proj.id === "avatar-trailer" ||
       proj.id === "vfx-showreel" ||
       proj.id === "video-showreel" ||
       proj.id === "graphics-showreel"

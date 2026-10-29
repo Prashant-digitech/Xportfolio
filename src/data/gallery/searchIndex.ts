@@ -97,10 +97,12 @@ export function buildSearchIndex(): SearchEntry[] {
     { id: "brand-showreel", title: "PRASOLAR Brand Commercial 4K", desc: "Futuristic clean energy & electric mobility commercial with 3D VFX motion tracking", tools: "Premiere Pro, After Effects, 3D Tracking" },
     { id: "travel-showreel", title: "Travel Showreel 4K", desc: "Atmospheric cinematic travel film with speed ramping and drone stabilization", tools: "Premiere, DaVinci Resolve" },
     { id: "witch-trailer", title: "Witch — 4K Dark Fantasy Movie Trailer", desc: "Cinematic dark fantasy trailer with suspense rhythm cuts, VFX compositing, and spatial audio", tools: "Premiere Pro, After Effects, VFX Compositing" },
+    { id: "avatar-trailer", title: "Avatar: Rise of the Dragon — 4K Movie Trailer", desc: "Sci-fi fantasy movie trailer mashup with 3D CGI compositing, volumetric Pandora atmosphere, and Hollywood sound design", tools: "Premiere Pro, After Effects, VFX Compositing, DaVinci" },
     { id: "vfx-showreel", title: "VFX & CGI Showreel 4K", desc: "Visual effects breakdown, 3D camera tracking, green screen keying, and digital matte composites", tools: "After Effects, Photoshop, CGI Tracking" },
     { id: "video-showreel", title: "Commercial Video Editing Showreel", desc: "High-energy commercial advertisement compilation with 140 BPM kinetic cuts", tools: "Premiere Pro, After Effects, Soundly" },
     { id: "graphics-showreel", title: "Motion Graphics & Brand Showreel", desc: "Multi-disciplinary graphic design and branding showreel with vector icon animation", tools: "Illustrator, Photoshop, After Effects" },
     { id: "veronixx-app-walkthrough", title: "Veronixx Storefront & POS // Full System Walkthrough", desc: "Complete live app and offline POS engine walkthrough", tools: "Next.js, Tailwind, ESC/POS" },
+    { id: "veronixx-grand-opening", title: "Veronixx Grand Opening // Commercial Launch Video", desc: "Dynamic promotional launch commercial celebrating the retail store and digital platform", tools: "Premiere Pro, After Effects, Color Grading" },
   ];
   motionItems.forEach((m) => {
     entries.push({
