@@ -52,3 +52,4 @@ public/docs/
 public/certifications/
 
 .vercel
+*.db

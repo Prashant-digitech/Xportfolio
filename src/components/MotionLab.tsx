@@ -128,12 +128,51 @@ export default function MotionLab() {
       category: "Dark Fantasy Teaser",
       role: "Trailer Direction & Sound Design",
       tools: ["Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio"],
-      duration: "00:35",
+      duration: "00:11",
       description: "Atmospheric dark fantasy cinematic teaser featuring suspense-driven rhythm cuts, high-impact sound design, dramatic color grading, and Hollywood-grade title motion sequence.",
-      poster: "/images/graphics/my-work/witch.png",
+      poster: "/images/witch_trailer_thumbnail.png",
       videoUrl: "/videos/witch_trailer.mp4",
       statsBadge: "4K Dark Fantasy • Sound Design",
       highlights: ["High-impact suspense sound design", "Hollywood-grade title typography motion", "Dramatic low-light contrast grading"],
+    },
+    {
+      id: "vfx-showreel",
+      title: "VFX & CGI Showreel 4K",
+      category: "Visual Effects & Compositing",
+      role: "VFX Compositor & 3D Artist",
+      tools: ["After Effects", "Photoshop", "CGI Motion Tracking", "Color Grading"],
+      duration: "01:40",
+      description: "Comprehensive visual effects showreel detailing 3D camera tracking, green screen keying, particle simulations, atmospheric lighting, and digital matte painting composites.",
+      poster: "/images/vfx_showreel_thumbnail.png",
+      videoUrl: "/videos/vfx_showreel.mp4",
+      statsBadge: "4K VFX • Compositing Breakdown",
+      highlights: ["3D space camera tracking", "Multi-pass matte painting composites", "Green screen keying & particle physics"],
+    },
+    {
+      id: "video-showreel",
+      title: "Commercial Video Editing Showreel",
+      category: "Commercial Editing & Motion",
+      role: "Lead Video Editor & Sound Designer",
+      tools: ["Premiere Pro", "After Effects", "Soundly", "DaVinci Resolve"],
+      duration: "01:00",
+      description: "High-energy commercial advertisement compilation featuring rhythmic 140 BPM pacing, custom glitch alpha transitions, kinetic typography, and sub-bass sound design.",
+      poster: "/images/video_showreel_thumbnail.png",
+      videoUrl: "/videos/video-showreel.mp4",
+      statsBadge: "Commercial • Kinetic Motion",
+      highlights: ["High-impact 140 BPM cut rate", "Custom glitch alpha transitions", "Sub-bass riser sound design"],
+    },
+    {
+      id: "graphics-showreel",
+      title: "Motion Graphics & Brand Showreel",
+      category: "Motion Graphics & Brand",
+      role: "Motion Designer & Brand Identity Lead",
+      tools: ["Illustrator", "Photoshop", "After Effects", "Cinema 4D"],
+      duration: "01:10",
+      description: "Multi-disciplinary graphic design and branding showreel featuring vector icon animation, corporate visual systems, dynamic packaging, and kinetic brand collateral.",
+      poster: "/images/graphics_showreel_thumbnail.jpg",
+      videoUrl: "/videos/graphics_showreel.mp4",
+      statsBadge: "Brand Identity • 4K Motion",
+      highlights: ["Vector brand icon motion", "Corporate identity systems", "High-res print & packaging animation"],
     },
     {
       id: "veronixx-app-walkthrough",
@@ -141,51 +180,12 @@ export default function MotionLab() {
       category: "Client Product Showcase",
       role: "Lead UI/UX Designer & Full-Stack Architect",
       tools: ["Next.js", "Tailwind CSS", "Figma", "ESC/POS", "Premiere Pro"],
-      duration: "02:15",
+      duration: "01:05",
       description: "Complete live application and offline POS engine walkthrough of Veronixx — showcasing real-time inventory synchronization, automated 18% & 28% GST thermal receipts, and modern retail catalog workflows.",
       poster: "/images/clients/veronixx/veronixx.png",
       videoUrl: "/videos/veronixx-app-preview.mp4",
       statsBadge: "Full App Preview • Production Client",
       highlights: ["Live app e-commerce interface", "Automated GST thermal receipts", "Offline-first catalog indexing"],
-    },
-    {
-      id: "corporate-pitch-film",
-      title: "Synthetix Enterprise // Executive Pitch Film & Deck",
-      category: "Corporate Narrative",
-      role: "Visual Storyteller & Motion Lead",
-      tools: ["After Effects", "Illustrator", "Premiere Pro"],
-      duration: "01:15",
-      description: "Executive narrative film blending corporate slide deck infographics, live-action footage, and vector icon animations for high-stakes investor pitch presentations.",
-      poster: "/images/showreel/corporate slide deck.png",
-      videoUrl: "/videos/video-showreel.mp4",
-      statsBadge: "Executive Pitch • Motion",
-      highlights: ["Motion infographic tracking", "Corporate brand color tokens", "Executive voiceover mastering"],
-    },
-    {
-      id: "vfx-photoshop-reel",
-      title: "Surreal Keyart & VFX Compositing Breakdown",
-      category: "VFX & Digital Matte",
-      role: "VFX Compositor & Matte Painter",
-      tools: ["Photoshop", "After Effects", "Camera Raw"],
-      duration: "01:45",
-      description: "Detailed motion breakdown of multi-exposure photo manipulations, theatrical movie posters, and high-frequency retouching passes.",
-      poster: "/images/showreel/photoshop-movie-poster.png",
-      videoUrl: "/videos/video-showreel-preview.mp4",
-      statsBadge: "VFX Reel • 21 Matte Artworks",
-      highlights: ["Multi-exposure layer composite", "Atmospheric particle lighting", "Theatrical title keyart typography"],
-    },
-    {
-      id: "fitness-promo",
-      title: "Apex Velocity // Fitness Brand Commercial",
-      category: "Commercial Ad",
-      role: "Editor & VFX Compositor",
-      tools: ["After Effects", "Premiere Pro", "Soundly"],
-      duration: "00:45",
-      description: "High-octane commercial film featuring rhythmic stutter cuts, bass-heavy sound synchronization, glitch overlays, and bold kinetic type graphics.",
-      poster: "/images/graphics/video showreel.png",
-      videoUrl: "/videos/video-showreel.mp4",
-      statsBadge: "High Energy • Glitch VFX",
-      highlights: ["High-impact 140 BPM cut rate", "Custom glitch alpha overlays", "Sub-bass riser sound design"],
     },
   ];
 
@@ -244,7 +244,15 @@ export default function MotionLab() {
   const closeModal = useCallback(() => setActiveModalProject(null), []);
 
   const handleOpenProjectModal = useCallback((proj: MotionProject) => {
-    if (proj.id === "portfolio-showreel" || proj.id === "travel-showreel" || proj.id === "brand-showreel" || proj.id === "witch-trailer") {
+    if (
+      proj.id === "portfolio-showreel" ||
+      proj.id === "travel-showreel" ||
+      proj.id === "brand-showreel" ||
+      proj.id === "witch-trailer" ||
+      proj.id === "vfx-showreel" ||
+      proj.id === "video-showreel" ||
+      proj.id === "graphics-showreel"
+    ) {
       setCinemaReelId(proj.id);
       setShowreelCinemaOpen(true);
     } else {

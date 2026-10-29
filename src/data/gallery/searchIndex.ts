@@ -93,14 +93,14 @@ export function buildSearchIndex(): SearchEntry[] {
 
   // 4. Motion / Video Projects
   const motionItems = [
-    { id: "showreel-4k", title: "Cinematic Video Showreel 4K", desc: "Flagship showreel with speed ramping and Rec.709 grading", tools: "Premiere, After Effects, DaVinci" },
+    { id: "portfolio-showreel", title: "Portfolio Showreel 4K", desc: "Flagship master showreel with speed ramping and Rec.709 grading", tools: "Premiere, After Effects, DaVinci" },
     { id: "brand-showreel", title: "PRASOLAR Brand Commercial 4K", desc: "Futuristic clean energy & electric mobility commercial with 3D VFX motion tracking", tools: "Premiere Pro, After Effects, 3D Tracking" },
+    { id: "travel-showreel", title: "Travel Showreel 4K", desc: "Atmospheric cinematic travel film with speed ramping and drone stabilization", tools: "Premiere, DaVinci Resolve" },
     { id: "witch-trailer", title: "Witch — 4K Dark Fantasy Movie Trailer", desc: "Cinematic dark fantasy trailer with suspense rhythm cuts, VFX compositing, and spatial audio", tools: "Premiere Pro, After Effects, VFX Compositing" },
+    { id: "vfx-showreel", title: "VFX & CGI Showreel 4K", desc: "Visual effects breakdown, 3D camera tracking, green screen keying, and digital matte composites", tools: "After Effects, Photoshop, CGI Tracking" },
+    { id: "video-showreel", title: "Commercial Video Editing Showreel", desc: "High-energy commercial advertisement compilation with 140 BPM kinetic cuts", tools: "Premiere Pro, After Effects, Soundly" },
+    { id: "graphics-showreel", title: "Motion Graphics & Brand Showreel", desc: "Multi-disciplinary graphic design and branding showreel with vector icon animation", tools: "Illustrator, Photoshop, After Effects" },
     { id: "veronixx-app-walkthrough", title: "Veronixx Storefront & POS // Full System Walkthrough", desc: "Complete live app and offline POS engine walkthrough", tools: "Next.js, Tailwind, ESC/POS" },
-    { id: "travel-cinematic", title: "Alpine Horizons // Travel Cinematic Film", desc: "Atmospheric travel portfolio captured across mountain ranges", tools: "Premiere, FilmConvert" },
-    { id: "fitness-promo", title: "Apex Athletic Performance Commercial", desc: "High-octane gym promo video with speed-ramped whip transitions", tools: "After Effects, Audition" },
-    { id: "product-ad-video", title: "Aura Luminescence // Product Video", desc: "Luxury product lighting commercial with cinematic motion", tools: "Premiere Pro" },
-    { id: "wedding-film", title: "Eternal Vows // Cinematic Wedding Film", desc: "Golden hour emotional wedding film with acoustic audio mastering", tools: "DaVinci Resolve" },
   ];
   motionItems.forEach((m) => {
     entries.push({

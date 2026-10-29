@@ -512,13 +512,52 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       title: "Witch — 4K Movie Trailer", 
       category: "video", 
       description: "Atmospheric dark fantasy cinematic teaser featuring suspense-driven rhythm cuts, high-impact sound design, dramatic color grading, and Hollywood-grade title motion sequence.", 
-      img: "/images/graphics/my-work/witch.png", 
+      img: "/images/witch_trailer_thumbnail.png", 
       caseStudy: "Launch Trailer", 
       figmaUrl: "#work", 
       statsBadge: "4K Dark Fantasy • Sound Design", 
       videoUrl: "/videos/witch_trailer.mp4", 
       tags: ["Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio"], 
       role: "Trailer Direction · Sound Design", 
+      year: "2026" 
+    },
+    { 
+      title: "VFX & CGI Showreel 4K", 
+      category: "video", 
+      description: "Comprehensive visual effects showreel detailing 3D camera tracking, green screen keying, particle simulations, atmospheric lighting, and digital matte painting composites.", 
+      img: "/images/vfx_showreel_thumbnail.png", 
+      caseStudy: "Launch VFX Reel", 
+      figmaUrl: "#work", 
+      statsBadge: "4K VFX • Compositing Breakdown", 
+      videoUrl: "/videos/vfx_showreel.mp4", 
+      tags: ["After Effects", "Photoshop", "CGI Tracking", "Matte Painting"], 
+      role: "VFX Compositing · 3D Tracking", 
+      year: "2026" 
+    },
+    { 
+      title: "Commercial Video Showreel", 
+      category: "video", 
+      description: "High-energy commercial advertisement compilation featuring rhythmic 140 BPM pacing, custom glitch alpha transitions, kinetic typography, and sub-bass sound design.", 
+      img: "/images/video_showreel_thumbnail.png", 
+      caseStudy: "Launch Commercial Reel", 
+      figmaUrl: "#work", 
+      statsBadge: "Commercial • Kinetic Motion", 
+      videoUrl: "/videos/video-showreel.mp4", 
+      tags: ["Premiere Pro", "After Effects", "Soundly", "DaVinci Resolve"], 
+      role: "Commercial Editing · Sound Design", 
+      year: "2026" 
+    },
+    { 
+      title: "Motion Graphics & Brand Showreel", 
+      category: "video", 
+      description: "Multi-disciplinary graphic design and branding showreel featuring vector icon animation, corporate visual systems, dynamic packaging, and kinetic brand collateral.", 
+      img: "/images/graphics_showreel_thumbnail.jpg", 
+      caseStudy: "Launch Motion Reel", 
+      figmaUrl: "#work", 
+      statsBadge: "Brand Identity • 4K Motion", 
+      videoUrl: "/videos/graphics_showreel.mp4", 
+      tags: ["Illustrator", "Photoshop", "After Effects", "Cinema 4D"], 
+      role: "Motion Design · Brand Identity", 
       year: "2026" 
     },
     { 
@@ -533,45 +572,6 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       videoUrl: "/videos/veronixx-app-preview.mp4",
       tags: ["Next.js", "Client App", "POS Billing", "Production"],
       role: "Product Walkthrough · Screen Capture",
-      year: "2025"
-    },
-    { 
-      title: "Fitness Commercial Promo", 
-      category: "video", 
-      description: "High-energy commercial advertisement with synchronized sound design, rapid visual pacing, and kinetic transitions.", 
-      img: "/images/graphics/video showreel.png", 
-      caseStudy: "Watch Video", 
-      figmaUrl: "#work",
-      statsBadge: "High Energy • Speed Ramping",
-      videoUrl: "/videos/video-showreel-preview.mp4",
-      tags: ["Commercial", "After Effects", "Rhythm Cut", "Sound FX"],
-      role: "Commercial Video · Sound Design",
-      year: "2025"
-    },
-    { 
-      title: "Product 3D Advertisement & Deck", 
-      category: "video", 
-      description: "Commercial showcase for corporate slide decks and hardware integrating motion typography overlays, detailed macros, and 3D space tracking.", 
-      img: "/images/showreel/corporate slide deck.png", 
-      caseStudy: "Watch Video", 
-      figmaUrl: "#work",
-      statsBadge: "Motion Typography • 3D Tracking",
-      videoUrl: "/videos/video-showreel.mp4",
-      tags: ["Product Ad", "Corporate Deck", "Commercial", "Kinetic Typography"],
-      role: "3D Motion · Kinetic Typography",
-      year: "2025"
-    },
-    { 
-      title: "Luxury Wedding Highlights", 
-      category: "video", 
-      description: "Luxurious wedding highlight reel with emotional music synchronization, warm cinematic color tones, and film transitions.", 
-      img: "/images/showreel/travel cinematic video thumbnail.png", 
-      caseStudy: "Watch Video", 
-      figmaUrl: "#work",
-      statsBadge: "Emotional Narrative • Film Look",
-      videoUrl: "/videos/video-showreel.mp4",
-      tags: ["Wedding Film", "Storytelling", "Color LUTs", "Cinematic Audio"],
-      role: "Cinematic Storytelling · Video Editing",
       year: "2025"
     },
     { 
@@ -836,12 +836,18 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                 
                 const cinemaBadge = 
                   p.title.toLowerCase().includes("witch") ? "4K TEASER" :
+                  p.title.toLowerCase().includes("vfx") ? "4K VFX REEL" :
+                  p.title.toLowerCase().includes("commercial") ? "COMMERCIAL REEL" :
+                  p.title.toLowerCase().includes("graphics") ? "MOTION GRAPHICS" :
                   p.title.toLowerCase().includes("brand") ? "4K BRAND FILM" :
                   p.title.toLowerCase().includes("travel") ? "4K CINEMA" :
                   p.title.toLowerCase().includes("veronixx") ? "PRODUCTION APP" : "4K MASTER";
 
                 const videoCta = 
                   p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer") ? "PLAY 4K TRAILER →" :
+                  p.title.toLowerCase().includes("vfx") ? "PLAY VFX REEL →" :
+                  p.title.toLowerCase().includes("commercial") ? "PLAY COMMERCIAL REEL →" :
+                  p.title.toLowerCase().includes("graphics") ? "PLAY MOTION REEL →" :
                   p.title.toLowerCase().includes("brand") ? "PLAY BRAND FILM →" :
                   p.title.toLowerCase().includes("travel") ? "PLAY TRAVEL FILM →" :
                   p.title.toLowerCase().includes("veronixx") ? "WATCH APP WALKTHROUGH →" :
@@ -897,13 +903,22 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                             if (p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer")) {
                               setSelectedShowreelId("witch-trailer");
                               setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("vfx")) {
+                              setSelectedShowreelId("vfx-showreel");
+                              setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("commercial") || (p.title.toLowerCase().includes("video") && p.title.toLowerCase().includes("showreel"))) {
+                              setSelectedShowreelId("video-showreel");
+                              setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("graphics")) {
+                              setSelectedShowreelId("graphics-showreel");
+                              setShowreelModalOpen(true);
                             } else if (p.title.toLowerCase().includes("brand")) {
                               setSelectedShowreelId("brand-showreel");
                               setShowreelModalOpen(true);
                             } else if (p.title.toLowerCase().includes("travel")) {
                               setSelectedShowreelId("travel-showreel");
                               setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("portfolio") || p.title.toLowerCase().includes("showreel")) {
+                            } else if (p.title.toLowerCase().includes("portfolio")) {
                               setSelectedShowreelId("portfolio-showreel");
                               setShowreelModalOpen(true);
                             } else if (p.videoUrl) {
@@ -973,13 +988,22 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                             if (p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer")) {
                               setSelectedShowreelId("witch-trailer");
                               setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("vfx")) {
+                              setSelectedShowreelId("vfx-showreel");
+                              setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("commercial") || (p.title.toLowerCase().includes("video") && p.title.toLowerCase().includes("showreel"))) {
+                              setSelectedShowreelId("video-showreel");
+                              setShowreelModalOpen(true);
+                            } else if (p.title.toLowerCase().includes("graphics")) {
+                              setSelectedShowreelId("graphics-showreel");
+                              setShowreelModalOpen(true);
                             } else if (p.title.toLowerCase().includes("brand")) {
                               setSelectedShowreelId("brand-showreel");
                               setShowreelModalOpen(true);
                             } else if (p.title.toLowerCase().includes("travel")) {
                               setSelectedShowreelId("travel-showreel");
                               setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("portfolio") || p.title.toLowerCase().includes("showreel")) {
+                            } else if (p.title.toLowerCase().includes("portfolio")) {
                               setSelectedShowreelId("portfolio-showreel");
                               setShowreelModalOpen(true);
                             } else {

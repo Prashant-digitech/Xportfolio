@@ -69,14 +69,56 @@ export const SHOWREELS: ShowreelItem[] = [
     title: "Witch — 4K Movie Trailer",
     subtitle: "Cinematic Dark Fantasy Teaser • 4K UHD",
     category: "Movie Trailer",
-    duration: "00:35",
+    duration: "00:11",
+    resolution: "4K UHD (3840×2160)",
+    fps: "30 FPS",
+    software: ["Adobe Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio"],
+    description: "Atmospheric dark fantasy cinematic teaser with suspense-driven rhythm cuts, high-impact sound design, dramatic color grading, and Hollywood-grade title motion sequence.",
+    videoUrl: "/videos/witch_trailer.mp4",
+    thumbnail: "/images/witch_trailer_thumbnail.png",
+    accent: "#EC4899",
+  },
+  {
+    id: "vfx-showreel",
+    title: "VFX & CGI Showreel 4K",
+    subtitle: "Visual Effects Breakdown, Compositing & Digital Matte • 4K UHD",
+    category: "Visual Effects",
+    duration: "01:40",
     resolution: "4K UHD (3840×2160)",
     fps: "24 FPS",
-    software: ["Adobe Premiere Pro", "After Effects", "VFX Compositing", "Spatial Audio"],
-    description: "Atmospheric dark fantasy cinematic trailer with suspense-driven rhythm cuts, high-impact sound design, dramatic color grading, and Hollywood-grade title motion sequence.",
-    videoUrl: "/videos/witch_trailer.mp4",
-    thumbnail: "/images/graphics/my-work/witch.png",
-    accent: "#EC4899",
+    software: ["After Effects", "Photoshop", "CGI Motion Tracking", "Color Grading"],
+    description: "Comprehensive visual effects showreel detailing 3D camera tracking, green screen keying, particle simulations, atmospheric lighting, and digital matte painting composites.",
+    videoUrl: "/videos/vfx_showreel.mp4",
+    thumbnail: "/images/vfx_showreel_thumbnail.png",
+    accent: "#8B5CF6",
+  },
+  {
+    id: "video-showreel",
+    title: "Commercial Video Showreel",
+    subtitle: "Commercial Direction & Kinetic Motion • 4K UHD",
+    category: "Commercial Reel",
+    duration: "01:00",
+    resolution: "4K UHD (3840×2160)",
+    fps: "24 FPS",
+    software: ["Adobe Premiere Pro", "After Effects", "Soundly", "DaVinci Resolve"],
+    description: "High-energy commercial advertisement compilation featuring rhythmic 140 BPM pacing, custom glitch alpha transitions, kinetic typography, and sub-bass sound design.",
+    videoUrl: "/videos/video-showreel.mp4",
+    thumbnail: "/images/video_showreel_thumbnail.png",
+    accent: "#00E5FF",
+  },
+  {
+    id: "graphics-showreel",
+    title: "Graphics Portfolio Showreel",
+    subtitle: "Motion Graphics & Brand Identity • 4K UHD",
+    category: "Motion Graphics",
+    duration: "01:10",
+    resolution: "4K UHD (3840×2160)",
+    fps: "24 FPS",
+    software: ["Illustrator", "Photoshop", "After Effects", "Cinema 4D"],
+    description: "Multi-disciplinary graphic design and branding showreel featuring vector icon animation, corporate visual systems, dynamic packaging, and kinetic brand collateral.",
+    videoUrl: "/videos/graphics_showreel.mp4",
+    thumbnail: "/images/graphics_showreel_thumbnail.jpg",
+    accent: "#F59E0B",
   },
 ];
 
@@ -206,7 +248,7 @@ export default function ShowreelModal({
             {/* Reel Quick-Switcher & Close Button */}
             <div className="flex items-center space-x-2 shrink-0 ml-2">
               {/* Showreel Switcher Pills (Header) */}
-              <div className="hidden md:flex items-center p-1 rounded-lg bg-black/60 border border-white/10 space-x-1">
+              <div className="hidden lg:flex items-center p-1 rounded-lg bg-black/60 border border-white/10 space-x-1 overflow-x-auto max-w-[650px]">
                 {SHOWREELS.map((reel) => {
                   const isActive = reel.id === currentReel.id;
                   return (
@@ -214,14 +256,14 @@ export default function ShowreelModal({
                       key={reel.id}
                       data-reel-id={reel.id}
                       onClick={() => handleSelectReel(reel.id)}
-                      className={`px-3 py-1 rounded text-[11px] font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer flex items-center space-x-1.5 ${
+                      className={`shrink-0 px-2.5 py-1 rounded text-[11px] font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer flex items-center space-x-1.5 ${
                         isActive
                           ? "bg-[#D4AF37] text-black shadow-[0_0_12px_rgba(212,160,23,0.4)]"
                           : "text-gray-400 hover:text-white hover:bg-white/5"
                       }`}
                     >
                       <Film className="w-3 h-3" />
-                      <span>{reel.title.replace(" Showreel", "")}</span>
+                      <span>{reel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                       <span className="text-[9px] opacity-75">({reel.duration})</span>
                     </button>
                   );
@@ -261,7 +303,7 @@ export default function ShowreelModal({
           {/* Bottom Controls & Info Bar */}
           <div className="p-4 sm:p-6 bg-[#0e0e0e] border-t border-white/10 overflow-y-auto space-y-4">
             {/* Mobile Reel Selector (visible on small screens) */}
-            <div className="flex md:hidden items-center justify-center p-1 rounded-xl bg-black border border-white/10 gap-1 w-full">
+            <div className="flex lg:hidden items-center p-1 rounded-xl bg-black border border-white/10 gap-1 w-full overflow-x-auto">
               {SHOWREELS.map((reel) => {
                 const isActive = reel.id === currentReel.id;
                 return (
@@ -269,14 +311,14 @@ export default function ShowreelModal({
                     key={reel.id}
                     data-reel-id={reel.id}
                     onClick={() => handleSelectReel(reel.id)}
-                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center space-x-1.5 ${
+                    className={`shrink-0 py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center space-x-1.5 whitespace-nowrap ${
                       isActive
                         ? "bg-[#D4AF37] text-black font-black shadow-md"
                         : "text-gray-400 hover:text-white"
                     }`}
                   >
                     <Film className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{reel.title.replace(" Showreel", "")}</span>
+                    <span>{reel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                   </button>
                 );
               })}
@@ -315,19 +357,19 @@ export default function ShowreelModal({
             </div>
 
             {/* Switch to Other Reel Callout */}
-            <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
+            <div className="pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
               <span className="hidden sm:inline">
                 💡 Tip: Press <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px] text-white">ESC</kbd> or click outside to close anytime.
               </span>
-              <div className="flex items-center space-x-2 ml-auto">
+              <div className="flex flex-wrap items-center gap-3 ml-auto">
                 <span className="text-[11px] text-gray-400">Up Next:</span>
-                {SHOWREELS.filter((r) => r.id !== currentReel.id).map((otherReel) => (
+                {SHOWREELS.filter((r) => r.id !== currentReel.id).slice(0, 2).map((otherReel) => (
                   <button
                     key={otherReel.id}
                     onClick={() => handleSelectReel(otherReel.id)}
                     className="text-xs font-bold text-[#D4AF37] hover:text-white underline underline-offset-4 cursor-pointer flex items-center space-x-1"
                   >
-                    <span>Play {otherReel.title}</span>
+                    <span>Play {otherReel.title.replace(" Showreel", "").replace(" — 4K Movie Trailer", " Trailer")}</span>
                     <Play className="w-3 h-3 fill-current ml-0.5" />
                   </button>
                 ))}
