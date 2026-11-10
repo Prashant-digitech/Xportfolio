@@ -201,7 +201,7 @@ export default function UXCaseStudyModal({
   const tabs = [
     { id: "overview", label: "Overview & Scope", icon: <Compass className="w-4 h-4" /> },
     ...(hasHtmlDeck ? [{ id: "htmlDeck", label: "Interactive HTML Deck", icon: <ExternalLink className="w-4 h-4 text-cyan-400" />, badge: "LIVE" }] : []),
-    ...(hasDeck ? [{ id: "deck", label: "10-Slide Deck", icon: <Layers className="w-4 h-4" />, badge: `${caseStudy.evidenceArtifacts!.length}` }] : []),
+    ...(hasDeck ? [{ id: "deck", label: `${caseStudy.evidenceArtifacts!.length}-Slide Deck`, icon: <Layers className="w-4 h-4" />, badge: `${caseStudy.evidenceArtifacts!.length}` }] : []),
     ...(hasWalkthrough ? [{ id: "walkthrough", label: "30s Walkthrough", icon: <Video className="w-4 h-4" />, badge: "TOUR" }] : []),
     { id: "research", label: "Research & Discovery", icon: <CheckCircle2 className="w-4 h-4" /> },
     { id: "architecture", label: "UX Strategy & IA", icon: <Layers className="w-4 h-4" /> },

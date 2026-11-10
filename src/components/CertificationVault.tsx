@@ -13,6 +13,7 @@ interface Certificate {
   period: string;
   description: string;
   image: string;
+  pdfUrl?: string;
 }
 
 export default function CertificationVault() {
@@ -43,6 +44,14 @@ export default function CertificationVault() {
   };
 
   const certificates: Certificate[] = [
+    {
+      title: "AI Skills Passport",
+      institution: "EY (Ernst & Young) & Microsoft",
+      period: "2026",
+      description: "Accredited professional qualification certified jointly by EY and Microsoft, validating mastery in Generative AI architectures, sustainable AI models, and enterprise innovation.",
+      image: "/certificates/Ai_Skill_Passport.png",
+      pdfUrl: "/certificates/Ai skill Passport.pdf"
+    },
     {
       title: "Google UX Design Professional Certificate",
       institution: "Google / Coursera",
@@ -123,6 +132,15 @@ export default function CertificationVault() {
   ];
 
   const timelineEvents = [
+    { 
+      year: "2026", 
+      title: "AI Skills Passport (EY & Microsoft)", 
+      desc: "Accredited credential validating enterprise Generative AI workflows, business innovation, and sustainable technology frameworks.",
+      image: "/certificates/Ai_Skill_Passport.png",
+      tag: "EY & Microsoft",
+      badge: "AI Credential",
+      institution: "Ernst & Young & Microsoft"
+    },
     { 
       year: "2025+", 
       title: "AI Product Design & UX Strategy", 
@@ -233,7 +251,7 @@ export default function CertificationVault() {
                     }
                   }}
                   onClick={() => toggleFlip(idx)}
-                  className="group relative h-48 w-full cursor-pointer [perspective:1000px] select-none focus:outline-none focus:ring-2 focus:ring-[#D4AF37] rounded-2xl"
+                  className="group relative h-52 sm:h-48 w-full cursor-pointer [perspective:1000px] select-none focus:outline-none focus:ring-2 focus:ring-[#D4AF37] rounded-2xl"
                 >
                   {/* Inner Flip Wrapper */}
                   <div className={`absolute inset-0 h-full w-full rounded-2xl transition-transform duration-500 [transform-style:preserve-3d] ${
@@ -292,7 +310,7 @@ export default function CertificationVault() {
             </p>
           </div>
 
-          <div className="max-w-5xl mx-auto relative border-l border-[#D4AF37]/30 pl-8 ml-4 sm:ml-8 space-y-12 py-4">
+          <div className="max-w-5xl mx-auto relative border-l border-[#D4AF37]/30 pl-6 sm:pl-8 ml-2 sm:ml-8 space-y-12 py-4">
             {timelineEvents.map((t, idx) => (
               <motion.div
                 key={idx}
@@ -303,11 +321,11 @@ export default function CertificationVault() {
                 className="relative group"
               >
                 {/* Bullet node indicator */}
-                <div className="absolute -left-[43px] top-4 w-5 h-5 rounded-full border-2 border-[#FF6B00] bg-white dark:bg-[#050C1A] group-hover:bg-[#FF6B00] transition-colors duration-300 shadow-[0_0_10px_#FF6B00] flex items-center justify-center">
+                <div className="absolute -left-[35px] sm:-left-[43px] top-4 w-5 h-5 rounded-full border-2 border-[#FF6B00] bg-white dark:bg-[#050C1A] group-hover:bg-[#FF6B00] transition-colors duration-300 shadow-[0_0_10px_#FF6B00] flex items-center justify-center">
                   <div className="w-1.5 h-1.5 bg-[#F5BA42] rounded-full" />
                 </div>
 
-                <div className="p-6 rounded-2xl border-[1.5px] border-[#D6D9DE] dark:border-[#D4AF37]/45 bg-white dark:bg-gradient-to-br dark:from-[#0D1B38] dark:via-[#081328] dark:to-[#050C1A] group-hover:border-[#D4AF37] dark:group-hover:border-[#F5BA42] shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="p-5 sm:p-6 rounded-2xl border-[1.5px] border-[#D6D9DE] dark:border-[#D4AF37]/45 bg-white dark:bg-gradient-to-br dark:from-[#0D1B38] dark:via-[#081328] dark:to-[#050C1A] group-hover:border-[#D4AF37] dark:group-hover:border-[#F5BA42] shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   {/* Left Column: Details */}
                   <div className="space-y-1.5 md:max-w-md lg:max-w-lg">
                     <div className="flex items-center gap-2">
@@ -325,16 +343,17 @@ export default function CertificationVault() {
                   </div>
 
                   {/* Right Column: Visual Milestone Preview Thumbnail */}
-                  <div className="flex items-center gap-4 shrink-0">
+                  <div className="flex items-center gap-4 shrink-0 w-full md:w-auto">
                     <div 
                       onClick={() => setSelectedCert({
                         title: t.title,
                         institution: t.institution,
                         period: t.year,
                         description: t.desc,
-                        image: t.image
+                        image: t.image,
+                        pdfUrl: t.title.includes("AI Skills Passport") ? "/certificates/Ai skill Passport.pdf" : undefined
                       })}
-                      className="group/img relative w-36 sm:w-44 md:w-52 aspect-[16/10] rounded-xl overflow-hidden border-[1.5px] border-[#D4AF37]/50 group-hover:border-[#F5BA42] shadow-[0_4px_20px_rgba(0,0,0,0.5)] bg-[#050B16] cursor-pointer transition-all duration-300 hover:scale-105"
+                      className="group/img relative w-full sm:w-44 md:w-52 aspect-[16/10] rounded-xl overflow-hidden border-[1.5px] border-[#D4AF37]/50 group-hover:border-[#F5BA42] shadow-[0_4px_20px_rgba(0,0,0,0.5)] bg-[#050B16] cursor-pointer transition-all duration-300 hover:scale-[1.02] sm:hover:scale-105"
                       title="Click to inspect credential"
                     >
                       <Image
@@ -389,7 +408,7 @@ export default function CertificationVault() {
               initial={{ scale: 0.95, y: 15 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 15 }}
-              className="w-full max-w-lg rounded-xl border border-gold/30 bg-[#0d0d0d] p-8 relative shadow-2xl"
+              className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-gold/30 bg-[#0d0d0d] p-5 sm:p-8 relative shadow-2xl custom-scrollbar"
             >
               <button
                 onClick={() => setSelectedCert(null)}
@@ -414,7 +433,7 @@ export default function CertificationVault() {
               </div>
 
               {/* Real Certificate Image or Fallback Mockup or PDF */}
-              <div className="w-full aspect-[4/3] rounded-lg border border-gold/20 bg-[#080808] flex items-center justify-center relative overflow-hidden mb-6 shadow-inner">
+              <div className="w-full aspect-[4/3] rounded-lg border border-gold/20 bg-[#080808] flex items-center justify-center relative overflow-hidden mb-4 shadow-inner">
                 {selectedCert.image.endsWith(".pdf") ? (
                   <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-4">
                     <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B00] to-[#D4AF37] flex items-center justify-center text-white shadow-[0_0_25px_rgba(255,107,0,0.5)]">
@@ -431,7 +450,7 @@ export default function CertificationVault() {
                       className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#D4AF37] hover:from-[#FF7A00] hover:to-[#F5BA42] text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 cursor-pointer transition-transform hover:scale-105"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      <span>Open Official Google Certificate (PDF)</span>
+                      <span>Open Official Certificate (PDF)</span>
                     </a>
                   </div>
                 ) : selectedCert.image.startsWith("/certificates/") ? (
@@ -459,6 +478,21 @@ export default function CertificationVault() {
                   </div>
                 )}
               </div>
+
+              {/* Extra action button if certificate has an external PDF (e.g. AI Skills Passport) */}
+              {selectedCert.pdfUrl && (
+                <div className="mb-4 flex justify-center">
+                  <a
+                    href={selectedCert.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6B00] to-[#D4AF37] hover:from-[#FF7A00] hover:to-[#F5BA42] text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-transform hover:scale-105"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Open Official Credential (PDF)</span>
+                  </a>
+                </div>
+              )}
 
               <div className="text-xs text-gray-400 leading-relaxed font-mono">
                 {"// verified cryptographic sign checksum: SHA256_"}

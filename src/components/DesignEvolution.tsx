@@ -138,7 +138,10 @@ const ARTWORK_SLIDES = [
   { id: 18, title: "AI-Augmented Creative Concept", path: "/photoshop/page18.png", year: "2026", era: "Product & UX", note: "Generative workflow synthesis and human curation" },
   { id: 19, title: "Spatial Navigation Architecture", path: "/photoshop/page19.png", year: "2026", era: "Product & UX", note: "Context-aware progressive disclosure for complex apps" },
   { id: 20, title: "Glassmorphic Lighting Model", path: "/photoshop/page20.png", year: "2026", era: "Product & UX", note: "Backdrop blur calibration and 1px specular micro-borders" },
-  { id: 21, title: "Unified Design Manifesto", path: "/photoshop/page21.png", year: "2026", era: "Product & UX", note: "Synthesis of visual craft, ergonomic UX, and engineering rigor" }
+  { id: 21, title: "Unified Design Manifesto", path: "/photoshop/page21.png", year: "2026", era: "Product Lead", note: "Synthesis of visual craft, ergonomic UX, and engineering rigor" },
+  { id: 22, title: "My Design Journey Evolution", path: "/images/evolution/prashant_design_journey_evolution.png", year: "2026", era: "Design Journey", note: "Graphic Design → Brand Identity → Motion → UI/UX → Product Thinking roadmap" },
+  { id: 23, title: "Multi-Disciplinary Portfolio Index", path: "/images/evolution/prashant_portfolio_index_journey.png", year: "2026", era: "Ecosystem Index", note: "Categorical index spanning UI/UX, Graphic, Motion, AI systems, and Teaching" },
+  { id: 24, title: "DeepAstro Product Design Cover", path: "/images/evolution/prashant_portfolio_deepastro_cover.png", year: "2026", era: "Flagship Product", note: "Celestial AI operating system cover, UI showcase, and designer portrait" }
 ];
 
 export default function DesignEvolution() {
@@ -473,7 +476,7 @@ export default function DesignEvolution() {
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#D4AF37] mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>The 21 Works of the Master Deck</span>
+                <span>The {ARTWORK_SLIDES.length} Works of the Master Deck</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B0F19] dark:text-white">
                 Chronological Artwork &amp; Design System Showcase
@@ -560,7 +563,7 @@ export default function DesignEvolution() {
                     {String(currentSlide.id).padStart(2, "0")}
                   </span>
                   <span className="text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                    Deck Page {currentSlide.id} of 21
+                    Deck Page {currentSlide.id} of {ARTWORK_SLIDES.length}
                   </span>
                 </div>
 

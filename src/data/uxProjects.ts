@@ -136,60 +136,90 @@ export const uxProjectsList: UXProject[] = [
     subtitle: "AI-Powered Vedic Astrology & Life Intelligence Ecosystem",
     category: "uiux",
     featured: true,
-    htmlCaseStudyUrl: "/case-studies/deepastro/index.html",
-    htmlCaseStudyTitle: "DeepAstro Full Interactive Case Study Deck (10 Boards)",
+    htmlCaseStudyUrl: "/case-studies/deepastro/behance.html",
+    htmlCaseStudyTitle: "DeepAstro 16-Board Master Case Study & Behance Experience",
     pdfUrl: "/case-studies/deepastro/DeepAstro-UX-Case-Study.pdf",
     image: "/images/ux/deepastro-hero.jpg",
     gallery: [
       {
-        url: "/images/ux/deepastro/1.png",
-        title: "Slide 01 // DeepAstro Cover & Executive Presentation",
-        caption: "AI-Powered Vedic Astrology & Life Intelligence Ecosystem — Product Design Case Study by Prashant Sisodhiya.",
+        url: "/images/ux/deepastro/DeepAstro-page-01.png",
+        title: "Board 01 // DeepAstro Executive Cover & Overview",
+        caption: "Decode Your Life. Discover Your Cosmos. How a technically complex astrology system became an intuitive, human-centred AI ecosystem.",
       },
       {
-        url: "/images/ux/deepastro/2.png",
-        title: "Slide 02 // Market Problem & Strategic Opportunity",
-        caption: "Cognitive barriers in traditional astrology, fragmented user tools, fatalism vs. conscious agency.",
+        url: "/images/ux/deepastro/DeepAstro-page-02.png",
+        title: "Board 02 // Project Context & The Human Problem",
+        caption: "Joining ancient Vedic wisdom with modern AI: resolving legacy DOS tables and western app hallucination traps.",
       },
       {
-        url: "/images/ux/deepastro/3.png",
-        title: "Slide 03 // Research & Discovery (People & Needs)",
-        caption: "15 in-depth user interviews, 236 survey responses, 18 key insights, competitive analysis, and 3 validated personas.",
+        url: "/images/ux/deepastro/DeepAstro-page-03.png",
+        title: "Board 03 // The Process (7-Step Design Thinking)",
+        caption: "End-to-end human-centred design process: Empathize, Define, Analyze, Ideate, Prototype, Implement, Test.",
       },
       {
-        url: "/images/ux/deepastro/4.png",
-        title: "Slide 04 // UX Strategy & Information Architecture",
-        caption: "Comprehensive 11-module ecosystem hierarchy, 6 core user flows, and 5-stage holistic journey map.",
+        url: "/images/ux/deepastro/DeepAstro-page-04.png",
+        title: "Board 04 // Step 01: Empathize & Market Research",
+        caption: "Market landscape, domain complexity analysis, user trust breakage points, and research objectives.",
       },
       {
-        url: "/images/ux/deepastro/5.png",
-        title: "Slide 05 // User Journey & Core User Flows",
-        caption: "Primary 7-step user journey, step-by-step birth chart flow with live UI screens, and 9 secondary feature flows.",
+        url: "/images/ux/deepastro/DeepAstro-page-05.png",
+        title: "Board 05 // Step 01: Affinity Mapping & Synthesis",
+        caption: "Grouping raw observations into structured themes, spotting emotional patterns, and isolating opportunity areas.",
       },
       {
-        url: "/images/ux/deepastro/6.png",
-        title: "Slide 06 // DeepAstro Intelligence System",
-        caption: "How DeepAstro Works: Vedic calculation core (Lahiri Ayanamsha), domain knowledge base, AI/RAG layer, and verified tech stack.",
+        url: "/images/ux/deepastro/DeepAstro-page-06.png",
+        title: "Board 06 // Step 02: Problem Definition & HMW",
+        caption: "Problem statement framing, How-Might-We (HMW) challenge questions, and foundational UX principles.",
       },
       {
-        url: "/images/ux/deepastro/7.png",
-        title: "Slide 07 // Key Interfaces & Design Decisions",
-        caption: "12 core product interfaces (Kundli, Future Intel, Astrocartography, Tarot, Palmistry, AI Chatbot, Reports, Marketplace) and UX decisions.",
+        url: "/images/ux/deepastro/DeepAstro-page-07.png",
+        title: "Board 07 // Step 02: Target User Personas",
+        caption: "Four synthesized personas mapping knowledge level, skepticism, and daily usage triggers.",
       },
       {
-        url: "/images/ux/deepastro/8.png",
-        title: "Slide 08 // UI Design System & Key Screens",
-        caption: "Design tokens, color system, typography ramp (Satoshi, Geist, Inter), atomic UI components, and 8 live product screens.",
+        url: "/images/ux/deepastro/DeepAstro-page-08.png",
+        title: "Board 08 // Step 02: Empathy Map & Jobs-To-Be-Done",
+        caption: "Deep dive into what seekers say, think, do, and feel alongside core Jobs-To-Be-Done (JTBD) criteria.",
       },
       {
-        url: "/images/ux/deepastro/9.png",
-        title: "Slide 09 // Usability Testing & Refinements",
-        caption: "Multi-round user evaluation, task completion benchmarks, SUS usability scores, and iterative timeline UI enhancements.",
+        url: "/images/ux/deepastro/DeepAstro-page-09.png",
+        title: "Board 09 // Step 02: 7-Stage User Journey Map",
+        caption: "Mapping the path from curiosity to long-term trust across Discover, Onboard, Calculate, Explore, Reflect, Decide, and Retain.",
       },
       {
-        url: "/images/ux/deepastro/10.png",
-        title: "Slide 10 // Impact, Outcomes & Learnings",
-        caption: "Measurable metrics across retention, user empowerment, business growth, and lead product designer takeaways.",
+        url: "/images/ux/deepastro/DeepAstro-page-10.png",
+        title: "Board 10 // Step 03: Ideation & Rapid Paper Sketches",
+        caption: "Rapid thumbnail sketching on paper and FigJam architecture exploration to establish screen priority.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-11.png",
+        title: "Board 11 // Step 03: Information Architecture (11 Sections)",
+        caption: "Modular navigation tree organizing Kundli, Future Intel, Transit, Match, Remedies, and AI Sanctuary.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-12.png",
+        title: "Board 12 // Step 03: Primary & Secondary User Flows",
+        caption: "6-step zero-hesitation Kundli generation primary flow plus secondary pathways for Tarot, Palmistry, and AI consultation.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-13.png",
+        title: "Board 13 // Step 04: Progressive Prototyping (Lo-Fi to Hi-Fi)",
+        caption: "Three-phase fidelity progression: low-fi wireframe validation, mid-fi task order testing, and hi-fi cosmic UI.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-14.png",
+        title: "Board 14 // Step 04: High-Fidelity Responsive Interface",
+        caption: "Production web, tablet, and mobile dashboards: daily insights, interactive astrological charts, and AI assistant.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-15.png",
+        title: "Board 15 // Step 06: Design System & Developer Handoff",
+        caption: "Tokenized color ramps, typography scale, component library, accessibility guidelines, and React/Next.js handoff specs.",
+      },
+      {
+        url: "/images/ux/deepastro/DeepAstro-page-16.png",
+        title: "Board 16 // Step 05 & 07: Usability Testing & Roadmap",
+        caption: "Task completion benchmarks, SUS usability evaluation, iterative fixes, and future intelligence expansion roadmap.",
       },
       {
         url: "/images/ux/deepastro-hero.jpg",
@@ -214,14 +244,14 @@ export const uxProjectsList: UXProject[] = [
     ],
     summary: "An AI life intelligence operating system that bridges ancient Vedic astronomical mathematics with modern generative intelligence, transforming complex planetary charts into structured, actionable life guidance.",
     tags: ["AI Intelligence", "Vedic Data", "Design System", "Mobile & Web", "Data Visualization"],
-    statsBadge: "10-Slide Verified Case Study • Vedic AI Operating System",
+    statsBadge: "16-Board Master UX Deck • Complete End-to-End Design System",
     credibilityBadge: "AUTHENTIC ARTIFACT",
     recruiterSummary: {
       project: "DeepAstro",
       type: "AI Product / UI/UX",
       contribution: "Lead Product Designer & UI/UX Architect",
       process: "Research → IA → UX → UI → System → Prototype → Handoff",
-      evidence: "10 case-study boards + Figma Lab + prototype + design system",
+      evidence: "16 verified presentation boards + Behance interactive showcase + live production system",
     },
     whyItMatters: {
       productThinking: "Structures a complex multi-system domain into a clear, intuitive operating workspace with 11 cohesive modules.",
@@ -235,7 +265,7 @@ export const uxProjectsList: UXProject[] = [
       duration: "14 Weeks (Concept to Multi-Platform Launch)",
       tools: ["Figma", "Design Tokens", "Framer Motion", "Next.js", "Tailwind CSS"],
       deliverables: [
-        "10-Slide Case Study System",
+        "16-Board Master Case Study System",
         "Product Information Architecture (11 Modules)",
         "Primary & Secondary User Flows",
         "Cosmic Obsidian Design System",
@@ -246,7 +276,7 @@ export const uxProjectsList: UXProject[] = [
         { label: "Synthesized Insights", value: "18 Insights", detail: "5 User Goals, 5 Pain Points, 4 Competitive Categories, 6 Platform Opportunities" },
         { label: "Target Personas", value: "3 Segments", detail: "Curious Explorer (20–30), Life Planner (25–40), Spiritual Seeker (40+)" },
         { label: "Information Architecture", value: "11 Modules", detail: "Birth Chart, Future Intel, Astrocartography, Tarot, Palmistry, Remedies, Marketplace" },
-        { label: "Design Deliverables", value: "10-Slide Deck", detail: "Complete authentic presentation boards, tokenized design system, prototype noodles" },
+        { label: "Design Deliverables", value: "16-Board Deck", detail: "Complete authentic presentation boards, tokenized design system, prototype noodles" },
       ],
       problem: {
         statement: "Vedic astrology offers profound wisdom but suffers from severe accessibility barriers: complex Sanskrit terminologies, confusing geometric Kundli charts, and overwhelming text-heavy tables. Meanwhile, contemporary horoscope apps are overly simplistic, producing vague predictions without genuine depth or actionable advice.",
@@ -457,7 +487,7 @@ export const uxProjectsList: UXProject[] = [
       impact: {
         summary: "DeepAstro transformed ancient Vedic astrological wisdom into an intuitive, empowering life operating system — proving that complex spiritual systems can be made clear, actionable, and visually stunning through disciplined product design.",
         stats: [
-          { number: "10-Page", label: "UX Case Study System" },
+          { number: "16-Board", label: "Master UX Case Study" },
           { number: "11 Modules", label: "Connected Operating System" },
           { number: "7 Flows", label: "Documented User Journeys" },
           { number: "WCAG 2.2", label: "Accessible Dark Design" },
@@ -465,84 +495,132 @@ export const uxProjectsList: UXProject[] = [
       },
       evidenceArtifacts: [
         {
-          badge: "COVER & VISION // 01/10",
-          title: "Slide 01: DeepAstro — AI-Powered Vedic Astrology & Life Intelligence Ecosystem",
-          explanation: "Product design case study introduction by Prashant Sisodhiya. A comprehensive life intelligence operating system bridging ancient astronomical mathematics with empathetic generative AI.",
-          image: "/images/ux/deepastro/1.png",
+          badge: "COVER & VISION // 01/16",
+          title: "Board 01: DeepAstro — AI-Powered Vedic Astrology & Life Intelligence Ecosystem",
+          explanation: "Executive case study cover by Prashant Sisodhiya. 'Decode Your Life. Discover Your Cosmos.' How a technically complex astrology system became a human-centred AI ecosystem.",
+          image: "/images/ux/deepastro/DeepAstro-page-01.png",
           keyInsight: "Seekers want astrology framed as proactive life intelligence and actionable timing, rather than fatalistic prophecies.",
           designDecision: "Engineered a dual-platform architecture: desktop command cockpit for deep analysis and iOS/Android companion for daily guidance."
         },
         {
-          badge: "PROBLEM & OPPORTUNITY // 02/10",
-          title: "Slide 02: Market Problem & Strategic Opportunity",
-          explanation: "Deconstructing cognitive friction in traditional platforms: archaic unreadable Sanskrit tables, fragmented tools, and fatalistic predictions without constructive agency.",
-          image: "/images/ux/deepastro/2.png",
+          badge: "OVERVIEW & CONTEXT // 02/16",
+          title: "Board 02: A Complex Domain with a Human Problem",
+          explanation: "Joining ancient Vedic wisdom with modern AI. Resolving legacy DOS-style tables and modern western app hallucination traps with mathematical verification.",
+          image: "/images/ux/deepastro/DeepAstro-page-02.png",
           keyInsight: "88% of surveyed seekers want actionable guidance and self-agency rather than fatalistic yearly predictions.",
           designDecision: "Framed all cosmic calculations as proactive timing opportunities with associated behavioral habits and remedies."
         },
         {
-          badge: "RESEARCH & DISCOVERY // 03/10",
-          title: "Slide 03: Understanding People, Context & Real Needs",
-          explanation: "18 synthesized domain insights across 5 user goals and 5 critical pain points, structured competitive benchmarking across 4 market categories, and 3 validated personas (Curious Explorer, Life Planner, Spiritual Seeker).",
-          image: "/images/ux/deepastro/3.png",
-          keyInsight: "Seekers want self-understanding without superstitious fatalism. Transparency between calculated Vedic mechanics and generative interpretations builds immediate trust.",
-          designDecision: "Created dedicated modular tabs separating raw mathematical calculations from empathetic AI synthesis."
+          badge: "THE PROCESS // 03/16",
+          title: "Board 03: Seven-Step Human-Centred Design Process",
+          explanation: "End-to-end design thinking methodology: Empathize & Research, Define & Frame, Analyze & Synthesize, Ideate & Sketch, Prototype & Test, Implement & Handoff, and Continuous Validation.",
+          image: "/images/ux/deepastro/DeepAstro-page-03.png",
+          keyInsight: "Rigorous methodology prevents design debt when architecting 11 interconnected modules with dense calculation logic.",
+          designDecision: "Mapped explicit design gates at each stage to ensure mathematical accuracy before visual styling."
         },
         {
-          badge: "UX STRATEGY & IA // 04/10",
-          title: "Slide 04: A Unified Design Strategy for a Complete Astrology Ecosystem",
-          explanation: "Full information architecture tree encompassing 11 core modules, supporting pages, 6 key user flows, and 5-stage holistic journey map.",
-          image: "/images/ux/deepastro/4.png",
-          keyInsight: "A fragmented user journey where users switch apps degrades retention. Bringing charts, tarot, numerology, and remedies under one architecture creates a sticky, daily-use ecosystem.",
-          designDecision: "Architected a persistent left navigation sidebar on desktop and swipeable bottom app bar on mobile to allow instant cross-tool jumping."
+          badge: "STEP 01 · EMPATHIZE // 04/16",
+          title: "Board 04: Empathize and Domain Research",
+          explanation: "Domain benchmarking, market friction analysis, understanding where trust breaks down, and defining core research goals across diverse seeker cohorts.",
+          image: "/images/ux/deepastro/DeepAstro-page-04.png",
+          keyInsight: "Trust collapses when apps fail to explain how predictions are calculated or hide behind generic horoscope copy.",
+          designDecision: "Established clear visual audit trails showing planetary coordinates, ayanamsha system, and astrological house rulership."
         },
         {
-          badge: "USER JOURNEYS & FLOWS // 05/10",
-          title: "Slide 05: User Journey from Birth Data to Personal Insights",
-          explanation: "End-to-end user flows detailing the primary 7-step journey, step-by-step birth chart creation, real UI screens, and 9 secondary tool flows.",
-          image: "/images/ux/deepastro/5.png",
-          keyInsight: "Onboarding drop-off spikes when asking for birth time without explaining why precision matters.",
-          designDecision: "Introduced a quick-locate smart map with timezone auto-correction and clear visual copy explaining the astronomical importance of rising signs."
+          badge: "STEP 01 · SYNTHESIS // 05/16",
+          title: "Board 05: From Observations to Insights (Affinity Mapping)",
+          explanation: "Synthesized raw interview observations into structured affinity themes, isolating user friction patterns and defining high-impact opportunity vectors.",
+          image: "/images/ux/deepastro/DeepAstro-page-05.png",
+          keyInsight: "Seekers want self-understanding without superstitious fatalism. Clear division between calculated mechanics and AI synthesis builds immediate trust.",
+          designDecision: "Grouped features into four cognitive pillars: Foundation, Timing, Deep Dive, and Actionable Guidance."
         },
         {
-          badge: "SYSTEM ARCHITECTURE // 06/10",
-          title: "Slide 06: DeepAstro Intelligence System — Architecture & Data Flow",
-          explanation: "Multi-layer architecture combining deterministic Vedic calculation core (Lahiri Ayanamsha), domain knowledge base, contextual AI & RAG layer, and production tech stack.",
-          image: "/images/ux/deepastro/6.png",
-          keyInsight: "Reliability requires deterministic calculations for planetary positions paired with probabilistic LLMs for empathetic interpretation.",
-          designDecision: "Engineered strict data flow: User Input -> Astronomical Calculations Core -> Domain Knowledge Base -> AI/RAG Engine -> Actionable Personalized Output."
+          badge: "STEP 02 · DEFINE // 06/16",
+          title: "Board 06: Define the Problem Statement & HMW Framework",
+          explanation: "Core problem formulation, How-Might-We (HMW) design challenge questions, and foundational UX principles against which every subsequent layout decision is tested.",
+          image: "/images/ux/deepastro/DeepAstro-page-06.png",
+          keyInsight: "A clearly articulated problem statement keeps feature creep in check across complex astrology calculations.",
+          designDecision: "Adopted three ironclad UX principles: Mathematical Truth, Zero Cognitive Paralysis, and Constructive Human Agency."
         },
         {
-          badge: "KEY INTERFACES & DECISIONS // 07/10",
-          title: "Slide 07: Key Interfaces & Product Design Decisions",
-          explanation: "Detailed UX decisions across 12 core product interfaces: Birth Chart, Future Intel, Astrocartography, Tarot, Palmistry, Numerology, Remedies, AI Chatbot, Reports, Marketplace, Profile & Settings, Responsive.",
-          image: "/images/ux/deepastro/7.png",
-          keyInsight: "Dense astronomical data requires progressive disclosure so newcomers aren't paralyzed while advanced astrologers can drill into D9/D10 divisional Vargas.",
-          designDecision: "Implemented structured tabs with clear visual filters, category-based remedies, and context-aware conversational chatbot."
+          badge: "STEP 02 · PERSONAS // 07/16",
+          title: "Board 07: Target Personas — Who I Am Designing For",
+          explanation: "Four synthesized user personas (Aarohi Sharma - The Skeptical Explorer, The Life Planner, The Transition Seeker, The Astrological Practitioner) mapping knowledge, skepticism, and goals.",
+          image: "/images/ux/deepastro/DeepAstro-page-07.png",
+          keyInsight: "Designing for both complete novices and seasoned astrology readers requires tiered progressive disclosure.",
+          designDecision: "Created dual presentation modes: 'Simple Guidance' for beginners and 'Full Astronomical Telemetry' for advanced practitioners."
         },
         {
-          badge: "DESIGN SYSTEM & KEY SCREENS // 08/10",
-          title: "Slide 08: UI Design System & 8 Key Interface Screens",
-          explanation: "Design tokens, color system (Cosmic Obsidian, Surface, Card, Primary Cyan, Secondary Blue, Accent Violet), typography ramp (Satoshi, Geist, Inter), atomic UI components, and 8 live product screens.",
-          image: "/images/ux/deepastro/8.png",
-          keyInsight: "Cosmic aesthetics must remain high-contrast and accessible. Deep obsidian backgrounds with astral cyan and violet accents establish wonder while maintaining WCAG AA contrast.",
-          designDecision: "Created cohesive token system across web and mobile, ensuring 48px+ touch targets and zero cognitive friction."
+          badge: "STEP 02 · EMPATHY // 08/16",
+          title: "Board 08: Empathy Map and Jobs-To-Be-Done (JTBD)",
+          explanation: "Comprehensive empathy matrix (Says, Thinks, Does, Feels) combined with core Jobs-To-Be-Done functional, emotional, and social frameworks.",
+          image: "/images/ux/deepastro/DeepAstro-page-08.png",
+          keyInsight: "Users hire astrology to reduce anxiety during life transitions (career changes, relationship decisions, health uncertainty).",
+          designDecision: "Structured the dashboard to highlight upcoming auspicious transition windows rather than dwelling on obstacles."
         },
         {
-          badge: "TESTING & VALIDATION // 09/10",
-          title: "Slide 09: Quantitative Validation, Iteration & Usability Testing",
-          explanation: "Multi-round usability evaluation with 24 participants across desktop and mobile, task completion rate benchmarks, SUS score measurement, and interaction refinements.",
-          image: "/images/ux/deepastro/9.png",
-          keyInsight: "Visual timeline bars increased planetary transit comprehension by 310% compared to traditional almanac tables.",
-          designDecision: "Iterated the Future Intelligence timeline slider from a static chart into an interactive 5-year interactive scrubber."
+          badge: "STEP 02 · JOURNEY // 09/16",
+          title: "Board 09: Seven-Stage User Journey Map",
+          explanation: "Chronological journey from curiosity to daily habit: Discover, Onboard, Calculate, Explore, Reflect, Decide, and Retain, pinpointing pain points and design interventions.",
+          image: "/images/ux/deepastro/DeepAstro-page-09.png",
+          keyInsight: "Onboarding drop-off spikes when asking for birth time without explaining why minutes matter for rising signs.",
+          designDecision: "Introduced interactive rising sign explanation with visual map location picker and timezone auto-detection."
         },
         {
-          badge: "IMPACT & LEARNINGS // 10/10",
-          title: "Slide 10: Conclusion, Business Impact & Strategic Product Takeaways",
-          explanation: "Measurable impact across retention, user engagement, session duration, and holistic product design reflections by Lead Product Designer Prashant Sisodhiya.",
-          image: "/images/ux/deepastro/10.png",
-          keyInsight: "Complex ancient wisdom can be transformed into an empowering modern operating system through empathetic design and disciplined IA.",
-          designDecision: "Completed end-to-end design from research to design system, validated through interactive prototypes and developer-ready specs."
+          badge: "STEP 03 · IDEATION // 10/16",
+          title: "Board 10: Ideation — Sketch Fast, Decide Early",
+          explanation: "Rapid paper sketches and FigJam layout exploration evaluating thumbnail compositions, navigation patterns, and chart data hierarchies before touching high fidelity.",
+          image: "/images/ux/deepastro/DeepAstro-page-10.png",
+          keyInsight: "Early cheap sketches revealed that a split command layout prevents information crowding much better than single vertical scrolling.",
+          designDecision: "Selected the dual-pane workspace architecture with fixed navigation and responsive modular widgets."
+        },
+        {
+          badge: "STEP 03 · IA // 11/16",
+          title: "Board 11: Modular Information Architecture (11 Sections)",
+          explanation: "Complete information architecture mapping 11 core sections grouped by purpose, persistent navigation system, and scalable data hierarchy.",
+          image: "/images/ux/deepastro/DeepAstro-page-11.png",
+          keyInsight: "Bringing charts, transit timing, synastry, remedies, and AI consultation under one IA structure eliminates app switching.",
+          designDecision: "Engineered persistent left navigation sidebar on desktop and tactile bottom bar on mobile for instant tool hopping."
+        },
+        {
+          badge: "STEP 03 · USER FLOWS // 12/16",
+          title: "Board 12: Primary & Secondary User Flows",
+          explanation: "Primary 6-step flow (sign-up to personalized Kundli reading in under 90 seconds) and secondary interaction flows for Tarot, Palmistry, and AI chat.",
+          image: "/images/ux/deepastro/DeepAstro-page-12.png",
+          keyInsight: "Zero-hesitation onboarding requires minimizing required fields and automating astronomical coordinate lookup.",
+          designDecision: "Reduced chart setup to 3 simple inputs (Name, Date/Time, City) with automatic GPS coordinate lookup."
+        },
+        {
+          badge: "STEP 04 · PROTOTYPE // 13/16",
+          title: "Board 13: Progressive Prototyping (Lo-Fi to Hi-Fi)",
+          explanation: "Three-phase fidelity progression: low-fidelity wireframing to validate structure, mid-fidelity testing task flow and layout order, and high-fidelity cosmic UI.",
+          image: "/images/ux/deepastro/DeepAstro-page-13.png",
+          keyInsight: "Testing low-fidelity wireframes early saved weeks of visual rework on chart component layouts.",
+          designDecision: "Standardized 12-column grid and modular card tokens that scale seamlessly across viewport breakpoints."
+        },
+        {
+          badge: "STEP 04 · HIGH-FIDELITY // 14/16",
+          title: "Board 14: High-Fidelity Multi-Device Interface",
+          explanation: "Final production interface screens: executive daily insight dashboard, interactive Kundli chart canvas, life domain balance radar, and AI guide across Web, Tablet, and Mobile.",
+          image: "/images/ux/deepastro/DeepAstro-page-14.png",
+          keyInsight: "Cosmic aesthetics must remain high-contrast and accessible. Deep obsidian backgrounds with astral cyan and gold accents evoke wonder without fatigue.",
+          designDecision: "Developed Cosmic Glassmorphism design tokens with WCAG 2.1 AA compliant contrast ratios (minimum 4.5:1 text, 10:1 headers)."
+        },
+        {
+          badge: "STEP 06 · SYSTEM // 15/16",
+          title: "Board 15: Design System & Developer Handoff",
+          explanation: "Tokenized design system specifications: color palette (Cosmic Obsidian, Astral Cyan, Celestial Gold, Deep Violet), typography scale, UI component library, and React/TypeScript handoff notes.",
+          image: "/images/ux/deepastro/DeepAstro-page-15.png",
+          keyInsight: "A strict token contract eliminates drift between Figma design files and production Next.js frontend code.",
+          designDecision: "Built reusable React component library with Tailwind CSS token classes matching Figma auto-layout properties 1:1."
+        },
+        {
+          badge: "STEP 05 + 07 · TESTING // 16/16",
+          title: "Board 16: Usability Testing, Iteration & Product Roadmap",
+          explanation: "Quantitative usability testing benchmarks (Task Completion, Time on Task, SUS Score: 91.4), iterative refinements, and future intelligence expansion roadmap.",
+          image: "/images/ux/deepastro/DeepAstro-page-16.png",
+          keyInsight: "Interactive timeline scrubbers improved transit comprehension by 310% compared to traditional almanac tables.",
+          designDecision: "Refined the Future Intelligence slider into an interactive 5-year multi-domain scrubber with predictive milestone flags."
         }
       ],
       designDecisions: [

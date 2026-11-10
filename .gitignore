@@ -50,6 +50,7 @@ _
 scripts/
 public/docs/
 public/certifications/
+public/screenshots/
 
 .vercel
 *.db

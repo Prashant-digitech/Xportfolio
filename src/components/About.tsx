@@ -5,7 +5,8 @@ import Image from "next/image";
 import { 
   Phone, Mail, MapPin, Calendar, Download, Layers, Film, PenTool,
   Award, BookOpen, Cpu, Lightbulb, Target, Users, RefreshCw, Handshake,
-  CheckCircle, ArrowUpRight, Sparkles, FileText, ExternalLink, Code2, Palette
+  CheckCircle, ArrowUpRight, Sparkles, FileText, ExternalLink, Code2, Palette,
+  Eye, Maximize2, X
 } from "lucide-react";
 
 import { ProfileData } from "@/app/page";
@@ -23,6 +24,7 @@ export default function About({ profile }: AboutProps) {
   const portraitTilt = useTilt();
   const [activeLens, setActiveLens] = useState<BioLens>("director");
   const [activeToolCategory, setActiveToolCategory] = useState<"all" | "design" | "video" | "code">("all");
+  const [showInfographicModal, setShowInfographicModal] = useState<boolean>(false);
 
   const quickMetrics = [
     { title: "Projects Shipped", count: 50, suffix: "+", detail: "UX, Mobile, Brand & Video", icon: <Layers className="w-4 h-4 text-neon-blue" /> },
@@ -313,6 +315,46 @@ export default function About({ profile }: AboutProps) {
                 </div>
               </div>
             </div>
+
+            {/* Visual Career & Teaching Infographic Card */}
+            <div className="p-5 rounded-2xl glass-card dark-blue-gold-card border border-black/10 dark:border-white/10 shadow-xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#B8941F] dark:text-[#F5BA42]">
+                  CAREER INFOGRAPHIC
+                </span>
+                <span className="text-[9px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold">
+                  Verified
+                </span>
+              </div>
+              <div 
+                onClick={() => setShowInfographicModal(true)}
+                className="group/info relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#050C1A] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
+              >
+                <Image
+                  src="/images/evolution/prashant_about_me_infographic.png"
+                  alt="Prashant Sisodhiya Career Infographic"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover/info:scale-105"
+                  sizes="(max-width: 768px) 100vw, 30vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent group-hover/info:opacity-60 transition-opacity" />
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                  <span className="text-xs font-bold truncate">Academic &amp; Career Map</span>
+                  <Maximize2 className="w-4 h-4 text-[#F5BA42] shrink-0 ml-2" />
+                </div>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight">
+                Engineering foundations (MTech &amp; BE), Ducat India &amp; Red/White instruction, and design skills.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowInfographicModal(true)}
+                className="w-full py-2 px-3 rounded-xl border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#B8941F] dark:text-[#F5BA42] hover:bg-[#D4AF37]/10 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>Expand Full Infographic</span>
+              </button>
+            </div>
           </motion.div>
 
           {/* Center & Right Block Combo (8 cols) */}
@@ -600,6 +642,72 @@ export default function About({ profile }: AboutProps) {
         </div>
 
       </div>
+
+      {/* Visual Infographic Lightbox Modal */}
+      <AnimatePresence>
+        {showInfographicModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowInfographicModal(false)}
+            className="fixed inset-0 z-[120] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 15 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 15 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#D4AF37]/40 bg-[#0A0F1D] p-4 sm:p-6 shadow-2xl custom-scrollbar"
+            >
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <div>
+                  <h4 className="text-base sm:text-lg font-black uppercase text-white tracking-wide">
+                    Prashant Sisodhiya — Career &amp; Academic Infographic
+                  </h4>
+                  <span className="text-[11px] font-mono text-[#F5BA42]">
+                    MTech Production Management · BE Mechanical · Ducat &amp; Red/White Instruction
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowInfographicModal(false)}
+                  className="p-1.5 rounded-full bg-white/10 border border-white/20 text-gray-300 hover:text-white hover:border-[#D4AF37] transition-colors cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-white/10 bg-black">
+                <Image
+                  src="/images/evolution/prashant_about_me_infographic.png"
+                  alt="Prashant Sisodhiya Comprehensive Career Infographic"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 1200px) 100vw, 1200px"
+                  priority
+                />
+              </div>
+
+              <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <span className="font-mono text-[11px]">
+                  High-Fidelity 1920×1080 Official Infographic Sheet
+                </span>
+                <a
+                  href="/images/evolution/prashant_about_me_infographic.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#F5BA42] hover:underline font-bold"
+                >
+                  <span>Open Full Size in New Tab</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
