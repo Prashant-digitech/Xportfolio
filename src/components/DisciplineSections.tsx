@@ -196,6 +196,23 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             ))}
           </div>
 
+          {/* Section Action Prompt */}
+          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 text-center sm:text-left">
+              <Film className="w-5 h-5 text-red-500 shrink-0 hidden sm:block" />
+              <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
+                Producing an indie film, documentary, or commercial release? Commission bespoke theatrical one-sheets, studio billing blocks, and festival promotional keyart.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+            >
+              <span>Commission Keyart</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
         </div>
       </section>
 
@@ -310,6 +327,23 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Section Action Prompt */}
+          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-cyan-500/5 to-transparent border border-purple-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 text-center sm:text-left">
+              <Sparkles className="w-5 h-5 text-purple-400 shrink-0 hidden sm:block" />
+              <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
+                Looking for high-concept surreal composites, 16-bit matte paintings, or fine-art album artwork with volumetric atmosphere?
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+            >
+              <span>Start Visual Project</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
         </div>
@@ -432,6 +466,23 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             ))}
           </div>
 
+          {/* Section Action Prompt */}
+          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 text-center sm:text-left">
+              <Share2 className="w-5 h-5 text-cyan-400 shrink-0 hidden sm:block" />
+              <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
+                Scaling your direct-to-consumer brand? Upgrade your CTR with custom 9-grid Instagram stories, YouTube master video thumbnails, and high-converting ad units.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+            >
+              <span>Book Campaign Suite</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
         </div>
       </section>
 
@@ -549,6 +600,23 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Section Action Prompt */}
+          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-transparent border border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center space-x-3 text-center sm:text-left">
+              <Bookmark className="w-5 h-5 text-amber-400 shrink-0 hidden sm:block" />
+              <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
+                Launching a new corporate venture? Commission mathematical vector marks, brand token architecture, typography hierarchy, and complete stationery collateral.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+            >
+              <span>Request Brand Architecture</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
         </div>

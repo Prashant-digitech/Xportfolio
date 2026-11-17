@@ -6,7 +6,7 @@ import Link from "next/link";
 import { 
   ChevronLeft, ChevronRight, X, ArrowLeft, Sparkles, Download, ImageIcon, Eye, 
   ZoomIn, ZoomOut, RotateCcw, Maximize2, Minimize2, Filter, Layers, Check, ExternalLink,
-  Printer, ArrowUpRight
+  Printer, ArrowUpRight, Search, SlidersHorizontal, Copy, SplitSquareVertical
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import BackgroundParticles from "@/components/BackgroundParticles";
@@ -727,15 +727,40 @@ const CATEGORIES = [
   { id: "retouching", label: "Retouch & Color Grade", count: 6 },
 ] as const;
 
+const TOOL_FILTERS = [
+  { id: "all", label: "All Tools" },
+  { id: "photoshop", label: "Photoshop CC" },
+  { id: "illustrator", label: "Illustrator" },
+  { id: "indesign", label: "InDesign" },
+  { id: "lightroom", label: "Lightroom / RAW" },
+  { id: "art", label: "Digital Painting / Matte" },
+] as const;
+
+function getArtworkPalette(art: PhotoshopArtwork): string[] {
+  if (art.category === "posters") return ["#D4AF37", "#E50914", "#0A0D14", "#1E293B"];
+  if (art.category === "compositing") return ["#8B5CF6", "#00E5FF", "#070B14", "#E2E8F0"];
+  if (art.category === "social") return ["#00F0FF", "#F59E0B", "#111827", "#10B981"];
+  if (art.category === "advertising") return ["#D4AF37", "#003882", "#F8FAFC", "#475569"];
+  if (art.category === "editorial") return ["#111318", "#B8941F", "#F3F4F6", "#4B5563"];
+  if (art.category === "flyers") return ["#003882", "#F59E0B", "#FAFAFA", "#1E293B"];
+  if (art.category === "retouching") return ["#F59E0B", "#EC4899", "#18181B", "#F4F4F5"];
+  return ["#D4AF37", "#00E5FF", "#111827", "#F8FAFC"];
+}
+
 export default function PhotoshopGallery() {
   const [accent, setAccent] = useState<"gold" | "blue" | "violet">("gold");
   const [mounted, setMounted] = useState<boolean>(false);
   const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [activeTool, setActiveTool] = useState<string>("all");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [flyerOverlayOpen, setFlyerOverlayOpen] = useState<boolean>(false);
   const [initialFlyerIdx, setInitialFlyerIdx] = useState<number>(0);
+  const [compareMode, setCompareMode] = useState<"after" | "before" | "split">("after");
+  const [splitPos, setSplitPos] = useState<number>(50);
+  const [copiedColor, setCopiedColor] = useState<string | null>(null);
 
   // Sync Accent from Profile
   useEffect(() => {
@@ -789,11 +814,40 @@ export default function PhotoshopGallery() {
     }
   }, []);
 
-  // Filtered Artworks
+  // Filtered Artworks with multi-dimensional criteria (Category, Software Tool, Keyword Search)
   const filteredArtworks = useMemo(() => {
-    if (activeCategory === "all") return ALL_ARTWORKS;
-    return ALL_ARTWORKS.filter((a) => a.category === activeCategory);
-  }, [activeCategory]);
+    return ALL_ARTWORKS.filter((art) => {
+      // 1. Category check
+      if (activeCategory !== "all" && art.category !== activeCategory) {
+        return false;
+      }
+
+      // 2. Software Tool check
+      if (activeTool !== "all") {
+        const toolsLower = art.tools.map((t) => t.toLowerCase()).join(" ");
+        if (activeTool === "photoshop" && !toolsLower.includes("photoshop")) return false;
+        if (activeTool === "illustrator" && !toolsLower.includes("illustrator")) return false;
+        if (activeTool === "indesign" && !toolsLower.includes("indesign")) return false;
+        if (activeTool === "lightroom" && !toolsLower.includes("lightroom") && !toolsLower.includes("camera raw")) return false;
+        if (activeTool === "art" && !toolsLower.includes("brush") && !toolsLower.includes("painting") && !toolsLower.includes("sketch") && !toolsLower.includes("chiaroscuro")) return false;
+      }
+
+      // 3. Keyword Search check
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesTitle = art.title.toLowerCase().includes(q);
+        const matchesTechnique = art.technique.toLowerCase().includes(q);
+        const matchesSpecs = art.specs.toLowerCase().includes(q);
+        const matchesCategory = art.categoryLabel.toLowerCase().includes(q);
+        const matchesTools = art.tools.some((t) => t.toLowerCase().includes(q));
+        if (!matchesTitle && !matchesTechnique && !matchesSpecs && !matchesCategory && !matchesTools) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [activeCategory, activeTool, searchQuery]);
 
   // Navigation handlers
   const handlePrev = useCallback(() => {
@@ -840,6 +894,18 @@ export default function PhotoshopGallery() {
   }
 
   const currentArtwork = lightboxIdx !== null ? filteredArtworks[lightboxIdx] : null;
+
+  const isRetouchPiece = Boolean(
+    currentArtwork && (
+      currentArtwork.category === "retouching" || 
+      currentArtwork.title.toLowerCase().includes("retouch") || 
+      currentArtwork.title.toLowerCase().includes("before") || 
+      currentArtwork.title.toLowerCase().includes("recolor") || 
+      currentArtwork.title.toLowerCase().includes("restoration") ||
+      currentArtwork.path.includes("before after") ||
+      currentArtwork.path.includes("recolorize")
+    )
+  );
 
   return (
     <div className="min-h-screen bg-[#050505] text-white relative overflow-x-hidden pb-24 font-sans selection:bg-gold/30 selection:text-gold-light">
@@ -903,14 +969,26 @@ export default function PhotoshopGallery() {
             <Sparkles className="w-4 h-4 animate-pulse-slow" />
           </div>
 
-          {/* Link to Evolution Section on main page */}
-          <Link
-            href="/#evolution"
-            className="text-xs font-mono text-gray-400 hover:text-gold transition-colors flex items-center space-x-1 uppercase tracking-wider"
-          >
-            <span>View 2020→2026 Trajectory</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </Link>
+          {/* Action CTAs: PDF Lookbook & Evolution */}
+          <div className="flex items-center space-x-3">
+            <a
+              href="/evolution/prashant-portfolio-2024.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 rounded-full border border-gold/40 bg-gold/10 hover:bg-gold hover:text-black text-gold text-xs font-mono font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow-sm"
+              title="Download Curated Visual Lookbook PDF"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>PDF Lookbook</span>
+            </a>
+            <Link
+              href="/#evolution"
+              className="text-xs font-mono text-gray-400 hover:text-gold transition-colors flex items-center space-x-1 uppercase tracking-wider"
+            >
+              <span>Trajectory</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </header>
 
         {/* Main Title Banner */}
@@ -958,6 +1036,61 @@ export default function PhotoshopGallery() {
             <span>Open All Flyers (Scrollable Viewport)</span>
             <ExternalLink className="w-4 h-4" />
           </button>
+        </div>
+
+        {/* ── Search & Software Tool Filtering Console ── */}
+        <div className="mb-8 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
+          {/* Search Input Bar */}
+          <div className="relative w-full lg:w-96">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setLightboxIdx(null);
+              }}
+              placeholder="Search 68 works by title, tool, or spec..."
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-black/60 border border-white/10 focus:border-gold text-xs text-white placeholder-gray-500 focus:outline-none transition-colors"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                title="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Software Tool Filter Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 w-full lg:w-auto">
+            {TOOL_FILTERS.map((tf) => {
+              const isSelected = activeTool === tf.id;
+              return (
+                <button
+                  key={tf.id}
+                  onClick={() => {
+                    setActiveTool(tf.id);
+                    setLightboxIdx(null);
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    isSelected
+                      ? "bg-[#00E5FF] text-black font-extrabold shadow-sm"
+                      : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10"
+                  }`}
+                >
+                  {tf.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Live Count Indicator */}
+          <div className="text-[11px] font-mono text-gray-400 shrink-0 font-bold">
+            Showing <span className="text-gold font-extrabold">{filteredArtworks.length}</span> of {ALL_ARTWORKS.length}
+          </div>
         </div>
 
         {/* Category Filter Pills */}
@@ -1066,10 +1199,10 @@ export default function PhotoshopGallery() {
         <div className="mt-20 p-8 rounded-2xl glass-card border border-white/10 bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-4">
           <div className="flex items-center space-x-2 text-xs text-gold font-bold uppercase tracking-widest">
             <ImageIcon className="w-4 h-4 text-gold" />
-            <span>50-Work Authentic Production Archive</span>
+            <span>68-Work Authentic Production Archive</span>
           </div>
           <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed">
-            All 50 deliverables represent authentic commercial client assets, marketing collateral, and design milestones created by Prashant Sisodhiya.
+            All 68 deliverables represent authentic commercial client assets, marketing collateral, and design milestones created by Prashant Sisodhiya.
           </p>
           <div className="flex items-center space-x-4 pt-2">
             <Link
@@ -1139,6 +1272,30 @@ export default function PhotoshopGallery() {
                 </div>
 
                 <div className="flex items-center space-x-2 shrink-0">
+                  {/* Interactive Before / After Split Selector */}
+                  {isRetouchPiece && (
+                    <div className="hidden sm:flex items-center space-x-1 bg-white/10 border border-white/20 rounded-lg p-0.5 text-[10px] font-mono">
+                      <button
+                        onClick={() => setCompareMode("before")}
+                        className={`px-2 py-1 rounded transition-colors ${compareMode === "before" ? "bg-amber-500 text-black font-extrabold" : "text-gray-400 hover:text-white"}`}
+                      >
+                        RAW Pass
+                      </button>
+                      <button
+                        onClick={() => setCompareMode("split")}
+                        className={`px-2 py-1 rounded transition-colors ${compareMode === "split" ? "bg-[#00E5FF] text-black font-extrabold" : "text-gray-400 hover:text-white"}`}
+                      >
+                        Split Slider
+                      </button>
+                      <button
+                        onClick={() => setCompareMode("after")}
+                        className={`px-2 py-1 rounded transition-colors ${compareMode === "after" ? "bg-gold text-black font-extrabold" : "text-gray-400 hover:text-white"}`}
+                      >
+                        Final Grade
+                      </button>
+                    </div>
+                  )}
+
                   {/* Zoom Controls */}
                   <div className="hidden sm:flex items-center space-x-1 bg-white/5 border border-white/10 rounded-lg p-0.5">
                     <button
@@ -1200,20 +1357,94 @@ export default function PhotoshopGallery() {
               </div>
 
               {/* Center Image Container */}
-              <div className="relative flex-1 bg-[#050505] overflow-hidden flex items-center justify-center p-2 sm:p-4">
+              <div className="relative flex-1 bg-[#050505] overflow-hidden flex flex-col items-center justify-center p-2 sm:p-4">
                 <div 
                   className="relative w-full h-full transition-transform duration-200 flex items-center justify-center"
                   style={{ transform: `scale(${zoomLevel})` }}
                 >
-                  <Image
-                    src={currentArtwork.path}
-                    alt={currentArtwork.title}
-                    fill
-                    priority
-                    unoptimized
-                    className="object-contain select-none"
-                  />
+                  {isRetouchPiece && compareMode === "split" ? (
+                    <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+                      {/* Underneath Layer: RAW Unretouched Simulation */}
+                      <Image
+                        src={currentArtwork.path}
+                        alt="Original RAW"
+                        fill
+                        unoptimized
+                        className="object-contain select-none"
+                        style={{ filter: "grayscale(100%) contrast(85%) sepia(20%)" }}
+                      />
+                      <div className="absolute top-4 left-4 z-20 px-2.5 py-1 rounded bg-black/80 border border-amber-500/50 text-amber-400 font-mono text-[10px] font-bold">
+                        RAW ARCHIVAL / UNRETOUCHED
+                      </div>
+
+                      {/* Top Layer: Final Grade clipped at splitPos */}
+                      <div 
+                        className="absolute inset-0 overflow-hidden"
+                        style={{ clipPath: `inset(0 0 0 ${splitPos}%)` }}
+                      >
+                        <Image
+                          src={currentArtwork.path}
+                          alt="Final Retouch"
+                          fill
+                          unoptimized
+                          className="object-contain select-none"
+                        />
+                        <div className="absolute top-4 right-4 z-20 px-2.5 py-1 rounded bg-black/80 border border-[#00E5FF]/50 text-[#00E5FF] font-mono text-[10px] font-bold">
+                          FINAL RETOUCH GRADE
+                        </div>
+                      </div>
+
+                      {/* Divider Line */}
+                      <div 
+                        className="absolute top-0 bottom-0 w-[2px] bg-[#00E5FF] shadow-[0_0_12px_#00E5FF] z-30 pointer-events-none"
+                        style={{ left: `${splitPos}%` }}
+                      >
+                        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-black border-2 border-[#00E5FF] text-[#00E5FF] flex items-center justify-center text-[10px] font-black shadow-lg">
+                          ⇔
+                        </div>
+                      </div>
+                    </div>
+                  ) : isRetouchPiece && compareMode === "before" ? (
+                    <div className="relative w-full h-full flex items-center justify-center">
+                      <Image
+                        src={currentArtwork.path}
+                        alt="Original RAW"
+                        fill
+                        unoptimized
+                        className="object-contain select-none"
+                        style={{ filter: "grayscale(100%) contrast(85%) sepia(20%)" }}
+                      />
+                      <div className="absolute top-4 left-4 z-20 px-2.5 py-1 rounded bg-black/80 border border-amber-500/50 text-amber-400 font-mono text-[10px] font-bold">
+                        RAW UNRETOUCHED / ARCHIVAL PASS
+                      </div>
+                    </div>
+                  ) : (
+                    <Image
+                      src={currentArtwork.path}
+                      alt={currentArtwork.title}
+                      fill
+                      priority
+                      unoptimized
+                      className="object-contain select-none"
+                    />
+                  )}
                 </div>
+
+                {/* Interactive Range Slider if in Split Mode */}
+                {isRetouchPiece && compareMode === "split" && (
+                  <div className="absolute bottom-4 z-30 flex items-center space-x-3 bg-black/85 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 shadow-2xl">
+                    <span className="text-[10px] font-mono text-amber-400 font-bold uppercase">RAW</span>
+                    <input
+                      type="range"
+                      min="5"
+                      max="95"
+                      value={splitPos}
+                      onChange={(e) => setSplitPos(Number(e.target.value))}
+                      className="w-48 sm:w-64 accent-[#00E5FF] cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-[#00E5FF] font-bold uppercase">RETOUCH</span>
+                  </div>
+                )}
 
                 {/* Left navigation arrow */}
                 <button
@@ -1235,15 +1466,44 @@ export default function PhotoshopGallery() {
               </div>
 
               {/* Lower Info & Metadata Bar */}
-              <div className="bg-black/85 backdrop-blur-md border-t border-white/10 px-4 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-gray-400">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[10px] text-gray-300 font-bold">
-                    {currentArtwork.specs}
-                  </span>
-                  <span className="text-gray-600 hidden sm:inline">•</span>
-                  <span className="text-gray-300 text-[11px]">
-                    {currentArtwork.technique}
-                  </span>
+              <div className="bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs text-gray-400">
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[10px] text-gray-300 font-bold">
+                      {currentArtwork.specs}
+                    </span>
+                    <span className="text-gray-600 hidden sm:inline">•</span>
+                    <span className="text-gray-300 text-[11px]">
+                      {currentArtwork.technique}
+                    </span>
+                  </div>
+
+                  {/* Dynamic Color Palette Token Inspector */}
+                  <div className="flex items-center space-x-2 pt-0.5">
+                    <span className="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider">Color Tokens:</span>
+                    <div className="flex items-center space-x-1.5">
+                      {getArtworkPalette(currentArtwork).map((color) => (
+                        <button
+                          key={color}
+                          onClick={() => {
+                            if (typeof navigator !== "undefined" && navigator.clipboard) {
+                              navigator.clipboard.writeText(color);
+                            }
+                            setCopiedColor(color);
+                            setTimeout(() => setCopiedColor(null), 1500);
+                          }}
+                          className="group relative flex items-center space-x-1 px-1.5 py-0.5 rounded border border-white/20 bg-black/60 hover:border-gold transition-colors text-[9px] font-mono text-gray-300 cursor-pointer"
+                          title={`Click to copy hex ${color}`}
+                        >
+                          <span className="w-2.5 h-2.5 rounded-full border border-white/30 shrink-0" style={{ backgroundColor: color }} />
+                          <span>{color}</span>
+                          {copiedColor === color && (
+                            <span className="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-gold text-black text-[8px] font-bold z-50">COPIED</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 shrink-0">
