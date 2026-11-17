@@ -45,8 +45,8 @@ export default function CreativeWorkGallery({ onScrollToMasterArchive }: Creativ
   const filteredCategories = activeFilter === "all"
     ? categories
     : categories.filter((c) => {
-        if (activeFilter === "print") return ["magazine", "flyers", "collateral"].includes(c.id);
-        if (activeFilter === "brand") return ["branding", "logos", "decks"].includes(c.id);
+        if (activeFilter === "print") return ["magazine", "flyers", "collateral", "illustrator"].includes(c.id);
+        if (activeFilter === "brand") return ["branding", "logos", "decks", "illustrator"].includes(c.id);
         if (activeFilter === "visual") return ["posters", "manipulation", "digital-art", "retouching"].includes(c.id);
         if (activeFilter === "commercial") return ["advertising", "social"].includes(c.id);
         return true;
@@ -73,7 +73,7 @@ export default function CreativeWorkGallery({ onScrollToMasterArchive }: Creativ
         >
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-[#003882]/20 dark:border-[#00E5FF]/30 bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-xs font-mono font-bold tracking-widest text-[#003882] dark:text-[#00E5FF] uppercase">
             <Palette className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>CREATIVE WORK SHOWCASE • 12 CURATED GALLERIES</span>
+            <span>CREATIVE WORK SHOWCASE • {CREATIVE_CATEGORIES.length} CURATED GALLERIES</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC]">
@@ -88,7 +88,7 @@ export default function CreativeWorkGallery({ onScrollToMasterArchive }: Creativ
           {/* Quick Discipline Filter Pills */}
           <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
             {[
-              { id: "all", label: "All 12 Disciplines" },
+              { id: "all", label: `All ${CREATIVE_CATEGORIES.length} Disciplines` },
               { id: "commercial", label: "Commercial & Social" },
               { id: "visual", label: "Matte, Posters & Art" },
               { id: "print", label: "Editorial & Print Flyers" },
