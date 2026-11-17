@@ -54,3 +54,5 @@ public/screenshots/
 
 .vercel
 *.db
+screenshots/
+

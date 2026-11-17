@@ -197,7 +197,7 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
           </div>
 
           {/* Section Action Prompt */}
-          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-500/10 via-amber-500/5 to-transparent border border-red-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 text-center sm:text-left">
               <Film className="w-5 h-5 text-red-500 shrink-0 hidden sm:block" />
               <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
@@ -206,10 +206,10 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center justify-center space-x-1.5 text-center"
             >
               <span>Commission Keyart</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
 
@@ -330,7 +330,7 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
           </div>
 
           {/* Section Action Prompt */}
-          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-cyan-500/5 to-transparent border border-purple-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-purple-500/10 via-cyan-500/5 to-transparent border border-purple-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 text-center sm:text-left">
               <Sparkles className="w-5 h-5 text-purple-400 shrink-0 hidden sm:block" />
               <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
@@ -339,10 +339,10 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center justify-center space-x-1.5 text-center"
             >
               <span>Start Visual Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
 
@@ -383,27 +383,27 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
 
             {/* Quick Action Controls */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
               <button
                 onClick={() => handleOpenDisciplineModal("social", 0)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-lg shadow-cyan-500/20 hover:scale-105 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 shadow-lg shadow-cyan-500/20 hover:scale-105 transition-all cursor-pointer text-center"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Open Social Media Gallery ({socialCat?.items.length || 6} Works)</span>
               </button>
               <button
                 onClick={() => handleOpenDisciplineModal("advertising", 0)}
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-cyan-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-cyan-500 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-cyan-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-cyan-500 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-colors cursor-pointer text-center"
               >
-                <Layers className="w-3.5 h-3.5" />
+                <Layers className="w-3.5 h-3.5 shrink-0" />
                 <span>Commercial Ads ({advertisingCat?.items.length || 12})</span>
               </button>
               <Link
                 href="/photoshop?cat=social"
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-cyan-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-cyan-500 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-cyan-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-cyan-500 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-colors text-center"
               >
                 <span>Photoshop Vault</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </Link>
             </div>
           </div>
@@ -467,7 +467,7 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
           </div>
 
           {/* Section Action Prompt */}
-          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 text-center sm:text-left">
               <Share2 className="w-5 h-5 text-cyan-400 shrink-0 hidden sm:block" />
               <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
@@ -476,10 +476,10 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center justify-center space-x-1.5 text-center"
             >
               <span>Book Campaign Suite</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
 
@@ -520,26 +520,26 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
 
             {/* Quick Action Controls */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
               <button
                 onClick={() => handleOpenDisciplineModal("branding", 0)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 shadow-lg shadow-amber-500/20 hover:scale-105 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 shadow-lg shadow-amber-500/20 hover:scale-105 transition-all cursor-pointer text-center"
               >
-                <Maximize2 className="w-3.5 h-3.5" />
+                <Maximize2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Open Brand Identity Lab ({brandCat?.items.length || 5} Works)</span>
               </button>
               <button
                 onClick={() => handleOpenDisciplineModal("logos", 0)}
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-amber-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-amber-500 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-amber-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-amber-500 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-colors cursor-pointer text-center"
               >
-                <Palette className="w-3.5 h-3.5" />
+                <Palette className="w-3.5 h-3.5 shrink-0" />
                 <span>Logo Folio ({logosCat?.items.length || 7})</span>
               </button>
               <button
                 onClick={() => setFlyerOverlayOpen(true)}
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-amber-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-amber-500 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-amber-500 text-[#1E293B] dark:text-[#CBD5E1] hover:text-amber-500 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-colors cursor-pointer text-center"
               >
-                <FileText className="w-3.5 h-3.5" />
+                <FileText className="w-3.5 h-3.5 shrink-0" />
                 <span>Scroll Flyers</span>
               </button>
             </div>
@@ -603,7 +603,7 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
           </div>
 
           {/* Section Action Prompt */}
-          <div className="mt-10 p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-transparent border border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-10 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-yellow-500/5 to-transparent border border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 text-center sm:text-left">
               <Bookmark className="w-5 h-5 text-amber-400 shrink-0 hidden sm:block" />
               <p className="text-xs sm:text-sm text-[#1E293B] dark:text-[#E2E8F0] font-semibold">
@@ -612,10 +612,10 @@ export default function DisciplineSections({ onOpenCategory }: DisciplineSection
             </div>
             <a
               href="#contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center space-x-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-white text-xs font-black uppercase tracking-wider shrink-0 transition-transform hover:scale-105 shadow-md flex items-center justify-center space-x-1.5 text-center"
             >
               <span>Request Brand Architecture</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
 

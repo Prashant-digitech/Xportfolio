@@ -191,10 +191,10 @@ export default function FlyerScrollOverlay({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 25 }}
           transition={{ type: "spring", damping: 26, stiffness: 300 }}
-          className="relative max-w-6xl w-full h-[94vh] rounded-3xl bg-[#090D16] border-2 border-[#D4AF37] shadow-[0_0_80px_rgba(212,175,55,0.35)] flex flex-col overflow-hidden text-white font-sans"
+          className="relative max-w-6xl w-full h-[94vh] rounded-2xl sm:rounded-3xl bg-[#090D16] border sm:border-2 border-[#D4AF37] shadow-[0_0_80px_rgba(212,175,55,0.35)] flex flex-col overflow-hidden text-white font-sans"
         >
           {/* ── Top Header Control Bar ─────────────────────────────── */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#06080F]/90 backdrop-blur-md border-b border-white/10 px-5 sm:px-8 py-4 z-20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#06080F]/90 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3 sm:py-4 z-20">
             <div>
               <div className="flex items-center space-x-2.5">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[10px] font-mono font-extrabold text-[#F5BA42] uppercase tracking-wider">
@@ -252,7 +252,7 @@ export default function FlyerScrollOverlay({
           </div>
 
           {/* ── Quick Jump Bar (Sticky under header) ────────────────── */}
-          <div className="bg-[#0D121F]/80 border-b border-white/5 px-5 sm:px-8 py-2.5 flex items-center justify-between gap-3 overflow-x-auto text-xs font-mono scrollbar-none z-10">
+          <div className="bg-[#0D121F]/80 border-b border-white/5 px-4 sm:px-8 py-2 flex items-center justify-start gap-2 overflow-x-auto text-xs font-mono no-scrollbar z-10 w-full">
             <span className="text-gray-400 uppercase tracking-widest text-[10px] font-bold shrink-0">
               Jump To Flyer:
             </span>
@@ -284,7 +284,7 @@ export default function FlyerScrollOverlay({
                 ref={(el) => {
                   flyerRefs.current[index] = el;
                 }}
-                className="relative max-w-4xl mx-auto rounded-3xl bg-[#0F1422]/90 border border-white/10 p-6 sm:p-8 shadow-2xl hover:border-[#D4AF37]/40 transition-colors scroll-mt-6"
+                className="relative max-w-4xl mx-auto rounded-2xl sm:rounded-3xl bg-[#0F1422]/90 border border-white/10 p-4 sm:p-8 shadow-2xl hover:border-[#D4AF37]/40 transition-colors scroll-mt-6"
               >
                 {/* Header for individual flyer */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
@@ -302,14 +302,14 @@ export default function FlyerScrollOverlay({
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-2 shrink-0">
+                  <div className="flex items-center space-x-2 shrink-0 w-full sm:w-auto">
                     <a
                       href={flyer.image}
                       download={`Prashant-Flyer-${flyer.number}-${flyer.title.replace(/\s+/g, "-")}.png`}
-                      className="px-4 py-2 rounded-xl bg-white/5 hover:bg-[#D4AF37] hover:text-black border border-white/10 hover:border-[#D4AF37] text-gray-300 font-bold text-xs uppercase tracking-wider flex items-center space-x-1.5 transition-all shadow cursor-pointer"
+                      className="w-full sm:w-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-[#D4AF37] hover:text-black border border-white/10 hover:border-[#D4AF37] text-gray-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all shadow cursor-pointer text-center"
                       title="Download High-Res Print File"
                     >
-                      <Download className="w-4 h-4" />
+                      <Download className="w-4 h-4 shrink-0" />
                       <span>Download PNG</span>
                     </a>
                   </div>
@@ -338,7 +338,7 @@ export default function FlyerScrollOverlay({
                 </div>
 
                 {/* Technical & Strategic Details */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-black/30 rounded-2xl p-5 border border-white/5">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 bg-black/30 rounded-2xl p-4 sm:p-5 border border-white/5">
                   <div className="md:col-span-6 space-y-2">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-bold block">
                       Target Purpose & Use Case

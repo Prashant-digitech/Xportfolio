@@ -926,7 +926,7 @@ export default function PhotoshopGallery() {
         <header className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12 border-b border-white/5 pb-8">
           
           {/* Back Home trigger & Section Links */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-2 w-full lg:w-auto">
             <Link 
               href="/"
               className="flex items-center space-x-2 px-4 py-2 rounded-full border border-white/10 bg-black/50 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all duration-300 group cursor-pointer text-xs font-bold uppercase tracking-wider text-gray-300"
@@ -961,16 +961,16 @@ export default function PhotoshopGallery() {
           </div>
 
           {/* Heading badge */}
-          <div className="flex items-center space-x-2.5 text-gold bg-gold/5 border border-gold/20 px-4 py-1.5 rounded-full">
-            <Sparkles className="w-4 h-4 animate-pulse-slow" />
-            <span className="text-[11px] font-mono uppercase tracking-[0.25em] font-extrabold select-none">
-              Master Graphic Design & Creative Works Vault
+          <div className="flex items-center justify-center space-x-2 text-gold bg-gold/5 border border-gold/20 px-3 sm:px-4 py-1.5 rounded-full max-w-full text-center">
+            <Sparkles className="w-3.5 h-3.5 animate-pulse-slow shrink-0" />
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider sm:tracking-[0.2em] font-extrabold select-none">
+              Graphic Design &amp; Creative Works Vault
             </span>
-            <Sparkles className="w-4 h-4 animate-pulse-slow" />
+            <Sparkles className="w-3.5 h-3.5 animate-pulse-slow shrink-0 hidden sm:inline" />
           </div>
 
           {/* Action CTAs: PDF Lookbook & Evolution */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center justify-center space-x-3 w-full sm:w-auto">
             <a
               href="/evolution/prashant-portfolio-2024.pdf"
               target="_blank"
@@ -997,8 +997,8 @@ export default function PhotoshopGallery() {
             <Layers className="w-3.5 h-3.5 text-gold" />
             <span>68 Curated High-Definition Deliverables</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-none">
-            PHOTOSHOP & GRAPHIC <span className="text-gradient-gold">MASTERWORKS</span>
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white uppercase leading-none break-words">
+            PHOTOSHOP &amp; GRAPHIC <span className="text-gradient-gold">MASTERWORKS</span>
           </h1>
           <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto shadow-[0_0_12px_#D4AF37]" />
           <p className="text-gray-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
@@ -1031,17 +1031,17 @@ export default function PhotoshopGallery() {
               setInitialFlyerIdx(0);
               setFlyerOverlayOpen(true);
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F5BA42] text-black font-black text-xs uppercase tracking-wider transition-all hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.4)] flex items-center space-x-2 shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#F5BA42] text-black font-black text-xs uppercase tracking-wider transition-all hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.4)] flex items-center justify-center space-x-2 shrink-0 cursor-pointer text-center"
           >
             <span>Open All Flyers (Scrollable Viewport)</span>
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-4 h-4 shrink-0" />
           </button>
         </div>
 
         {/* ── Search & Software Tool Filtering Console ── */}
-        <div className="mb-8 p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
+        <div className="mb-8 p-3 sm:p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-4 shadow-xl">
           {/* Search Input Bar */}
-          <div className="relative w-full lg:w-96">
+          <div className="relative w-full lg:w-80">
             <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -1094,7 +1094,7 @@ export default function PhotoshopGallery() {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex items-center justify-center flex-wrap gap-2.5 mb-12">
+        <div className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2.5 mb-10 sm:mb-12">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
@@ -1195,31 +1195,34 @@ export default function PhotoshopGallery() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Dynamic Footer Banner */}
-        <div className="mt-20 p-8 rounded-2xl glass-card border border-white/10 bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-4">
-          <div className="flex items-center space-x-2 text-xs text-gold font-bold uppercase tracking-widest">
-            <ImageIcon className="w-4 h-4 text-gold" />
-            <span>68-Work Authentic Production Archive</span>
+        {/* Dynamic Footer Banner (Responsive & Zero Overflow) */}
+        <div className="mt-16 sm:mt-20 p-5 sm:p-8 rounded-2xl glass-card border border-white/10 bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-4 w-full max-w-2xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-gold font-bold uppercase tracking-wider text-center">
+            <div className="flex items-center space-x-2">
+              <ImageIcon className="w-4 h-4 text-gold shrink-0" />
+              <span>68-Work Production Archive</span>
+            </div>
           </div>
-          <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed px-2">
             All 68 deliverables represent authentic commercial client assets, marketing collateral, and design milestones created by Prashant Sisodhiya.
           </p>
-          <div className="flex items-center space-x-4 pt-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-md pt-2">
             <Link
               href="/"
-              className="px-6 py-2.5 bg-gold text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-gold-light transition-all duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.25)] cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 bg-gold text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-gold-light transition-all duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.25)] cursor-pointer text-center flex items-center justify-center space-x-2"
             >
-              Back to Portfolio
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>Back to Portfolio</span>
             </Link>
             <button
               onClick={() => {
                 setInitialFlyerIdx(0);
                 setFlyerOverlayOpen(true);
               }}
-              className="px-6 py-2.5 bg-white/5 border border-[#D4AF37]/50 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-[#D4AF37]/15 hover:text-gold transition-all duration-300 cursor-pointer flex items-center space-x-1.5"
+              className="w-full sm:w-auto px-6 py-3 bg-white/5 border border-[#D4AF37]/50 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-[#D4AF37]/15 hover:text-gold transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2 text-center"
             >
-              <span>Scrollable Flyer Overlay</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <span>Scrollable Flyer</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>
@@ -1479,9 +1482,9 @@ export default function PhotoshopGallery() {
                   </div>
 
                   {/* Dynamic Color Palette Token Inspector */}
-                  <div className="flex items-center space-x-2 pt-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                     <span className="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider">Color Tokens:</span>
-                    <div className="flex items-center space-x-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {getArtworkPalette(currentArtwork).map((color) => (
                         <button
                           key={color}
