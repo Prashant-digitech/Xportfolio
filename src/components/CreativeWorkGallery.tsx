@@ -107,13 +107,45 @@ export default function CreativeWorkGallery({ onScrollToMasterArchive }: Creativ
               </button>
             ))}
           </div>
+
+          {/* Dedicated Discipline Section Shortcuts */}
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+            <span className="text-[#64748B] dark:text-[#94A3B8] font-bold uppercase tracking-wider text-[11px] mr-1">
+              Jump to Dedicated Section:
+            </span>
+            <a
+              href="#movie-posters"
+              className="px-3 py-1 rounded-lg bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 font-bold hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
+            >
+              🎬 Movie Posters
+            </a>
+            <a
+              href="#photo-manipulation"
+              className="px-3 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-600 dark:text-purple-400 font-bold hover:bg-purple-500 hover:text-white transition-colors cursor-pointer"
+            >
+              🌌 Photo Manipulation
+            </a>
+            <a
+              href="#social-media"
+              className="px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-600 dark:text-cyan-400 font-bold hover:bg-cyan-500 hover:text-white transition-colors cursor-pointer"
+            >
+              📱 Social Media
+            </a>
+            <a
+              href="#brand-identity"
+              className="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 font-bold hover:bg-amber-500 hover:text-white transition-colors cursor-pointer"
+            >
+              📐 Brand Identity
+            </a>
+          </div>
         </motion.div>
 
-        {/* ── 12 Exhibition Room Showcase Cards Grid ── */}
+        {/* ── 13 Exhibition Room Showcase Cards Grid ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredCategories.map((cat, idx) => (
             <motion.article
               key={cat.id}
+              id={`cat-${cat.id}`}
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.45, delay: idx * 0.05 }}

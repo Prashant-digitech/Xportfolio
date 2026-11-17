@@ -111,7 +111,24 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      const sections = ["home", "work", "visual", "motion", "lab", "process", "websites", "canva-deck", "evolution", "about", "contact"];
+      const sections = [
+        "home",
+        "work",
+        "movie-posters",
+        "photo-manipulation",
+        "social-media",
+        "brand-identity",
+        "creative-gallery",
+        "visual",
+        "motion",
+        "lab",
+        "process",
+        "websites",
+        "canva-deck",
+        "evolution",
+        "about",
+        "contact"
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -199,10 +216,12 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           <div className="hidden lg:flex items-center space-x-1.5">
             {[
               { label: "WORK", id: "work" },
-              { label: "GRAPHICS", id: "creative-gallery" },
+              { label: "POSTERS", id: "movie-posters" },
+              { label: "MANIPULATION", id: "photo-manipulation" },
+              { label: "SOCIAL", id: "social-media" },
+              { label: "BRANDING", id: "brand-identity" },
+              { label: "GALLERY", id: "creative-gallery" },
               { label: "MOTION", id: "motion-lab" },
-              { label: "PROCESS", id: "process" },
-              { label: "ABOUT", id: "about" },
               { label: "RESUME", id: "resume", href: "/resume.pdf" },
               { label: "CONTACT", id: "contact" },
             ].map((item) => (
@@ -509,13 +528,15 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               </button>
 
               {[
-                { label: "WORK", id: "work" },
-                { label: "GRAPHICS", id: "creative-gallery" },
-                { label: "MOTION", id: "motion-lab" },
-                { label: "PROCESS", id: "process" },
-                { label: "ABOUT", id: "about" },
-                { label: "RESUME", id: "resume", href: "/resume.pdf" },
-                { label: "CONTACT", id: "contact" },
+                { label: "PRODUCT & UX WORK", id: "work" },
+                { label: "MOVIE POSTERS & KEYART", id: "movie-posters" },
+                { label: "PHOTO MANIPULATION & ART", id: "photo-manipulation" },
+                { label: "SOCIAL MEDIA & CAMPAIGNS", id: "social-media" },
+                { label: "BRAND IDENTITY & SYSTEMS", id: "brand-identity" },
+                { label: "ALL 13 EXHIBITION ROOMS", id: "creative-gallery" },
+                { label: "MOTION & FILM LAB", id: "motion-lab" },
+                { label: "OFFICIAL RESUME", id: "resume", href: "/resume.pdf" },
+                { label: "GET IN TOUCH", id: "contact" },
               ].map((item) => (
                 item.href ? (
                   <a

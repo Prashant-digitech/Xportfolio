@@ -241,6 +241,40 @@ const ALL_ARTWORKS: PhotoshopArtwork[] = [
     technique: "Multi-layered spark/debris emitters, heroic triangle lighting, and 3D embossed metallic title."
   },
 
+  {
+    id: 51,
+    title: "Theatrical Movie Poster One-Sheet Master",
+    category: "posters",
+    categoryLabel: "Movie Poster",
+    path: "/images/graphics/movie poster.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Chiaroscuro", "Typography Billing"],
+    specs: "27×40 Studio One-Sheet • 300 DPI CMYK",
+    technique: "Atmospheric embers, dramatic character keying, and standard studio credit billing typography."
+  },
+  {
+    id: 52,
+    title: "Underwater: The Abyssal Trench // Theatrical One-Sheet",
+    category: "posters",
+    categoryLabel: "Movie Poster",
+    path: "/images/graphics/my-work/underwater movie poster.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Deep Sea Volumetrics", "Title Typography"],
+    specs: "Theatrical One-Sheet • 300 DPI Master",
+    technique: "Deep marine volumetric god-rays, bioluminescent particle dynamics, and distressed cinematic title design."
+  },
+  {
+    id: 53,
+    title: "Lost Legacy // Theatrical Mystery One-Sheet",
+    category: "posters",
+    categoryLabel: "Movie Poster",
+    path: "/images/graphics/my-work/Lost_Legacy  movie poster.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Atmospheric Haze", "Cinematic Keyart"],
+    specs: "Studio Theatrical Release • 300 DPI",
+    technique: "Moody fog atmospheric lighting, mysterious silhouette narrative, and studio billing credits."
+  },
+
   // ── 4. Magazines & Editorial Publications (20-27) ───────────────────
   {
     id: 20,
@@ -590,19 +624,107 @@ const ALL_ARTWORKS: PhotoshopArtwork[] = [
     tools: ["Photoshop CC", "Motion Stills", "Story Canvas"],
     specs: "1080×1920px Full Vertical HD",
     technique: "9:16 mobile viewport optimization, thumb-friendly safe zones, and vibrant branding."
-  }
+  },
+  {
+    id: 61,
+    title: "Harmonized 9-Grid Instagram Narrative System",
+    category: "social",
+    categoryLabel: "Social Narrative",
+    path: "/images/graphics/my-work/9 grid insta feed.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Grid Architecture", "Social Typography"],
+    specs: "9× Seamless Carousel Matrix • Retina Ready",
+    technique: "Continuous panoramic storytelling across multi-post tiles, cohesive color story, and high brand retention."
+  },
+  {
+    id: 62,
+    title: "High-CTR Master Video Thumbnail Suite",
+    category: "social",
+    categoryLabel: "YouTube Thumbnail",
+    path: "/images/graphics/my-work/youtube_master_thumbnail.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Visual Hierarchy", "High Contrast CTR"],
+    specs: "1280×720 HD • A/B Tested Psychology",
+    technique: "High-contrast visual anchors, expressive facial cutouts, dynamic typography badges, and saturated rim lighting."
+  },
+  {
+    id: 63,
+    title: "Multi-Platform Performance Social Suite",
+    category: "social",
+    categoryLabel: "Social Campaign",
+    path: "/images/graphics/social creatives.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Illustrator", "Campaign Systems"],
+    specs: "Omni-Platform Ad Pack • Meta & LinkedIn",
+    technique: "Multi-ratio responsive keyart, conversion-tested typography hierarchy, and branded promo callouts."
+  },
+  {
+    id: 64,
+    title: "Nike Air HyperCraft // Performance Sneaker Campaign",
+    category: "advertising",
+    categoryLabel: "Commercial Ad",
+    path: "/images/graphics/my-work/shoenew.png",
+    year: "2025",
+    tools: ["Photoshop CC", "Product Retouching", "Sonic Velocity"],
+    specs: "Omni-Channel Stadium Billboard & Digital",
+    technique: "Dynamic zero-gravity shoe suspension, speed vector streaks, and high-frequency sole detailing."
+  },
+  {
+    id: 65,
+    title: "Enterprise Brand Kit & Multi-Touchpoint Identity Suite",
+    category: "advertising",
+    categoryLabel: "Brand Identity",
+    path: "/images/graphics/my-work/brand kit.png",
+    year: "2025",
+    tools: ["Illustrator", "Photoshop", "Token Systems"],
+    specs: "Corporate Brand Manual • Vector Standards",
+    technique: "Complete enterprise identity manual, color token architectures, stationery layouts, and packaging."
+  },
+  {
+    id: 66,
+    title: "Multi-Disciplinary Brandmark & Logo Folio",
+    category: "advertising",
+    categoryLabel: "Logo Design",
+    path: "/images/graphics/my-work/logos.png",
+    year: "2025",
+    tools: ["Illustrator", "Golden Ratio", "Vector Geometry"],
+    specs: "Production Vector Folio • SVG Masters",
+    technique: "Mathematical grid alignment, geometric monogram construction, and multi-concept corporate marks."
+  },
+  {
+    id: 67,
+    title: "Precision Vector Geometric Brandmark & Glyph",
+    category: "advertising",
+    categoryLabel: "Logo Design",
+    path: "/images/graphics/my-work/vector_logo_mark.png",
+    year: "2025",
+    tools: ["Illustrator", "Pathfinder", "Optical Kerning"],
+    specs: "Vector Emblem Master • Resolution Independent",
+    technique: "Sub-pixel vector control, optical weight balancing, and scalable corporate identity glyphs."
+  },
+  {
+    id: 68,
+    title: "3D Architectural Metallic Logo Mockup",
+    category: "advertising",
+    categoryLabel: "Logo Mockup",
+    path: "/images/graphics/my-work/logo mockup.png",
+    year: "2025",
+    tools: ["Photoshop 3D", "Displacement Mapping", "Specular Reflections"],
+    specs: "Architectural Signage Master • 300 DPI",
+    technique: "Realistic brushed steel displacement, textured concrete wall embedding, and warm ambient sunlight."
+  },
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "All Works", count: 50 },
+  { id: "all", label: "All Works", count: 68 },
+  { id: "posters", label: "Theatrical Movie Posters", count: 8 },
+  { id: "compositing", label: "Matte & Compositing", count: 18 },
+  { id: "social", label: "Social Media Creatives", count: 5 },
+  { id: "advertising", label: "Commercial & Brand", count: 14 },
   { id: "flyers", label: "Flyers Collection", count: 5 },
-  { id: "advertising", label: "Commercial & Brands", count: 9 },
-  { id: "compositing", label: "Matte & Compositing", count: 11 },
-  { id: "posters", label: "Theatrical Posters", count: 5 },
   { id: "editorial", label: "Editorial & Magazines", count: 8 },
   { id: "invitations", label: "Invitations & Cards", count: 4 },
   { id: "retouching", label: "Retouch & Color Grade", count: 6 },
-  { id: "social", label: "Social Media Creatives", count: 2 },
 ] as const;
 
 export default function PhotoshopGallery() {
@@ -636,6 +758,36 @@ export default function PhotoshopGallery() {
       document.documentElement.setAttribute("data-accent", accent);
     }
   }, [accent, mounted]);
+
+  // Deep-linking: Support ?cat=posters or #posters directly on load
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get("cat") || urlParams.get("category");
+      const hash = window.location.hash.replace("#", "");
+      const target = (catParam || hash || "").toLowerCase();
+
+      if (target) {
+        if (["posters", "poster", "movie-posters", "theatrical"].includes(target)) {
+          setActiveCategory("posters");
+        } else if (["compositing", "manipulation", "photo-manipulation", "matte", "digital-art"].includes(target)) {
+          setActiveCategory("compositing");
+        } else if (["social", "social-media", "campaigns", "instagram"].includes(target)) {
+          setActiveCategory("social");
+        } else if (["flyers", "flyer", "print"].includes(target)) {
+          setActiveCategory("flyers");
+        } else if (["advertising", "ads", "commercial", "brand", "branding"].includes(target)) {
+          setActiveCategory("advertising");
+        } else if (["editorial", "magazines", "magazine"].includes(target)) {
+          setActiveCategory("editorial");
+        } else if (["invitations", "cards", "stationery"].includes(target)) {
+          setActiveCategory("invitations");
+        } else if (["retouching", "retouch", "color"].includes(target)) {
+          setActiveCategory("retouching");
+        }
+      }
+    }
+  }, []);
 
   // Filtered Artworks
   const filteredArtworks = useMemo(() => {
@@ -705,16 +857,42 @@ export default function PhotoshopGallery() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-8">
         
         {/* Navigation / Header Area */}
-        <header className="flex flex-col sm:flex-row justify-between items-center gap-6 mb-12 border-b border-white/5 pb-8">
+        <header className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12 border-b border-white/5 pb-8">
           
-          {/* Back Home trigger */}
-          <Link 
-            href="/"
-            className="flex items-center space-x-2 px-5 py-2.5 rounded-full border border-white/10 bg-black/50 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all duration-300 group cursor-pointer text-xs font-bold uppercase tracking-wider text-gray-300"
-          >
-            <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
-            <span>Back to Home Base</span>
-          </Link>
+          {/* Back Home trigger & Section Links */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Link 
+              href="/"
+              className="flex items-center space-x-2 px-4 py-2 rounded-full border border-white/10 bg-black/50 hover:border-gold hover:text-gold hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all duration-300 group cursor-pointer text-xs font-bold uppercase tracking-wider text-gray-300"
+            >
+              <ArrowLeft className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" />
+              <span>Home Base</span>
+            </Link>
+            <Link
+              href="/#movie-posters"
+              className="px-3 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 hover:bg-red-500 hover:text-white text-red-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+            >
+              🎬 Movie Posters
+            </Link>
+            <Link
+              href="/#photo-manipulation"
+              className="px-3 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500 hover:text-white text-purple-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+            >
+              🌌 Manipulation
+            </Link>
+            <Link
+              href="/#social-media"
+              className="px-3 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500 hover:text-white text-cyan-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+            >
+              📱 Social Media
+            </Link>
+            <Link
+              href="/#brand-identity"
+              className="px-3 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+            >
+              📐 Brand Identity
+            </Link>
+          </div>
 
           {/* Heading badge */}
           <div className="flex items-center space-x-2.5 text-gold bg-gold/5 border border-gold/20 px-4 py-1.5 rounded-full">
@@ -739,14 +917,14 @@ export default function PhotoshopGallery() {
         <div className="text-center mb-10 space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs font-mono uppercase tracking-widest">
             <Layers className="w-3.5 h-3.5 text-gold" />
-            <span>50 Curated High-Definition Deliverables</span>
+            <span>68 Curated High-Definition Deliverables</span>
           </div>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase leading-none">
             PHOTOSHOP & GRAPHIC <span className="text-gradient-gold">MASTERWORKS</span>
           </h1>
           <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto shadow-[0_0_12px_#D4AF37]" />
           <p className="text-gray-400 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
-            All 50 verified commercial client artworks, marketing flyers, theatrical movie posters, luxury campaigns, editorial publication journals, and surreal matte paintings designed by Prashant Sisodhiya.
+            All 68 verified commercial client artworks, marketing flyers, theatrical movie posters, luxury campaigns, editorial publication journals, and surreal matte paintings designed by Prashant Sisodhiya.
           </p>
         </div>
 

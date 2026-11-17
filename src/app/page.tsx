@@ -34,6 +34,7 @@ import AILab from "@/components/AILab";
 import ThankYouSign from "@/components/ThankYouSign";
 import SmartUploadModal from "@/components/SmartUploadModal";
 import CreativeWorkGallery from "@/components/CreativeWorkGallery";
+import DisciplineSections from "@/components/DisciplineSections";
 import CommandPalette from "@/components/CommandPalette";
 
 export interface ProfileData {
@@ -108,6 +109,17 @@ export default function Home() {
       setUploadModalOpen(true);
     });
 
+    // Hash deep-linking handler for sections like #movie-posters, #photo-manipulation, etc.
+    if (typeof window !== "undefined" && window.location.hash) {
+      setTimeout(() => {
+        const hash = window.location.hash.replace("#", "");
+        const el = document.getElementById(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 400);
+    }
+
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       if (typeof unsubscribeElectron === "function") unsubscribeElectron();
@@ -164,8 +176,12 @@ export default function Home() {
               <ProjectShowcase profile={profile} />
               <SectionSeparator />
 
-              {/* 03: MAJOR SYSTEM — CREATIVE WORK GALLERY (12 EXHIBITION ROOMS & CINEMATIC OVERLAYS) */}
+              {/* 03: MAJOR SYSTEM — CREATIVE WORK GALLERY (13 EXHIBITION ROOMS & DISCIPLINE HUBS) */}
               <CreativeWorkGallery />
+              <SectionSeparator />
+
+              {/* 03-A: DEDICATED DISCIPLINE SECTIONS (MOVIE POSTERS, PHOTO MANIPULATION, SOCIAL MEDIA, BRAND IDENTITY) */}
+              <DisciplineSections />
               <SectionSeparator />
 
               {/* 03-B: VISUAL SYSTEMS & ART DIRECTION (Curated Previews + Complete 30-Artwork Master Archive) */}

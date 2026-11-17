@@ -363,7 +363,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Atmospheric digital composite combining multi-source lighting, surreal environmental layers, and precision texture blending.", 
       img: "/images/graphics/photo manipulation.png", 
       caseStudy: "Inspect Artwork", 
-      figmaUrl: "/photoshop",
+      figmaUrl: "#photo-manipulation",
       statsBadge: "Matte Painting • Compositing",
       role: "Digital Matte Painting · Compositing",
       year: "2025"
@@ -374,7 +374,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "High-concept conceptual artwork exploring surreal dreamscapes, spatial depth, and cinematic color illumination.", 
       img: "/images/graphics/imagination to reality.png", 
       caseStudy: "Inspect Artwork", 
-      figmaUrl: "/photoshop",
+      figmaUrl: "#photo-manipulation",
       statsBadge: "Creative Visual Art",
       role: "Art Direction · Conceptual Art",
       year: "2025"
@@ -385,7 +385,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Theatrical movie poster design featuring tailored typography composition, dramatic character keying, and atmospheric embers.", 
       img: "/images/graphics/movie poster.png", 
       caseStudy: "Inspect Poster", 
-      figmaUrl: "/photoshop",
+      figmaUrl: "#movie-posters",
       statsBadge: "Theatrical Print • High Res",
       role: "Poster Design · Theatrical Keyart",
       year: "2025"
@@ -396,7 +396,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Comprehensive corporate brand kit including typography hierarchy, color palette definitions, and business stationery.", 
       img: "/images/graphics/branding.png", 
       caseStudy: "View Brand Kit", 
-      figmaUrl: "#work",
+      figmaUrl: "#brand-identity",
       statsBadge: "Full Brand System",
       role: "Brand Identity · Guidelines",
       year: "2025"
@@ -407,7 +407,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Secondary brand extension showcasing packaging mockups, logo variations, and high-impact vector iconography.", 
       img: "/images/graphics/branding2.png", 
       caseStudy: "View Collateral", 
-      figmaUrl: "#work",
+      figmaUrl: "#brand-identity",
       statsBadge: "Vector & Packaging",
       role: "Visual Design · Packaging Systems",
       year: "2025"
@@ -418,7 +418,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Modern publication cover layout with bold editorial typography, structured column grids, and refined photo treatment.", 
       img: "/images/graphics/magazine book cover.png", 
       caseStudy: "View Cover", 
-      figmaUrl: "/photoshop",
+      figmaUrl: "/photoshop?cat=editorial",
       statsBadge: "Editorial Typography",
       role: "Editorial Design · Publication Layout",
       year: "2025"
@@ -429,7 +429,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "High-converting social advertising pack crafted for Instagram, LinkedIn, and Facebook marketing campaigns.", 
       img: "/images/graphics/social creatives.png", 
       caseStudy: "View Campaign", 
-      figmaUrl: "#work",
+      figmaUrl: "#social-media",
       statsBadge: "Ad Creatives • High CTR",
       role: "Social Media Design · Ad Creatives",
       year: "2025"
@@ -440,7 +440,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Print-ready promotional flyer featuring dynamic geometry, vibrant color blocking, and clear call-to-action flow.", 
       img: "/images/graphics/flyerdesign.png", 
       caseStudy: "View Flyer", 
-      figmaUrl: "#work",
+      figmaUrl: "#brand-identity",
       statsBadge: "Print Ready • CMYK",
       role: "Graphic Design · Print Collateral",
       year: "2025"
@@ -451,7 +451,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       description: "Bespoke invitation card typography with gold foil accents, tactile minimalist border, and luxury layout aesthetics.", 
       img: "/images/graphics/invitation card.png", 
       caseStudy: "View Invitation", 
-      figmaUrl: "#work",
+      figmaUrl: "#brand-identity",
       statsBadge: "Gold Foil Finish",
       role: "Graphic Design · Bespoke Stationery",
       year: "2025"
@@ -953,6 +953,14 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                             }
                           } else if (p.uxProjectId) {
                             handleOpenCaseStudy(p.uxProjectId);
+                          } else if (p.figmaUrl.startsWith("#")) {
+                            const targetId = p.figmaUrl.replace("#", "");
+                            const el = document.getElementById(targetId);
+                            if (el) {
+                              el.scrollIntoView({ behavior: "smooth" });
+                            } else {
+                              window.location.hash = p.figmaUrl;
+                            }
                           } else if (p.figmaUrl.startsWith("/")) {
                             window.location.href = p.figmaUrl;
                           }
@@ -1091,6 +1099,22 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                             );
                           })()}
                         </div>
+                      ) : p.figmaUrl.startsWith("#") ? (
+                        <button 
+                          onClick={() => {
+                            const targetId = p.figmaUrl.replace("#", "");
+                            const el = document.getElementById(targetId);
+                            if (el) {
+                              el.scrollIntoView({ behavior: "smooth" });
+                            } else {
+                              window.location.hash = p.figmaUrl;
+                            }
+                          }}
+                          className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
+                        >
+                          <span>{p.category === "graphics" ? "EXPLORE SECTION & GALLERY →" : "EXPLORE PROJECT →"}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       ) : p.figmaUrl.startsWith("/") ? (
                         <a 
                           href={p.figmaUrl} 
