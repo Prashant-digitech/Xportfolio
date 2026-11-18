@@ -352,12 +352,20 @@ export default function Home() {
           />
         )}
 
-        {/* Experience Control Center (Phase 12) */}
+        {/* Experience Control Center (Universal App Settings & Preferences Menu) */}
         <ExperienceControlCenter
           isOpen={controlCenterOpen}
           onClose={() => setControlCenterOpen(false)}
           preferences={preferences}
           onUpdatePreferences={handleUpdatePreferences}
+          profile={profile}
+          onUpdateProfile={updateProfile}
+          recruiterMode={recruiterMode}
+          onToggleRecruiterMode={toggleRecruiterMode}
+          currentJourney={visitorJourney}
+          onSelectJourney={handleSelectJourney}
+          onOpenUpload={() => setUploadModalOpen(true)}
+          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         />
       </div>
     </>

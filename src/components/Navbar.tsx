@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX, ExternalLink } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ProfileData } from "@/app/page";
 import QRCode from "qrcode";
@@ -451,12 +452,18 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               <Upload className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
             </button>
 
-            {/* 5. Settings Gear */}
+            {/* 5. Settings Gear (Opens Full App Settings & Preferences Menu) */}
             <button 
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => {
+                if (onOpenControlCenter) {
+                  onOpenControlCenter();
+                } else {
+                  setSettingsOpen(true);
+                }
+              }}
               className="h-[38px] w-[38px] min-w-[38px] min-h-[38px] rounded-full border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:rotate-90 transition-all duration-300 flex items-center justify-center cursor-pointer shadow-sm"
-              title="Settings"
-              aria-label="Settings"
+              title="App Settings & Preferences (Appearance, Audio, Motion, Personas)"
+              aria-label="Settings & Preferences Menu"
             >
               <Settings className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
             </button>
@@ -508,10 +515,17 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                   </div>
                   
                   <button 
-                    onClick={() => { setAvatarOpen(false); setSettingsOpen(true); }}
-                    className="w-full py-2 border border-gold/40 hover:border-gold text-[#B8941F] dark:text-gold hover:bg-gold/10 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors duration-200"
+                    onClick={() => { 
+                      setAvatarOpen(false); 
+                      if (onOpenControlCenter) {
+                        onOpenControlCenter();
+                      } else {
+                        setSettingsOpen(true);
+                      }
+                    }}
+                    className="w-full py-2 border border-gold/40 hover:border-gold text-[#B8941F] dark:text-gold hover:bg-gold/10 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
                   >
-                    Manage Settings
+                    Manage All App Settings
                   </button>
                 </div>
               </div>
@@ -552,179 +566,212 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           </div>
         </div>
 
-        {/* Mobile Drawer menu */}
-        {mobileMenuOpen && (
-          <nav aria-label="Mobile Navigation Drawer" className="md:hidden fixed inset-0 top-[72px] bg-[#FAFAF7]/98 dark:bg-[#090A0E]/98 backdrop-blur-xl border-t border-black/10 dark:border-white/10 z-40 transition-all duration-300 animate-fade-in overflow-y-auto">
-            <div className="flex flex-col space-y-3.5 p-6 h-full justify-start items-center">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCommandPalette?.();
-                }}
-                className="w-full max-w-[280px] min-h-[44px] flex items-center justify-center space-x-2 font-bold text-xs uppercase tracking-wider rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/40 text-[#003882] dark:text-[#00E5FF] shadow-sm"
-              >
-                <Search className="w-4 h-4" />
-                <span>Search Portfolio (⌘K)</span>
-              </button>
+      </nav>
 
-              {[
-                { label: "PRODUCT & UX WORK", id: "work" },
-                { label: "MOVIE POSTERS & KEYART", id: "movie-posters" },
-                { label: "PHOTO MANIPULATION & ART", id: "photo-manipulation" },
-                { label: "SOCIAL MEDIA & CAMPAIGNS", id: "social-media" },
-                { label: "BRAND IDENTITY & SYSTEMS", id: "brand-identity" },
-                { label: "ALL 13 EXHIBITION ROOMS", id: "creative-gallery" },
-                { label: "MOTION & FILM LAB", id: "motion-lab" },
-                { label: "OFFICIAL RESUME", id: "resume", href: "/resume.pdf" },
-                { label: "GET IN TOUCH", id: "contact" },
-              ].map((item) => (
-                item.href ? (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-full max-w-[280px] min-h-[44px] flex items-center justify-center font-bold text-xs uppercase tracking-wider rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] transition-all duration-200"
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className={`w-full max-w-[280px] min-h-[44px] flex items-center justify-center font-bold text-xs uppercase tracking-wider rounded-full border transition-all duration-200 cursor-pointer ${
-                      activeSection === item.id 
-                        ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]" 
-                        : "border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                )
-              ))}
-              
-              {/* Mobile Experience Controls Row */}
-              <div className="grid grid-cols-2 gap-2 w-full max-w-[280px] mt-2">
+      {/* ── Modern Full-Screen Mobile Drawer (Rendered outside navbar to prevent containing-block clipping) ── */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div 
+            className="md:hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-xl flex flex-col justify-start"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation Drawer"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full h-[100dvh] max-h-[100dvh] flex flex-col bg-[#FAFAF7] dark:bg-[#07090F] text-[#0A0F1D] dark:text-white overflow-hidden shadow-2xl font-sans"
+            >
+              {/* Top Drawer Header */}
+              <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-white/10 bg-white/80 dark:bg-[#0A0E18]/90 backdrop-blur-md shrink-0">
+                <div 
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    scrollToSection("home");
+                  }}
+                  className="flex items-center space-x-2.5 cursor-pointer"
+                >
+                  <div className="w-9 h-9 bg-[#0d0d0d] border border-cyan-400 rounded-xl flex items-center justify-center font-bold text-sm text-cyan-400 shadow-[0_0_12px_rgba(0,240,255,0.4)]">
+                    PS
+                  </div>
+                  <div>
+                    <span className="font-extrabold text-xs tracking-wider block text-[#111318] dark:text-white">
+                      {profile.name}
+                    </span>
+                    <span className="text-[10px] text-emerald-500 font-mono flex items-center gap-1 font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Available for Hire
+                    </span>
+                  </div>
+                </div>
+
+                {/* Close Button */}
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="min-w-[44px] min-h-[44px] rounded-xl border border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white cursor-pointer transition-colors"
+                  aria-label="Close Mobile Menu"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Scrollable Navigation Body */}
+              <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5 custom-scrollbar">
+                
+                {/* Search Quick Action (⌘K) */}
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenControlCenter?.();
+                    onOpenCommandPalette?.();
                   }}
-                  className="py-2.5 px-3 rounded-xl border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 text-white"
+                  className="w-full py-3 px-4 rounded-2xl bg-[#00E5FF]/10 hover:bg-[#00E5FF]/15 border border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] text-xs font-bold uppercase tracking-wider flex items-center justify-between shadow-sm cursor-pointer transition-all"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-[#00E5FF]" />
-                  <span>Controls</span>
+                  <div className="flex items-center space-x-2.5">
+                    <Search className="w-4 h-4" />
+                    <span>Search Projects &amp; Disciplines</span>
+                  </div>
+                  <kbd className="px-2 py-0.5 rounded bg-black/10 dark:bg-black/30 text-[10px] font-mono">⌘K</kbd>
                 </button>
-                <button
-                  onClick={onToggleSound}
-                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 ${
-                    soundEnabled
-                      ? "bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF]"
-                      : "bg-white dark:bg-[#1A1F2B] border-gray-200 dark:border-[#2A3441] text-gray-400"
-                  }`}
-                >
-                  {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  <span>{soundEnabled ? "Audio ON" : "Audio OFF"}</span>
-                </button>
-              </div>
 
-              {/* Mobile 2-way Theme Selection Row */}
-              <div className="flex bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-1.5 w-full max-w-[280px] justify-between items-center mt-2">
+                {/* Full Settings & Preferences Hub Trigger Banner */}
                 <button
-                  onClick={() => setTheme("light")}
-                  className={`flex items-center justify-center space-x-1.5 flex-grow py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${!isDark ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-black shadow-sm font-extrabold" : "text-[#1E293B] dark:text-gray-400"}`}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    if (onOpenControlCenter) {
+                      onOpenControlCenter();
+                    } else {
+                      setSettingsOpen(true);
+                    }
+                  }}
+                  className="w-full p-4 rounded-2xl bg-gradient-to-r from-gold/15 via-[#00E5FF]/15 to-purple-500/15 border border-gold/40 hover:border-gold text-left flex items-center justify-between cursor-pointer group shadow-md transition-all"
                 >
-                  <Sun className="w-4 h-4" />
-                  <span>Light Mode</span>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold shadow-sm">
+                      <Sliders className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold text-[#111318] dark:text-white uppercase tracking-wider block">
+                        Full Settings &amp; Preferences Menu
+                      </span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400 block mt-0.5">
+                        Themes, audio feedback, motion, visitor lenses &amp; tools
+                      </span>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-gold text-black font-extrabold text-[10px] font-mono shrink-0">
+                    OPEN ⚙️
+                  </span>
                 </button>
-                <button
-                  onClick={() => setTheme("dark")}
-                  className={`flex items-center justify-center space-x-1.5 flex-grow py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${isDark ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-black shadow-sm font-extrabold" : "text-[#1E293B] dark:text-gray-400"}`}
-                >
-                  <Moon className="w-4 h-4" />
-                  <span>Dark Mode</span>
-                </button>
-              </div>
 
-              {/* Mobile Accent Selection Row */}
-              <div className="flex flex-col w-full max-w-[280px] mt-3 space-y-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#1E293B] dark:text-gray-400 text-center">
-                  Color Accent System
-                </span>
-                <div className="flex bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-1 justify-between items-center">
-                  {(["blue", "gold", "violet"] as const).map((acc) => {
-                    const isSelected = (profile.accent || "gold") === acc;
-                    const config = {
-                      blue: { label: "Cyan", dot: "bg-[#003882] dark:bg-[#00E5FF]", active: "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A]" },
-                      gold: { label: "Gold", dot: "bg-[#78350F] dark:bg-[#F5C84B]", active: "bg-[#78350F] text-white dark:bg-[#F5C84B] dark:text-[#06070A]" },
-                      violet: { label: "Violet", dot: "bg-[#4C1D95] dark:bg-[#D8B4FE]", active: "bg-[#4C1D95] text-white dark:bg-[#D8B4FE] dark:text-[#06070A]" },
-                    }[acc];
-                    return (
-                      <button
-                        key={acc}
-                        onClick={() => {
-                          onUpdateProfile({ ...profile, accent: acc });
-                          setEditForm((prev) => ({ ...prev, accent: acc }));
-                          document.documentElement.setAttribute("data-accent", acc);
-                        }}
-                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 transition-all cursor-pointer ${
-                          isSelected ? `${config.active} font-black shadow-sm` : "text-[#1E293B] dark:text-gray-400"
-                        }`}
-                      >
-                        <span className={`w-2 h-2 rounded-full ${config.dot}`} />
-                        <span>{config.label}</span>
-                      </button>
-                    );
-                  })}
+                {/* Primary Navigation Hub */}
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 block px-1 mb-2">
+                    Portfolio Navigation
+                  </span>
+                  {[
+                    { label: "Selected Flagship Work", id: "work", icon: "🏆", badge: "01-08" },
+                    { label: "Theatrical Movie Posters", id: "movie-posters", icon: "🎬", badge: "Keyart" },
+                    { label: "Photo Manipulation & Art", id: "photo-manipulation", icon: "🎨", badge: "Composites" },
+                    { label: "Social Media Campaigns", id: "social-media", icon: "📱", badge: "Ads" },
+                    { label: "Brand Identity & Systems", id: "brand-identity", icon: "⚡", badge: "Vectors" },
+                    { label: "13 Exhibition Rooms", id: "creative-gallery", icon: "🏛️", badge: "All Art" },
+                    { label: "Motion & Film Lab", id: "motion-lab", icon: "🎞️", badge: "4K Video" },
+                    { label: "Career Timeline", id: "career-timeline", icon: "⏳", badge: "Milestones" },
+                    { label: "Skill Constellation", id: "skills", icon: "🌌", badge: "8 Groups" },
+                    { label: "Before / After Explorer", id: "before-after", icon: "🔄", badge: "Interactive" },
+                    { label: "Get In Touch", id: "contact", icon: "✉️", badge: "Inquire" },
+                  ].map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        scrollToSection(item.id);
+                      }}
+                      className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between text-xs font-bold transition-all cursor-pointer ${
+                        activeSection === item.id
+                          ? "bg-[#003882]/10 dark:bg-[#00E5FF]/10 border-[#003882] dark:border-[#00E5FF] text-[#003882] dark:text-[#00E5FF] shadow-sm font-extrabold"
+                          : "bg-white dark:bg-[#101420] border-gray-200 dark:border-white/5 text-gray-700 dark:text-gray-200 hover:border-gold hover:text-gold"
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2.5">
+                        <span className="text-base">{item.icon}</span>
+                        <span>{item.label}</span>
+                      </div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-gray-500 dark:text-gray-400">
+                        {item.badge}
+                      </span>
+                    </button>
+                  ))}
                 </div>
-              </div>
 
-              <div className="flex flex-col items-center space-y-4 pt-6 border-t border-black/10 dark:border-white/10 w-full justify-center">
-                <button
-                  onClick={() => { onToggleRecruiterMode(!recruiterMode); setMobileMenuOpen(false); }}
-                  className={`w-full max-w-[280px] py-3 rounded-xl border-[1.5px] text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer ${
-                    recruiterMode
-                      ? "bg-[#78350F] text-white dark:bg-[#F5C84B] dark:text-black border-[#78350F] dark:border-[#F5C84B] shadow-md"
-                      : "bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] border-gray-300 dark:border-[#2A3441]"
-                  }`}
-                  aria-pressed={recruiterMode}
-                  aria-label={recruiterMode ? "Exit Recruiter View" : "Enable Recruiter View"}
-                >
-                  <Briefcase className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
-                  <span>{recruiterMode ? "Exit Recruiter View" : "Recruiter View"}</span>
-                </button>
+                {/* Quick Controls Row */}
+                <div className="pt-2 space-y-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 block px-1">
+                    Quick Controls
+                  </span>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => {
+                        setTheme(isDark ? "light" : "dark");
+                      }}
+                      className="py-3 px-3 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#101420] text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer"
+                    >
+                      {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cyan-500" />}
+                      <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
+                    </button>
 
-                <button
-                  onClick={() => { setMobileMenuOpen(false); onOpenUpload?.(); }}
-                  className="w-full max-w-[280px] py-3 rounded-xl border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-sm"
-                >
-                  <Upload className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
-                  <span>Asset Intelligence Studio</span>
-                </button>
-                <div className="flex space-x-4">
-                  <button 
-                    onClick={() => { setMobileMenuOpen(false); setSettingsOpen(true); }}
-                    className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#0A0F1D] dark:text-gray-300 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    title="Settings"
-                    aria-label="Settings"
+                    <button
+                      onClick={() => {
+                        onToggleSound?.();
+                      }}
+                      className={`py-3 px-3 rounded-xl border text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer ${
+                        soundEnabled
+                          ? "bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF]"
+                          : "border-gray-200 dark:border-white/10 bg-white dark:bg-[#101420] text-gray-500 dark:text-gray-400"
+                      }`}
+                    >
+                      {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                      <span>{soundEnabled ? "Audio ON" : "Audio OFF"}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* External Links Strip */}
+                <div className="pt-2 pb-8 flex items-center justify-between gap-2 border-t border-gray-200 dark:border-white/10">
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3 px-4 rounded-xl bg-gold text-black font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-1.5 shadow-md"
                   >
-                    <Settings className="w-6 h-6 text-[#003882] dark:text-[#00E5FF]" />
-                  </button>
-                  <button 
-                    onClick={() => { setMobileMenuOpen(false); setAvatarOpen(true); }}
-                    className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center bg-white dark:bg-[#1A1F2B] rounded-full border border-gray-300 dark:border-[#2A3441] text-[#003882] dark:text-[#00E5FF] shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    title="Profile"
-                    aria-label="Profile Avatar"
+                    <span>Official Resume</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+
+                  <button
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (onOpenControlCenter) {
+                        onOpenControlCenter();
+                      } else {
+                        setSettingsOpen(true);
+                      }
+                    }}
+                    className="p-3 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#101420] text-gray-700 dark:text-gray-200 cursor-pointer"
+                    title="All App Settings"
+                    aria-label="All App Settings"
                   >
-                    <User className="w-6 h-6" />
+                    <Settings className="w-5 h-5 text-gold" />
                   </button>
                 </div>
+
               </div>
-            </div>
-          </nav>
+            </motion.div>
+          </div>
         )}
-      </nav>
+      </AnimatePresence>
 
       {/* Settings Drawer Overlay */}
       {settingsOpen && (
