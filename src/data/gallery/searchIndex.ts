@@ -121,6 +121,13 @@ export function buildSearchIndex(): SearchEntry[] {
   // 5. Labs & Key Sections
   const labSections = [
     { id: "sec-deepastro", title: "DeepAstro AI Life Intelligence", target: "deepastro", desc: "Astrological intelligence platform case study" },
+    { id: "sec-movie-posters", title: "Movie Posters & Theatrical Keyart", target: "movie-posters", desc: "Original cinematic one-sheets, billing blocks & festival keyart" },
+    { id: "sec-photo-manipulation", title: "Photo Manipulation & Surreal Matte Art", target: "photo-manipulation", desc: "16-bit compositing, volumetric passes & fine-art painting" },
+    { id: "sec-social-media", title: "Social Media & Performance Campaigns", target: "social-media", desc: "High-CTR 9-grid narratives, YouTube master thumbnails & ads" },
+    { id: "sec-brand-identity", title: "Brand Identity & Vector Systems", target: "brand-identity", desc: "Corporate identity manuals, logos, stationery & vector glyphs" },
+    { id: "sec-skills", title: "Skill Universe & Interactive Constellation", target: "skills", desc: "Interactive node network of technical competencies & tools" },
+    { id: "sec-process", title: "UX Design Process & Heuristic Framework", target: "process", desc: "Nielsen Norman heuristics, design tokens & design sprints" },
+    { id: "sec-before-after", title: "Interface Transformation (Before / After)", target: "before-after", desc: "Interactive comparison sliders from wireframe to final UI" },
     { id: "sec-figma-lab", title: "Figma Lab & Design Systems", target: "figma-lab", desc: "Interactive wireframes, token hierarchy and prototypes" },
     { id: "sec-evolution", title: "Design Evolution (2020 → 2026)", target: "evolution", desc: "Chronological journey from visual craft to systemic product design" },
     { id: "sec-canva-deck", title: "Canva Executive Deck (26 Slides)", target: "presentation-deck", desc: "Full slide presentation viewer" },
@@ -152,6 +159,28 @@ export function buildSearchIndex(): SearchEntry[] {
     keywords: ["resume", "cv", "download", "pdf", "bio", "experience"],
     actionType: "open_link",
     target: "/resume.pdf",
+  });
+
+  entries.push({
+    id: "action-photoshop-vault",
+    title: "Photoshop & Graphic Masterworks (68 Works)",
+    category: "action",
+    categoryBadge: "Archive Vault",
+    description: "Explore the dedicated full-screen 68-artwork production vault",
+    keywords: ["photoshop", "vault", "gallery", "68", "graphics", "flyer", "poster"],
+    actionType: "open_link",
+    target: "/photoshop",
+  });
+
+  entries.push({
+    id: "action-lookbook",
+    title: "Download Curated Visual Lookbook PDF",
+    category: "action",
+    categoryBadge: "Portfolio PDF",
+    description: "43MB comprehensive visual lookbook of commercial brand and graphic work",
+    keywords: ["lookbook", "pdf", "download", "portfolio", "deck"],
+    actionType: "open_link",
+    target: "/evolution/prashant-portfolio-2024.pdf",
   });
 
   entries.push({

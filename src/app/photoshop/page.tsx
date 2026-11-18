@@ -1199,17 +1199,17 @@ export default function PhotoshopGallery() {
         <div className="mt-16 sm:mt-20 p-5 sm:p-8 rounded-2xl glass-card border border-white/10 bg-white/[0.02] text-center flex flex-col items-center justify-center space-y-4 w-full max-w-2xl mx-auto">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-gold font-bold uppercase tracking-wider text-center">
             <div className="flex items-center space-x-2">
-              <ImageIcon className="w-4 h-4 text-gold shrink-0" />
+              <Sparkles className="w-4 h-4 text-gold shrink-0" />
               <span>68-Work Production Archive</span>
             </div>
           </div>
           <p className="text-xs sm:text-sm text-gray-400 max-w-xl leading-relaxed px-2">
             All 68 deliverables represent authentic commercial client assets, marketing collateral, and design milestones created by Prashant Sisodhiya.
           </p>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-md pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md pt-3">
             <Link
               href="/"
-              className="w-full sm:w-auto px-6 py-3 bg-gold text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-gold-light transition-all duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.25)] cursor-pointer text-center flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-gold text-black font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-gold-light transition-all duration-300 shadow-[0_4px_16px_rgba(212,175,55,0.25)] cursor-pointer text-center flex items-center justify-center space-x-2 shrink-0"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Back to Portfolio</span>
@@ -1219,7 +1219,7 @@ export default function PhotoshopGallery() {
                 setInitialFlyerIdx(0);
                 setFlyerOverlayOpen(true);
               }}
-              className="w-full sm:w-auto px-6 py-3 bg-white/5 border border-[#D4AF37]/50 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-[#D4AF37]/15 hover:text-gold transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2 text-center"
+              className="w-full sm:w-auto px-6 py-3 min-h-[44px] bg-white/5 border border-[#D4AF37]/50 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl hover:bg-[#D4AF37]/15 hover:text-gold transition-all duration-300 cursor-pointer flex items-center justify-center space-x-2 text-center shrink-0"
             >
               <span>Scrollable Flyer</span>
               <ArrowUpRight className="w-4 h-4 shrink-0" />

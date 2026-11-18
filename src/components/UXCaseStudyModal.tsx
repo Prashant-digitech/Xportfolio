@@ -39,6 +39,8 @@ export default function UXCaseStudyModal({
   const [expandedEvidenceImg, setExpandedEvidenceImg] = useState<{ url: string; title: string; badge: string; idx?: number } | null>(null);
   const [lightboxZoom, setLightboxZoom] = useState<number>(1);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [readingProgress, setReadingProgress] = useState<number>(0);
+  const modalBodyRef = useRef<HTMLDivElement>(null);
   const [inAppReaderOpen, setInAppReaderOpen] = useState<boolean>(false);
   
   // UX Lens state
@@ -186,9 +188,19 @@ export default function UXCaseStudyModal({
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
+      const shareUrl = `${window.location.origin}${window.location.pathname}?project=${project.id}`;
+      navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  const handleModalScroll = () => {
+    if (modalBodyRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = modalBodyRef.current;
+      const totalScrollable = scrollHeight - clientHeight;
+      const progress = totalScrollable > 0 ? Math.min(100, Math.max(0, (scrollTop / totalScrollable) * 100)) : 0;
+      setReadingProgress(progress);
     }
   };
 
@@ -361,8 +373,20 @@ export default function UXCaseStudyModal({
           ))}
         </nav>
 
+        {/* Reading Progress Bar (Phase 4) */}
+        <div className="w-full h-[2.5px] bg-white/5 relative overflow-hidden z-20 shrink-0">
+          <div 
+            className="h-full bg-gradient-to-r from-gold via-cyan-400 to-[#F5BA42] transition-all duration-100 ease-out"
+            style={{ width: `${readingProgress}%` }}
+          />
+        </div>
+
         {/* Modal Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 space-y-10 focus:outline-none">
+        <div 
+          ref={modalBodyRef}
+          onScroll={handleModalScroll}
+          className="flex-1 overflow-y-auto px-4 sm:px-8 py-6 space-y-10 focus:outline-none"
+        >
           
           {/* TAB 1: OVERVIEW & SCOPE */}
           {activeTab === "overview" && (

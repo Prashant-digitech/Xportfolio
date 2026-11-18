@@ -27,6 +27,7 @@ import CertificationVault from "@/components/CertificationVault";
 import ClientTrust from "@/components/ClientTrust";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import CanvaPortfolioDeck from "@/components/CanvaPortfolioDeck";
+import CareerTimeline from "@/components/CareerTimeline";
 import DesignEvolution from "@/components/DesignEvolution";
 import ClientWebsites from "@/components/ClientWebsites";
 import AstroSageShowcase from "@/components/AstroSageShowcase";
@@ -36,6 +37,9 @@ import SmartUploadModal from "@/components/SmartUploadModal";
 import CreativeWorkGallery from "@/components/CreativeWorkGallery";
 import DisciplineSections from "@/components/DisciplineSections";
 import CommandPalette from "@/components/CommandPalette";
+import VisitorJourneyNavigator, { VisitorJourneyId } from "@/components/VisitorJourneyNavigator";
+import ExperienceControlCenter, { ExperiencePreferences } from "@/components/ExperienceControlCenter";
+import { soundManager } from "@/utils/audioSystem";
 
 export interface ProfileData {
   name: string;
@@ -71,6 +75,16 @@ export default function Home() {
   const [recruiterMode, setRecruiterMode] = useState<boolean>(false);
   const [uploadModalOpen, setUploadModalOpen] = useState<boolean>(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
+  const [controlCenterOpen, setControlCenterOpen] = useState<boolean>(false);
+  const [visitorJourney, setVisitorJourney] = useState<VisitorJourneyId>("all");
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [preferences, setPreferences] = useState<ExperiencePreferences>({
+    motion: "full",
+    cursor: true,
+    sound: false,
+    visualFx: "full",
+    accent: "gold"
+  });
   const [mounted, setMounted] = useState<boolean>(false);
 
   useEffect(() => {
@@ -87,6 +101,31 @@ export default function Home() {
     const savedMode = localStorage.getItem("recruiterMode");
     if (savedMode) {
       setRecruiterMode(savedMode === "true");
+    }
+
+    const savedJourney = localStorage.getItem("visitor_journey") as VisitorJourneyId;
+    if (savedJourney && ["recruiter", "client", "director", "student"].includes(savedJourney)) {
+      setVisitorJourney(savedJourney);
+    }
+
+    const isAudioOn = soundManager.getEnabled();
+    setSoundEnabled(isAudioOn);
+
+    const savedMotion = localStorage.getItem("motion_mode") as "full" | "reduced" | "minimal";
+    const savedVisual = localStorage.getItem("visual_fx") as "full" | "optimized";
+    const savedCursor = localStorage.getItem("cursor_fx");
+    
+    setPreferences((prev) => ({
+      ...prev,
+      motion: savedMotion || "full",
+      visualFx: savedVisual || "full",
+      cursor: savedCursor !== null ? savedCursor === "true" : true,
+      sound: isAudioOn,
+      accent: profile.accent || "gold"
+    }));
+
+    if (savedMotion) {
+      document.documentElement.setAttribute("data-motion", savedMotion);
     }
 
     // Keyboard shortcuts:
@@ -132,6 +171,31 @@ export default function Home() {
     }
   }, [profile.accent, mounted]);
 
+  const handleUpdatePreferences = (newPrefs: ExperiencePreferences) => {
+    setPreferences(newPrefs);
+    setSoundEnabled(newPrefs.sound);
+    localStorage.setItem("motion_mode", newPrefs.motion);
+    localStorage.setItem("visual_fx", newPrefs.visualFx);
+    localStorage.setItem("cursor_fx", String(newPrefs.cursor));
+    document.documentElement.setAttribute("data-motion", newPrefs.motion);
+    if (newPrefs.accent !== profile.accent) {
+      updateProfile({ ...profile, accent: newPrefs.accent });
+    }
+  };
+
+  const handleToggleSound = () => {
+    const next = soundManager.toggle();
+    setSoundEnabled(next);
+    setPreferences((prev) => ({ ...prev, sound: next }));
+  };
+
+  const handleSelectJourney = (j: VisitorJourneyId) => {
+    setVisitorJourney(j);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("visitor_journey", j);
+    }
+  };
+
   const updateProfile = (newProfile: ProfileData) => {
     setProfile(newProfile);
     localStorage.setItem("profile", JSON.stringify(newProfile));
@@ -145,7 +209,7 @@ export default function Home() {
   return (
     <>
       {/* Custom Cursor for Ultra Premium feel (disabled in recruiter mode) */}
-      {mounted && !recruiterMode && <CustomCursor />}
+      {mounted && !recruiterMode && preferences.cursor && <CustomCursor />}
 
       {/* Dynamic Animated Particles in Background (disabled in recruiter mode) */}
       {mounted && !recruiterMode && <BackgroundParticles accent={profile.accent} />}
@@ -160,6 +224,9 @@ export default function Home() {
           onToggleRecruiterMode={toggleRecruiterMode}
           onOpenUpload={() => setUploadModalOpen(true)}
           onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+          onOpenControlCenter={() => setControlCenterOpen(true)}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
         />
 
         {/* Content sections */}
@@ -221,6 +288,8 @@ export default function Home() {
               {/* 09: MULTIDISCIPLINARY JOURNEY & CREDENTIALS */}
               <About profile={profile} />
               <SectionSeparator />
+              <CareerTimeline profile={profile} />
+              <SectionSeparator />
               <CertificationVault />
               <SectionSeparator />
               <CommandCenter profile={profile} />
@@ -272,6 +341,23 @@ export default function Home() {
         <CommandPalette
           isOpen={commandPaletteOpen}
           onClose={() => setCommandPaletteOpen(false)}
+        />
+
+        {/* Adaptive Visitor Journey Navigator (Phase 2) */}
+        {mounted && !recruiterMode && (
+          <VisitorJourneyNavigator
+            currentJourney={visitorJourney}
+            onSelectJourney={handleSelectJourney}
+            onOpenRecruiterDossier={() => setRecruiterMode(true)}
+          />
+        )}
+
+        {/* Experience Control Center (Phase 12) */}
+        <ExperienceControlCenter
+          isOpen={controlCenterOpen}
+          onClose={() => setControlCenterOpen(false)}
+          preferences={preferences}
+          onUpdatePreferences={handleUpdatePreferences}
         />
       </div>
     </>

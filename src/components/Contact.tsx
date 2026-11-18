@@ -1,42 +1,128 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, User, PenTool, MessageSquare } from "lucide-react";
+import { 
+  Phone, Mail, MapPin, Clock, Send, CheckCircle2, User, PenTool, 
+  MessageSquare, Copy, Check, Briefcase, Rocket, Handshake, GraduationCap, AlertCircle
+} from "lucide-react";
 import confetti from "canvas-confetti";
-
-
 import { ProfileData } from "@/app/page";
 import { useMagnetic } from "@/hooks/useAnimations";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { soundManager } from "@/utils/audioSystem";
 
 interface ContactProps {
   profile: ProfileData;
 }
 
+type InquiryIntent = "fulltime" | "contract" | "collab" | "mentorship";
+
+interface IntentOption {
+  id: InquiryIntent;
+  label: string;
+  badge: string;
+  icon: any;
+  prefilledSubject: string;
+}
+
+const INTENT_OPTIONS: IntentOption[] = [
+  {
+    id: "fulltime",
+    label: "Full-Time Hiring",
+    badge: "CAREER OPPORTUNITY",
+    icon: Briefcase,
+    prefilledSubject: "[Hiring Opportunity] Senior Product Designer / UX Lead"
+  },
+  {
+    id: "contract",
+    label: "Freelance & Sprint",
+    badge: "PROJECT CONTRACT",
+    icon: Rocket,
+    prefilledSubject: "[Project Inquiry] Product Design Sprint & UX Systems"
+  },
+  {
+    id: "collab",
+    label: "Strategic Advisory",
+    badge: "PARTNERSHIP",
+    icon: Handshake,
+    prefilledSubject: "[Collaboration] Strategic Design Exploration & Advisory"
+  },
+  {
+    id: "mentorship",
+    label: "Mentorship & Speaking",
+    badge: "WORKSHOP / PEDAGOGY",
+    icon: GraduationCap,
+    prefilledSubject: "[Speaking / Mentorship] Design Masterclass & Review"
+  }
+];
+
 export default function Contact({ profile }: ContactProps) {
   const submitBtn = useMagnetic();
+  const [selectedIntent, setSelectedIntent] = useState<InquiryIntent>("fulltime");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "",
+    subject: INTENT_OPTIONS[0].prefilledSubject,
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const handleSelectIntent = (intent: IntentOption) => {
+    setSelectedIntent(intent.id);
+    setFormData((prev) => ({
+      ...prev,
+      subject: intent.prefilledSubject
+    }));
+    soundManager.playClick();
+  };
+
+  const handleCopyEmail = () => {
+    if (typeof window !== "undefined") {
+      navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      soundManager.playChime();
+      setTimeout(() => setCopiedEmail(false), 2500);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    setErrorMessage("");
+
+    // Form validation
+    if (!formData.name.trim()) {
+      setErrorMessage("Please enter your name.");
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+    if (formData.message.trim().length < 10) {
+      setErrorMessage("Please provide a brief message (at least 10 characters).");
+      return;
+    }
 
     setStatus("sending");
+    soundManager.playClick();
 
     // Construct mailto link
-    const subject = encodeURIComponent(formData.subject || `Portfolio Message from ${formData.name}`);
+    const subject = encodeURIComponent(formData.subject || `Inquiry from ${formData.name}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Sender Email: ${formData.email}\n\n` +
-      `Message:\n${formData.message}`
+      `Name: ${formData.name}
+` +
+      `Sender Email: ${formData.email}
+` +
+      `Intent Category: ${selectedIntent.toUpperCase()}
+
+` +
+      `Message:
+${formData.message}`
     );
     
     // Redirect to mailto
@@ -45,22 +131,28 @@ export default function Contact({ profile }: ContactProps) {
     // Simulate sending email
     setTimeout(() => {
       setStatus("success");
+      soundManager.playChime();
       
-      // Trigger premium celebration confetti!
+      // Trigger celebration confetti
       confetti({
-        particleCount: 100,
-        spread: 70,
+        particleCount: 110,
+        spread: 75,
         origin: { y: 0.6 },
-        colors: ["#FFCC4D", "#D4A017", "#00F0FF", "#9d4edd"],
+        colors: ["#D4AF37", "#00F0FF", "#00E5FF", "#9D4EDD"],
       });
 
       // Reset form
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ 
+        name: "", 
+        email: "", 
+        subject: INTENT_OPTIONS[0].prefilledSubject, 
+        message: "" 
+      });
       
       setTimeout(() => {
         setStatus("idle");
       }, 5000);
-    }, 1500);
+    }, 1200);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -74,9 +166,9 @@ export default function Contact({ profile }: ContactProps) {
       <div className="absolute top-[20%] right-[10%] w-[320px] h-[320px] rounded-full bg-[#003882]/5 dark:bg-[#00E5FF]/5 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[20%] left-[10%] w-[350px] h-[350px] rounded-full bg-[#003882]/5 dark:bg-[#3B82F6]/5 blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Page title */}
+        {/* Page Title */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -95,23 +187,34 @@ export default function Contact({ profile }: ContactProps) {
             Available for Senior Product Design, UX strategy, Design Systems architecture, and end-to-end digital craft worldwide.
           </p>
 
-          {/* Quick Action Channels Strip (Req 26) */}
+          {/* Quick Action Channels Strip with 1-Click Copy Email */}
           <div className="flex flex-wrap justify-center items-center gap-3 mt-8">
+            <button
+              onClick={handleCopyEmail}
+              className="px-5 py-2.5 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-black font-extrabold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all shadow-md cursor-pointer hover:scale-105 relative"
+              title="Copy email to clipboard"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-300 dark:text-black stroke-[3]" />
+                  <span>EMAIL COPIED!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4 text-white dark:text-black" />
+                  <span>COPY EMAIL ADDRESS</span>
+                </>
+              )}
+            </button>
+
             <a
               href={`mailto:${profile.email}`}
-              className="px-5 py-2.5 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-black font-extrabold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all shadow-md cursor-pointer hover:scale-105"
-            >
-              <Mail className="w-4 h-4 text-white dark:text-black" />
-              <span>EMAIL ME</span>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] font-bold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all cursor-pointer hover:scale-105 shadow-sm"
             >
-              <span>LINKEDIN</span>
+              <Mail className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
+              <span>DIRECT MAILTO</span>
             </a>
+
             <a
               href="/resume.pdf"
               target="_blank"
@@ -123,7 +226,7 @@ export default function Contact({ profile }: ContactProps) {
           </div>
         </motion.div>
 
-        {/* Form & Info split grid */}
+        {/* Form & Info Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-24">
           
           {/* Left Panel: Contact info */}
@@ -163,9 +266,17 @@ export default function Contact({ profile }: ContactProps) {
                   <div className="w-10 h-10 rounded-lg bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/20 dark:border-[#00E5FF]/20 flex items-center justify-center text-[#003882] dark:text-[#00E5FF]">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="flex-1 overflow-hidden">
                     <span className="block text-[10px] text-[#1E293B] dark:text-[#94A3B8] uppercase tracking-widest font-mono">Email</span>
-                    <a href={`mailto:${profile.email}`} className="font-bold text-xs sm:text-sm text-[#0A0F1D] dark:text-[#F8FAFC] hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">{profile.email}</a>
+                    <div className="flex items-center justify-between">
+                      <a href={`mailto:${profile.email}`} className="font-bold text-xs sm:text-sm text-[#0A0F1D] dark:text-[#F8FAFC] hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors truncate">{profile.email}</a>
+                      <button
+                        onClick={handleCopyEmail}
+                        className="ml-2 text-xs font-mono text-[#003882] dark:text-[#00E5FF] hover:underline shrink-0"
+                      >
+                        {copiedEmail ? "Copied!" : "Copy"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -192,7 +303,7 @@ export default function Contact({ profile }: ContactProps) {
             </div>
           </motion.div>
 
-          {/* Right Panel: Contact form */}
+          {/* Right Panel: Enhanced Contact Form with Intent Selector */}
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -201,6 +312,7 @@ export default function Contact({ profile }: ContactProps) {
             className="lg:col-span-7"
           >
             <div className="p-8 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-xl relative overflow-hidden text-[#0A0F1D] dark:text-[#F8FAFC]">
+              
               <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-gray-200 dark:border-[#2A3441]">
                 <div className="w-9 h-9 rounded-lg bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/25 dark:border-[#00E5FF]/25 flex items-center justify-center text-[#003882] dark:text-[#00E5FF]">
                   <Mail className="w-4.5 h-4.5" />
@@ -211,19 +323,62 @@ export default function Contact({ profile }: ContactProps) {
                 </div>
               </div>
 
+              {/* Inquiry Intent Selector (Phase 11 Specification) */}
+              <div className="mb-6 space-y-2">
+                <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#1E293B] dark:text-[#CBD5E1]">
+                  1. Select Inquiry Intent
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {INTENT_OPTIONS.map((opt) => {
+                    const IconComp = opt.icon;
+                    const isSelected = selectedIntent === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleSelectIntent(opt)}
+                        className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[64px] ${
+                          isSelected
+                            ? "bg-[#003882] text-white border-[#003882] dark:bg-[#00E5FF] dark:text-black dark:border-[#00E5FF] shadow-md scale-[1.02]"
+                            : "bg-gray-50 dark:bg-[#111827] border-gray-200 dark:border-[#2A3441] text-gray-700 dark:text-gray-300 hover:border-[#003882] dark:hover:border-[#00E5FF]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between w-full">
+                          <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-white dark:text-black" : "text-gold"}`} />
+                          {isSelected && <Check className="w-3 h-3 text-white dark:text-black stroke-[3]" />}
+                        </div>
+                        <span className="text-[11px] font-bold leading-tight mt-1">
+                          {opt.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Error message banner */}
+              {errorMessage && (
+                <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
               {status === "success" ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center space-y-4 animate-scale-up">
                   <CheckCircle2 className="w-16 h-16 text-[#003882] dark:text-[#00E5FF] animate-bounce" />
-                  <h4 className="text-xl font-bold text-[#0A0F1D] dark:text-[#F8FAFC]">Message Sent Successfully!</h4>
+                  <h4 className="text-xl font-bold text-[#0A0F1D] dark:text-[#F8FAFC]">Message Dispatched Successfully!</h4>
                   <p className="text-xs text-[#1E293B] dark:text-[#CBD5E1] max-w-xs leading-relaxed">
-                    Thank you for writing. Prashant will respond to your email promptly.
+                    Thank you for reaching out. Your default email client has been prepared, and Prashant will review and respond promptly.
                   </p>
                 </div>
               ) : (
                 <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">Your Name</label>
+                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                        Your Name *
+                      </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
                           <User className="w-4 h-4" />
@@ -240,7 +395,9 @@ export default function Contact({ profile }: ContactProps) {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">Your Email</label>
+                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                        Your Email *
+                      </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
                           <Mail className="w-4 h-4" />
@@ -251,14 +408,20 @@ export default function Contact({ profile }: ContactProps) {
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          placeholder="you@domain.com"
+                          placeholder="you@company.com"
                           className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"
                         />
                       </div>
                     </div>
                   </div>
+
                   <div>
-                    <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">Subject</label>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider">
+                        Subject Line (Auto-prefilled by intent)
+                      </label>
+                      <span className="text-[10px] font-mono text-gray-400">Editable</span>
+                    </div>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
                         <PenTool className="w-4 h-4" />
@@ -268,13 +431,15 @@ export default function Contact({ profile }: ContactProps) {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="Project Discussion / UX Opportunity"
-                        className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"
+                        className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200 font-medium"
                       />
                     </div>
                   </div>
+
                   <div>
-                    <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">Your Message</label>
+                    <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                      Your Message *
+                    </label>
                     <div className="relative">
                       <div className="absolute top-3 left-3.5 pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
                         <MessageSquare className="w-4 h-4" />
@@ -284,12 +449,13 @@ export default function Contact({ profile }: ContactProps) {
                         value={formData.message}
                         onChange={handleChange}
                         required
-                        rows={5}
-                        placeholder="Tell me about your product, timeline, or design needs..."
+                        rows={4}
+                        placeholder="Tell me about your product vision, timeline, team, or specific UX challenges..."
                         className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"
                       />
                     </div>
                   </div>
+
                   <button
                     ref={submitBtn.ref}
                     onMouseMove={submitBtn.handleMouseMove}
@@ -299,7 +465,7 @@ export default function Contact({ profile }: ContactProps) {
                     disabled={status === "sending"}
                     className="w-full mt-4 py-3.5 bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-black font-extrabold text-xs uppercase tracking-widest rounded-xl shadow-lg transition-all duration-300 hover:scale-[1.01] flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
                   >
-                    <span>{status === "sending" ? "TRANSMITTING..." : "SEND MESSAGE"}</span>
+                    <span>{status === "sending" ? "TRANSMITTING..." : "SEND DIRECT MESSAGE"}</span>
                     <Send className="w-3.5 h-3.5 fill-white dark:fill-black stroke-[2.5]" />
                   </button>
                 </form>
@@ -319,7 +485,7 @@ export default function Contact({ profile }: ContactProps) {
         >
           {/* Subtle note at top-right */}
           <div className="absolute top-6 right-6 px-3.5 py-2 rounded-xl bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] hidden md:flex items-center space-x-2 select-none">
-            <span className="w-2 h-2 rounded-full bg-[#003882] dark:bg-[#00E5FF]" />
+            <span className="w-2 h-2 rounded-full bg-[#003882] dark:text-[#00E5FF] bg-emerald-500 animate-pulse" />
             <span className="text-[11px] font-mono text-[#003882] dark:text-[#00E5FF] font-bold">
               Looking Forward to Collaborating
             </span>

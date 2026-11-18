@@ -1,32 +1,96 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { MoveHorizontal, Eye, Compass } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import Image from "next/image";
+import { 
+  MoveHorizontal, Eye, Compass, RotateCcw, 
+  Sparkles, CheckCircle2, Sliders, Layers, ArrowLeftRight
+} from "lucide-react";
+
+interface ComparisonScenario {
+  id: string;
+  title: string;
+  tagline: string;
+  category: string;
+  beforeLabel: string;
+  beforeSub: string;
+  beforeImg: string;
+  afterLabel: string;
+  afterSub: string;
+  afterImg: string;
+  notes: string;
+}
+
+const SCENARIOS: ComparisonScenario[] = [
+  {
+    id: "deepastro",
+    title: "DeepAstro AI Life Platform",
+    tagline: "Figma Grid Architecture → Cosmic Glassmorphism UI",
+    category: "FLAGSHIP PRODUCT",
+    beforeLabel: "ORIGINAL WIREFRAME & GRID",
+    beforeSub: "Structural low-fidelity layout, mathematical zodiac division, and telemetry skeleton",
+    beforeImg: "/images/figma-lab/wireframe-deepastro.png",
+    afterLabel: "PRODUCTION COSMIC UI",
+    afterSub: "Cosmic glassmorphism design system, planetary ephemeris, and dark-mode telemetry",
+    afterImg: "/images/ux/deepastro/DeepAstro-page-01.png",
+    notes: "Demonstrates progression from foundational 12-column grid and modular cards to the finished 91.4 SUS benchmark interface."
+  },
+  {
+    id: "tradex",
+    title: "TradeX Pro Financial Terminal",
+    tagline: "Low-Fi Desktop Spec → Live Quantitative Workspace",
+    category: "FINTECH TERMINAL",
+    beforeLabel: "WIREFRAME SCHEMATIC",
+    beforeSub: "Modular workspace wireframe, candlestick slot allocation, and order depth layout",
+    beforeImg: "/case-studies/tradex/assets/tradex-desktop-wireframe.png",
+    afterLabel: "10-SCREEN PRODUCTION TERMINAL",
+    afterSub: "Live order book depth, modular smart-tiles, and sub-second execution ergonomics",
+    afterImg: "/images/ux/tradex/case-study-preview.png",
+    notes: "Transforms complex algorithmic order routing and latency-critical controls into an intuitive high-density terminal."
+  },
+  {
+    id: "presentx",
+    title: "PresentX AI Slide System",
+    tagline: "Component Lo-Fi Blueprint → Generative Slide Canvas",
+    category: "GENERATIVE AI UX",
+    beforeLabel: "LO-FI CANVAS SPECIFICATION",
+    beforeSub: "Automated token grid, dynamic layout telemetry boxes, and slide template wireframe",
+    beforeImg: "/case-studies/presentx/presenterx_lofi_wireframe.png",
+    afterLabel: "PRODUCTION AI SLIDE OS",
+    afterSub: "Branded executive deck builder, token typography consistency, and dynamic preview canvas",
+    afterImg: "/images/ux/projects/presentX.png",
+    notes: "Reduces deck generation friction by 70% while enforcing 100% token consistency across typography and palettes."
+  }
+];
 
 export default function BeforeAfter() {
-  const [position, setPosition] = useState(50); // percentage (0-100)
-  const [containerWidth, setContainerWidth] = useState<number>(750);
+  const [activeScenarioIdx, setActiveScenarioIdx] = useState<number>(0);
+  const [position, setPosition] = useState<number>(50); // percentage 0-100
+  const [containerWidth, setContainerWidth] = useState<number>(850);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
+  const isDragging = useRef<boolean>(false);
+
+  const scenario = SCENARIOS[activeScenarioIdx];
+
+  const updateWidth = useCallback(() => {
+    if (containerRef.current) {
+      setContainerWidth(containerRef.current.clientWidth);
+    }
+  }, []);
 
   useEffect(() => {
-    const updateWidth = () => {
-      if (containerRef.current) {
-        setContainerWidth(containerRef.current.clientWidth);
-      }
-    };
     updateWidth();
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
-  }, []);
+  }, [updateWidth]);
 
-  const handleMove = (clientX: number) => {
+  const handleMove = useCallback((clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const x = clientX - rect.left;
     const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
     setPosition(percentage);
-  };
+  }, []);
 
   const handleMouseDown = () => {
     isDragging.current = true;
@@ -58,156 +122,192 @@ export default function BeforeAfter() {
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleMouseUp);
     };
-  }, []);
+  }, [handleMove]);
+
+  // Keyboard accessibility controls (Phase 7 Specification)
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setPosition((prev) => Math.max(0, prev - (e.shiftKey ? 10 : 2)));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setPosition((prev) => Math.min(100, prev + (e.shiftKey ? 10 : 2)));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setPosition(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setPosition(100);
+    } else if (e.key.toLowerCase() === "r" || e.key === "Escape") {
+      e.preventDefault();
+      setPosition(50);
+    }
+  };
+
+  const handleReset = () => {
+    setPosition(50);
+  };
 
   return (
-    <section className="relative py-24 bg-[#f8f8f8] dark:bg-[#050505] text-black dark:text-white transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="before-after" className="relative py-24 sm:py-32 bg-[#FAFAF7] dark:bg-[#07090E] text-[#111318] dark:text-white transition-colors duration-300 overflow-hidden">
+      <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-gold/5 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[20%] right-[-10%] w-[350px] h-[350px] bg-[#00E5FF]/5 blur-[140px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* SECTION 06: BEFORE AFTER SHOWCASE */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <span className="text-xs font-bold uppercase tracking-[0.4em] text-gold-light">Interface Transformation</span>
-          <h2 className="text-4xl sm:text-5xl font-black tracking-tight mt-2 text-[#111318] dark:text-white">
-            BEFORE <span className="text-gradient-gold">AFTER</span>
+        {/* Section Header */}
+        <div className="flex flex-col items-center text-center mb-12">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-[#003882] dark:text-[#00E5FF] px-3.5 py-1 rounded-full bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/20 dark:border-[#00E5FF]/20">
+            INTERFACE EVOLUTION &amp; ITERATION
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight mt-4 text-[#111318] dark:text-white uppercase">
+            BEFORE <span className="text-gradient-gold">&amp; AFTER</span>
           </h2>
-          <div className="w-16 h-[2px] bg-gold mt-4 shadow-[0_0_8px_#D4A017]" />
-          <p className="text-[#4B5563] dark:text-gray-400 mt-4 max-w-xl text-sm leading-relaxed">
-            Drag the handle in the center to reveal the transition from initial wireframe sketch to final high-fidelity product.
+          <div className="w-16 h-[2px] bg-gold mt-4 shadow-[0_0_12px_#D4AF37]" />
+          <p className="text-[#4B5563] dark:text-slate-300 mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed">
+            Drag the interactive divider or use arrow keys to inspect the leap from initial structural wireframes to final production interfaces.
           </p>
+
+          {/* Scenario Selector Pills */}
+          <div className="flex flex-wrap justify-center gap-2 mt-8">
+            {SCENARIOS.map((sc, idx) => (
+              <button
+                key={sc.id}
+                onClick={() => {
+                  setActiveScenarioIdx(idx);
+                  setPosition(50);
+                }}
+                className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                  activeScenarioIdx === idx
+                    ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A] font-extrabold shadow-md scale-105"
+                    : "bg-white dark:bg-[#131824] border border-gray-200 dark:border-[#2A3441] text-gray-600 dark:text-gray-300 hover:border-gold hover:text-gold"
+                }`}
+              >
+                {sc.title}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex justify-center items-center">
+        {/* Main Comparison Area */}
+        <div className="max-w-5xl mx-auto flex flex-col items-center">
           
-          {/* Slider Container */}
-          <div 
+          {/* Active Scenario Title & Description Banner */}
+          <div className="w-full mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-2 text-xs">
+            <div>
+              <span className="font-mono text-[10px] text-gold uppercase font-bold tracking-wider block">
+                {scenario.category} • {scenario.tagline}
+              </span>
+              <p className="text-gray-500 dark:text-gray-400 text-[11px] mt-0.5">
+                {scenario.notes}
+              </p>
+            </div>
+            
+            {/* Reset Button & Slider Position Badge */}
+            <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+              <span className="font-mono text-[11px] text-gray-400">
+                Split: <strong className="text-gold">{Math.round(position)}%</strong>
+              </span>
+              <button
+                onClick={handleReset}
+                className="px-2.5 py-1 rounded-lg border border-gray-200 dark:border-white/10 hover:border-gold text-[10px] font-mono uppercase text-gray-600 dark:text-gray-300 hover:text-gold flex items-center gap-1 bg-white dark:bg-[#131824] transition-colors"
+                title="Reset comparison slider to 50%"
+                aria-label="Reset slider to center"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Reset 50%</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Interactive Comparison Slider Container */}
+          <div
             ref={containerRef}
-            className="relative w-full max-w-[750px] aspect-[16/10] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#080808] select-none cursor-ew-resize touch-none"
+            tabIndex={0}
+            role="slider"
+            aria-label={`Comparison slider for ${scenario.title}: ${Math.round(position)}%`}
+            aria-valuenow={Math.round(position)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            onKeyDown={handleKeyDown}
             onMouseDown={handleMouseDown}
             onTouchStart={handleMouseDown}
+            className="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-2xl bg-[#090D14] select-none cursor-ew-resize touch-none focus:ring-2 focus:ring-gold outline-none"
           >
-            {/* UNDER LAYER: BEFORE (Wireframe) */}
-            <div className="absolute inset-0 w-full h-full p-8 flex flex-col justify-between bg-[#0e0e0e] text-gray-600 font-mono">
-              <div className="flex justify-between items-center border-b border-white/5 pb-3">
-                <div className="flex items-center space-x-1.5 text-gray-500">
-                  <Compass className="w-4 h-4" />
-                  <span className="text-[10px] uppercase tracking-wider font-bold">LO_FI_WIREFRAME_SKETCH</span>
-                </div>
-                <div className="px-2 py-0.5 border border-white/5 rounded text-[8px]">V1.0</div>
-              </div>
+            {/* ── UNDER LAYER: AFTER (High-Fidelity Production UI) ── */}
+            <div className="absolute inset-0 w-full h-full bg-[#05070D]">
+              <Image
+                src={scenario.afterImg}
+                alt={`${scenario.title} - Final High-Fidelity Design`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-contain sm:object-cover"
+              />
               
-              <div className="flex-grow flex flex-col justify-center space-y-4 my-6">
-                <div className="h-6 bg-white/5 rounded w-1/3" />
-                <div className="h-12 border border-dashed border-white/10 rounded flex items-center justify-center text-[10px] text-gray-500 font-mono">
-                  [HERO VIEWPORT REGION]
-                </div>
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="h-16 border border-dashed border-white/10 rounded flex items-center justify-center text-[9px] text-gray-500 font-mono">[MODULE_01]</div>
-                  <div className="h-16 border border-dashed border-white/10 rounded flex items-center justify-center text-[9px] text-gray-500 font-mono">[MODULE_02]</div>
-                  <div className="h-16 border border-dashed border-white/10 rounded flex items-center justify-center text-[9px] text-gray-500 font-mono">[MODULE_03]</div>
-                </div>
+              {/* After Label Badge (Top-Right) */}
+              <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-[#00E5FF]/40 text-[#00E5FF] text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
+                <Eye className="w-3.5 h-3.5 text-[#00E5FF]" />
+                <span>{scenario.afterLabel}</span>
               </div>
 
-              <div className="flex justify-between items-center text-[9px] text-gray-500 border-t border-white/5 pt-4">
-                <span>© 2026 PROCESS DESIGN</span>
-                <span>GRID SYSTEM: 12_COLS</span>
+              {/* After Description (Bottom-Right, hidden on extra small screens) */}
+              <div className="absolute bottom-4 right-4 z-10 max-w-xs px-3 py-1.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 text-[10px] text-gray-300 text-right hidden sm:block">
+                {scenario.afterSub}
               </div>
             </div>
 
-            {/* OVER LAYER: AFTER (High-Fidelity) */}
-            <div 
-              className="absolute inset-0 h-full overflow-hidden p-8 flex flex-col justify-between bg-gradient-to-b from-[#050505] to-[#0d0d0d] text-white"
+            {/* ── OVER LAYER: BEFORE (Wireframe / Original) ── */}
+            <div
+              className="absolute inset-0 h-full overflow-hidden bg-[#0A0D14] border-r-2 border-gold shadow-[0_0_20px_rgba(212,175,55,0.4)]"
               style={{ width: `${position}%` }}
             >
-              {/* Inner wrapper matching measured parent width to prevent compression scaling across all viewports */}
-              <div 
-                className="absolute inset-0 p-8 flex flex-col justify-between bg-gradient-to-b from-[#050505] to-[#0d0d0d] pointer-events-none"
+              {/* Inner wrapper matching exact measured parent width to avoid image squishing */}
+              <div
+                className="absolute inset-0 h-full pointer-events-none"
                 style={{ width: `${containerWidth}px` }}
               >
-                <div className="flex justify-between items-center border-b border-gold/20 pb-3">
-                  <div className="flex items-center space-x-1.5 text-gold">
-                    <Eye className="w-4 h-4 animate-pulse" />
-                    <span className="text-[10px] uppercase tracking-wider font-bold text-gradient-gold">HI_FI_PRODUCTION_READY</span>
-                  </div>
-                  <div className="px-2 py-0.5 bg-gold/10 border border-gold/30 text-gold rounded text-[8px] font-bold">V4.0 LIVE</div>
-                </div>
-                
-                <div className="flex-grow flex flex-col justify-center space-y-4 my-6">
-                  {/* Glowing text title */}
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-gold-light uppercase tracking-widest block">Futuristic UI Systems</span>
-                    <h3 className="text-3xl font-black text-white leading-none">PRASHANT PORTFOLIO</h3>
-                  </div>
-                  
-                  {/* Glowing glassmorphic widget */}
-                  <div className="p-4 rounded border border-gold/30 bg-gold/5 shadow-[0_0_15px_rgba(212,160,23,0.15)] flex items-center justify-between">
-                    <div>
-                      <span className="text-[9px] text-gray-400 block font-bold">User Engagement Metric</span>
-                      <span className="text-lg font-black text-white">+28.4% INCREASE</span>
-                    </div>
-                    <div className="px-3 py-1.5 bg-gold text-black rounded text-[9px] font-bold uppercase tracking-wider">
-                      Launch Panel
-                    </div>
-                  </div>
+                <Image
+                  src={scenario.beforeImg}
+                  alt={`${scenario.title} - Initial Wireframe Specification`}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-contain sm:object-cover"
+                />
 
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="p-3 bg-white/[0.02] border border-white/5 rounded flex flex-col justify-between">
-                      <span className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">Active nodes</span>
-                      <span className="text-sm font-black text-[#00F0FF]">102.4k</span>
-                    </div>
-                    <div className="p-3 bg-white/[0.02] border border-white/5 rounded flex flex-col justify-between">
-                      <span className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">FPS Rate</span>
-                      <span className="text-sm font-black text-gold">60.0 FPS</span>
-                    </div>
-                    <div className="p-3 bg-white/[0.02] border border-white/5 rounded flex flex-col justify-between">
-                      <span className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">Latency</span>
-                      <span className="text-sm font-black text-green-400">12ms</span>
-                    </div>
-                  </div>
+                {/* Before Label Badge (Top-Left) */}
+                <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-gold/40 text-gold text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg">
+                  <Compass className="w-3.5 h-3.5 text-gold" />
+                  <span>{scenario.beforeLabel}</span>
                 </div>
 
-                <div className="flex justify-between items-center text-[9px] text-gray-500 border-t border-white/5 pt-4">
-                  <span>© 2026 PRASHANT SISODHIYA</span>
-                  <span className="text-gold">BUILT WITH NEXT.JS 16</span>
+                {/* Before Description (Bottom-Left) */}
+                <div className="absolute bottom-4 left-4 z-10 max-w-xs px-3 py-1.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 text-[10px] text-gray-300 hidden sm:block">
+                  {scenario.beforeSub}
                 </div>
               </div>
             </div>
 
-            {/* DRAG HANDLE BAR */}
-            <div 
-              className="absolute top-0 bottom-0 w-[2px] bg-gold dark:bg-[#FFCC4D] shadow-[0_0_10px_#D4A017] cursor-ew-resize flex items-center justify-center z-20 pointer-events-none"
+            {/* ── DRAGGABLE CENTER HANDLE ── */}
+            <div
+              className="absolute top-0 bottom-0 z-30 -translate-x-1/2 pointer-events-none flex flex-col items-center justify-center"
               style={{ left: `${position}%` }}
             >
-              <div 
-                role="slider"
-                tabIndex={0}
-                aria-valuenow={Math.round(position)}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Before and after interface transformation comparison slider"
-                aria-valuetext={`${Math.round(position)}% High-Fidelity, ${100 - Math.round(position)}% Wireframe`}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setPosition((prev) => Math.max(0, prev - 5));
-                  } else if (e.key === "ArrowRight" || e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setPosition((prev) => Math.min(100, prev + 5));
-                  } else if (e.key === "Home") {
-                    e.preventDefault();
-                    setPosition(0);
-                  } else if (e.key === "End") {
-                    e.preventDefault();
-                    setPosition(100);
-                  }
-                }}
-                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full bg-gold text-black border-2 border-white dark:border-[#050505] flex items-center justify-center shadow-lg cursor-grab active:cursor-grabbing focus:outline-none focus:ring-2 focus:ring-[#D4AF37] pointer-events-auto"
-                onMouseDown={handleMouseDown}
-                onTouchStart={handleMouseDown}
-              >
-                <MoveHorizontal className="w-4 h-4 stroke-[3]" />
+              {/* Vertical line glow */}
+              <div className="w-[2px] h-full bg-gold shadow-[0_0_12px_#D4AF37]" />
+
+              {/* Center Handle Knob */}
+              <div className="absolute top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/90 border-2 border-gold shadow-[0_0_20px_rgba(212,175,55,0.6)] flex items-center justify-center text-gold cursor-ew-resize pointer-events-auto hover:scale-110 active:scale-95 transition-transform">
+                <ArrowLeftRight className="w-4 h-4 sm:w-5 sm:h-5 text-gold" />
               </div>
             </div>
 
+          </div>
+
+          {/* Keyboard Navigation Tip */}
+          <div className="mt-3 text-center text-[10px] font-mono text-gray-400">
+            Keyboard navigation: <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">←</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">→</kbd> to slide • <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">Shift</kbd> for 10% steps • <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">Home</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">End</kbd> • <kbd className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-300">R</kbd> to reset
           </div>
 
         </div>

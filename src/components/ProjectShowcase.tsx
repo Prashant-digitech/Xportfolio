@@ -7,7 +7,8 @@ import { ProfileData } from "@/app/page";
 import { 
   Play, Video, FileText, Image as ImageIcon, ChevronLeft, ChevronRight, 
   ExternalLink, Layers, Film, PenTool, Sparkles, Filter, Presentation,
-  BookOpen, Star, ArrowRight, Pause, Volume2, Maximize2, X, Music, CheckCircle, Sliders
+  BookOpen, Star, ArrowRight, Pause, Volume2, Maximize2, X, Music, CheckCircle, Sliders,
+  Search, RotateCcw, ArrowUpDown, Tag
 } from "lucide-react";
 import { uxProjectsList, UXProject } from "@/data/uxProjects";
 import UXCaseStudyModal from "@/components/UXCaseStudyModal";
@@ -37,6 +38,8 @@ interface ProjectShowcaseProps {
 
 export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [sortOption, setSortOption] = useState<"curated" | "recent" | "complexity">("curated");
   const [activeCinemaIdx, setActiveCinemaIdx] = useState<number>(0);
   const [pptSlideIdx, setPptSlideIdx] = useState<number>(0);
   const [showreelTab, setShowreelTab] = useState<"showreel" | "bts" | "motion">("showreel");
@@ -58,6 +61,20 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
   const [selectedShowreelId, setSelectedShowreelId] = useState<string>("portfolio-showreel");
   const [isPlayingShowreel, setIsPlayingShowreel] = useState<boolean>(true);
   const [showreelChapter, setShowreelChapter] = useState<number>(0);
+
+  // Deep linking: read ?project=<id> on initial mount
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const projId = params.get("project");
+      if (projId) {
+        const match = uxProjectsList.find((p) => p.id.toLowerCase() === projId.toLowerCase());
+        if (match) {
+          setSelectedUXProject(match);
+        }
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if (showreelModalOpen || selectedVideoProject) {
@@ -631,12 +648,77 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
     if (match) {
       setInitialModalTab(tab);
       setSelectedUXProject(match);
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("project", uxId);
+        window.history.pushState(null, "", url.toString());
+      }
     }
   };
 
-  const filteredProjects = activeFilter === "all" 
-    ? projects 
-    : projects.filter(p => p.category === activeFilter);
+  const handleCloseCaseStudy = () => {
+    setSelectedUXProject(null);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("project");
+      window.history.pushState(null, "", url.pathname + (url.search ? url.search : ""));
+    }
+  };
+
+  const handleSelectUXProject = (proj: UXProject) => {
+    setSelectedUXProject(proj);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("project", proj.id);
+      window.history.pushState(null, "", url.toString());
+    }
+  };
+
+  // Advanced Filtering and Sorting Engine (Phase 8)
+  const filteredProjects = projects
+    .filter((p) => {
+      // 1. Category filter
+      if (activeFilter !== "all" && p.category !== activeFilter) {
+        return false;
+      }
+      // 2. Search query filter
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesTitle = p.title.toLowerCase().includes(q);
+        const matchesDesc = p.description.toLowerCase().includes(q);
+        const matchesVal = (p.valueProposition || "").toLowerCase().includes(q);
+        const matchesRole = (p.role || "").toLowerCase().includes(q);
+        const matchesYear = (p.year || "").toLowerCase().includes(q);
+        const matchesTags = p.tags ? p.tags.some((t) => t.toLowerCase().includes(q)) : false;
+        if (!matchesTitle && !matchesDesc && !matchesVal && !matchesRole && !matchesTags && !matchesYear) {
+          return false;
+        }
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      if (sortOption === "recent") {
+        const yearA = parseInt(a.year || "2025", 10);
+        const yearB = parseInt(b.year || "2025", 10);
+        return yearB - yearA;
+      }
+      if (sortOption === "complexity") {
+        const getWeight = (item: ShowcaseProject) => {
+          let score = 0;
+          if (item.uxProjectId === "deepastro") score += 100;
+          else if (item.uxProjectId === "tradex") score += 90;
+          else if (item.uxProjectId === "securex") score += 80;
+          else if (item.uxProjectId === "futuremind") score += 70;
+          else if (item.uxProjectId === "presentx") score += 60;
+          else if (item.uxProjectId) score += 40;
+          if (item.statsBadge?.includes("16") || item.statsBadge?.includes("26")) score += 20;
+          if (item.videoUrl) score += 15;
+          return score;
+        };
+        return getWeight(b) - getWeight(a);
+      }
+      return 0; // curated order
+    });
 
 
   return (
@@ -826,28 +908,91 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
             </p>
           </div>
 
-          {/* Filter Categories list (Requirement 9) */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10 border-b border-gray-200 dark:border-[#2A3441] pb-6">
-            {[
-              { id: "all", label: "All Works" },
-              { id: "uiux", label: "Product & UX" },
-              { id: "mobile", label: "Mobile Apps" },
-              { id: "graphics", label: "Graphics & Brand" },
-              { id: "video", label: "Motion & Film" },
-              { id: "ppt", label: "Executive Decks" }
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveFilter(cat.id)}
-                className={`px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                  activeFilter === cat.id 
-                    ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A] font-extrabold shadow-md scale-105" 
-                    : "bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[#1E293B] dark:text-[#CBD5E1] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#F8FAFC]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          {/* Category Filter Pills & Search / Sort Tooling (Phase 8 Discovery Engine) */}
+          <div className="mb-8 space-y-4">
+            {/* Category tabs */}
+            <div className="flex flex-wrap justify-center gap-2 border-b border-gray-200 dark:border-[#2A3441] pb-4">
+              {[
+                { id: "all", label: "All Works" },
+                { id: "uiux", label: "Product & UX" },
+                { id: "mobile", label: "Mobile Apps" },
+                { id: "graphics", label: "Graphics & Brand" },
+                { id: "video", label: "Motion & Film" },
+                { id: "ppt", label: "Executive Decks" }
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveFilter(cat.id)}
+                  className={`px-4 py-2 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                    activeFilter === cat.id 
+                      ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A] font-extrabold shadow-md scale-105" 
+                      : "bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[#1E293B] dark:text-[#CBD5E1] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#F8FAFC]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Input, Sort Selector & Filter Info */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto px-2">
+              {/* Search input with clear button */}
+              <div className="relative w-full sm:w-80">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search projects, tools, keywords..."
+                  className="w-full pl-9 pr-8 py-2 rounded-xl text-xs bg-white dark:bg-[#131824] border border-gray-200 dark:border-[#2A3441] text-[#111318] dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-white p-0.5"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Sort Selector & Active Tag Indicator */}
+              <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <ArrowUpDown className="w-3.5 h-3.5 text-gold" />
+                  <span className="hidden md:inline font-mono text-[11px] uppercase">Sort:</span>
+                  <select
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value as any)}
+                    className="bg-white dark:bg-[#131824] border border-gray-200 dark:border-[#2A3441] text-[#111318] dark:text-white text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] cursor-pointer"
+                  >
+                    <option value="curated">Curated Order</option>
+                    <option value="recent">Recent First (2026)</option>
+                    <option value="complexity">Highest Complexity</option>
+                  </select>
+                </div>
+
+                <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400 px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10">
+                  {filteredProjects.length} {filteredProjects.length === 1 ? "work" : "works"}
+                </span>
+
+                {(activeFilter !== "all" || searchQuery.trim() !== "" || sortOption !== "curated") && (
+                  <button
+                    onClick={() => {
+                      setActiveFilter("all");
+                      setSearchQuery("");
+                      setSortOption("curated");
+                    }}
+                    className="flex items-center gap-1 text-[11px] font-mono text-gold hover:text-gold-light px-2.5 py-1 rounded-lg border border-gold/30 hover:border-gold bg-gold/10 transition-colors"
+                    title="Reset all filters"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Reset</span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Filtered Grid Display (Master Prompt 13 Card System) */}
@@ -1137,6 +1282,32 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
                 );
               })}
             </AnimatePresence>
+
+            {/* Empty State Fallback */}
+            {filteredProjects.length === 0 && (
+              <div className="col-span-1 md:col-span-2 lg:col-span-3 py-16 text-center space-y-4 bg-white dark:bg-[#0D111A] rounded-2xl border border-dashed border-gray-300 dark:border-[#2A3441] p-8">
+                <div className="w-12 h-12 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <Search className="w-6 h-6" />
+                </div>
+                <h4 className="text-lg font-bold text-[#111318] dark:text-white">
+                  No matching projects found
+                </h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                  We could not find any projects matching &ldquo;{searchQuery}&rdquo; in the selected category.
+                </p>
+                <button
+                  onClick={() => {
+                    setActiveFilter("all");
+                    setSearchQuery("");
+                    setSortOption("curated");
+                  }}
+                  className="px-4 py-2 rounded-xl bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-black text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 hover:scale-105 transition-all"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset All Filters</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -1271,9 +1442,9 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
           return (
             <UXCaseStudyModal
               project={selectedUXProject}
-              onClose={() => setSelectedUXProject(null)}
-              onPrevProject={prevUX ? () => setSelectedUXProject(prevUX) : undefined}
-              onNextProject={nextUX ? () => setSelectedUXProject(nextUX) : undefined}
+              onClose={handleCloseCaseStudy}
+              onPrevProject={prevUX ? () => handleSelectUXProject(prevUX) : undefined}
+              onNextProject={nextUX ? () => handleSelectUXProject(nextUX) : undefined}
               prevProjectTitle={prevUX?.title}
               nextProjectTitle={nextUX?.title}
               initialTab={initialModalTab}

@@ -22,6 +22,7 @@ import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { GalleryCategory } from "@/data/gallery/types";
 import CinematicCategoryGalleryModal from "@/components/CinematicCategoryGalleryModal";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
+import { soundManager } from "@/utils/audioSystem";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -77,6 +78,7 @@ export default function CommandPalette({
   // Autofocus input when opened
   useEffect(() => {
     if (isOpen) {
+      soundManager.playChime();
       setTimeout(() => inputRef.current?.focus(), 50);
       document.body.style.overflow = "hidden";
     } else {
@@ -95,6 +97,7 @@ export default function CommandPalette({
   }, [selectedIndex]);
 
   const handleSelectEntry = (entry: SearchEntry) => {
+    soundManager.playClick();
     onClose();
 
     if (entry.actionType === "open_case_study") {
@@ -120,7 +123,11 @@ export default function CommandPalette({
       const el = document.getElementById(entry.target);
       el?.scrollIntoView({ behavior: "smooth" });
     } else if (entry.actionType === "open_link") {
-      window.open(entry.target, "_blank", "noopener,noreferrer");
+      if (entry.target.startsWith("/")) {
+        window.location.href = entry.target;
+      } else {
+        window.open(entry.target, "_blank", "noopener,noreferrer");
+      }
     }
   };
 

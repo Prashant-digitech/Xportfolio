@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command } from "lucide-react";
+import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ProfileData } from "@/app/page";
 import QRCode from "qrcode";
@@ -14,10 +14,26 @@ interface NavbarProps {
   onToggleRecruiterMode: (val: boolean) => void;
   onOpenUpload?: () => void;
   onOpenCommandPalette?: () => void;
+  onOpenControlCenter?: () => void;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
 }
 
-export default function Navbar({ profile, onUpdateProfile, recruiterMode, onToggleRecruiterMode, onOpenUpload, onOpenCommandPalette }: NavbarProps) {
+export default function Navbar({ profile, onUpdateProfile, recruiterMode, onToggleRecruiterMode, onOpenUpload, onOpenCommandPalette, onOpenControlCenter, soundEnabled = false, onToggleSound }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScrollProgress = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll > 0) {
+        const currentProgress = (window.scrollY / totalScroll) * 100;
+        setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
+      }
+    };
+    window.addEventListener("scroll", handleScrollProgress, { passive: true });
+    return () => window.removeEventListener("scroll", handleScrollProgress);
+  }, []);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -385,6 +401,30 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               )}
             </div>
 
+            {/* Experience Control Center (Phase 12) */}
+            <button
+              onClick={onOpenControlCenter}
+              className="h-[38px] w-[38px] rounded-full border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] flex items-center justify-center transition-all shadow-sm cursor-pointer"
+              title="Experience Control Center (Motion, Audio, Visuals, Accessibility)"
+              aria-label="Experience Control Center"
+            >
+              <Sliders className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Audio Feedback Quick Toggle (Phase 10) */}
+            <button
+              onClick={onToggleSound}
+              className={`h-[38px] w-[38px] rounded-full border flex items-center justify-center transition-all shadow-sm cursor-pointer ${
+                soundEnabled
+                  ? "bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF]"
+                  : "bg-white dark:bg-[#1A1F2B] border-gray-200 dark:border-[#2A3441] text-gray-400 hover:text-white"
+              }`}
+              title={soundEnabled ? "Acoustic Feedback: ON (Click to Mute)" : "Acoustic Feedback: OFF (Click to Enable)"}
+              aria-label="Toggle Sound Effects"
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-[#00E5FF]" /> : <VolumeX className="w-3.5 h-3.5" />}
+            </button>
+
             {/* 3. Recruiter Mode Toggle */}
             <button
               onClick={() => onToggleRecruiterMode(!recruiterMode)}
@@ -564,8 +604,33 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                 )
               ))}
               
+              {/* Mobile Experience Controls Row */}
+              <div className="grid grid-cols-2 gap-2 w-full max-w-[280px] mt-2">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenControlCenter?.();
+                  }}
+                  className="py-2.5 px-3 rounded-xl border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 text-white"
+                >
+                  <Sliders className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <span>Controls</span>
+                </button>
+                <button
+                  onClick={onToggleSound}
+                  className={`py-2.5 px-3 rounded-xl border text-xs font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 ${
+                    soundEnabled
+                      ? "bg-[#00E5FF]/15 border-[#00E5FF] text-[#00E5FF]"
+                      : "bg-white dark:bg-[#1A1F2B] border-gray-200 dark:border-[#2A3441] text-gray-400"
+                  }`}
+                >
+                  {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                  <span>{soundEnabled ? "Audio ON" : "Audio OFF"}</span>
+                </button>
+              </div>
+
               {/* Mobile 2-way Theme Selection Row */}
-              <div className="flex bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-1.5 w-full max-w-[280px] justify-between items-center mt-4">
+              <div className="flex bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-1.5 w-full max-w-[280px] justify-between items-center mt-2">
                 <button
                   onClick={() => setTheme("light")}
                   className={`flex items-center justify-center space-x-1.5 flex-grow py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${!isDark ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-black shadow-sm font-extrabold" : "text-[#1E293B] dark:text-gray-400"}`}
