@@ -87,6 +87,19 @@ export default function CommandPalette({
     }
   }, [isOpen]);
 
+  // Global Escape key listener when Command Palette is open
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, [isOpen, onClose]);
+
   // Scroll active item into view
   useEffect(() => {
     if (!listRef.current) return;
