@@ -208,11 +208,11 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           scrolled ? "py-2.5" : "py-4"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between relative">
+        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
           {/* Left: Brand Logo & Title */}
           <div 
             onClick={() => scrollToSection("home")}
-            className="flex items-center space-x-3 cursor-pointer group"
+            className="flex items-center space-x-3 cursor-pointer group shrink-0"
           >
             {/* Glowing blue square logo */}
             <div className="w-10 h-10 bg-[#0d0d0d] border border-neon-blue rounded-xl flex items-center justify-center font-bold text-lg text-neon-blue shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:shadow-[0_0_25px_rgba(0,240,255,0.8)] group-hover:scale-105 transition-all duration-300">
@@ -229,20 +229,33 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
             </div>
           </div>
 
-          {/* Center: Desktop Navigation Pills (Sections 09 & 10) */}
-          <div className="hidden lg:flex items-center space-x-1.5">
+          {/* Center: Desktop Navigation Pills (Adaptive Responsiveness) */}
+          <div className="hidden lg:flex items-center space-x-1.5 shrink-0">
             {[
-              { label: "WORK", id: "work" },
-              { label: "POSTERS", id: "movie-posters" },
-              { label: "MANIPULATION", id: "photo-manipulation" },
-              { label: "SOCIAL", id: "social-media" },
-              { label: "BRANDING", id: "brand-identity" },
-              { label: "GALLERY", id: "creative-gallery" },
-              { label: "MOTION", id: "motion-lab" },
-              { label: "RESUME", id: "resume", href: "/resume.pdf" },
-              { label: "CONTACT", id: "contact" },
+              { label: "WORK", id: "work", extended: false },
+              { label: "POSTERS", id: "movie-posters", extended: true },
+              { label: "MANIPULATION", id: "photo-manipulation", extended: true },
+              { label: "SOCIAL", id: "social-media", extended: true },
+              { label: "BRANDING", id: "brand-identity", extended: true },
+              { label: "GALLERY", id: "creative-gallery", extended: false },
+              { label: "MOTION", id: "motion-lab", extended: false },
+              { label: "RESUME", id: "resume", href: "/resume.pdf", extended: false },
+              { label: "CONTACT", id: "contact", extended: false },
             ].map((item) => (
-              item.href ? (
+              item.extended ? (
+                <div key={item.id} className="hidden 2xl:block">
+                  <button
+                    onClick={() => scrollToSection(item.id)}
+                    className={`h-[38px] px-3.5 rounded-full border text-xs uppercase tracking-wider flex items-center transition-all duration-200 cursor-pointer font-sans ${
+                      activeSection === item.id
+                        ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]"
+                        : "border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-gray-300 dark:hover:border-gray-500 font-semibold"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </div>
+              ) : item.href ? (
                 <a
                   key={item.id}
                   href={item.href}
@@ -269,7 +282,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           </div>
 
           {/* Far Right: Theme, Accent, Utilities (Sections 09, 13, 14) */}
-          <div className="hidden md:flex items-center space-x-2 relative">
+          <div className="hidden md:flex items-center space-x-1.5 lg:space-x-2 relative shrink-0">
             {/* 0. Command Palette ⌘K Trigger */}
             <button
               onClick={onOpenCommandPalette}
@@ -401,16 +414,6 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                 </div>
               )}
             </div>
-
-            {/* Experience Control Center (Phase 12) */}
-            <button
-              onClick={onOpenControlCenter}
-              className="h-[38px] w-[38px] rounded-full border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] flex items-center justify-center transition-all shadow-sm cursor-pointer"
-              title="Experience Control Center (Motion, Audio, Visuals, Accessibility)"
-              aria-label="Experience Control Center"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-            </button>
 
             {/* Audio Feedback Quick Toggle (Phase 10) */}
             <button
