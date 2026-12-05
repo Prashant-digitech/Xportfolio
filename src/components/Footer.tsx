@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { Mail, Download, ExternalLink, ArrowRight } from "lucide-react";
 import { ProfileData } from "@/app/page";
 
@@ -301,20 +302,21 @@ export default function Footer({ profile }: FooterProps) {
             Available for Senior Product Design, UI/UX systems architecture, and multidisciplinary design engineering engagements worldwide.
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mt-6">
-            <button
-              onClick={() => handleScrollTo("work")}
+            <Link
+              href="/ux"
               className="px-6 py-3 bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-black rounded-xl font-extrabold uppercase tracking-wider text-xs flex items-center space-x-2 transition-all shadow-md cursor-pointer hover:scale-105"
             >
               <span>EXPLORE SELECTED WORK</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
+            </Link>
+            <Link
+              href="/#contact"
               onClick={() => handleScrollTo("contact")}
               className="px-6 py-3 border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] rounded-xl font-bold uppercase tracking-wider text-xs flex items-center space-x-2 bg-gray-50 dark:bg-[#111827] text-[#0A0F1D] dark:text-[#F8FAFC] transition-all cursor-pointer hover:scale-105"
             >
               <Mail className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
               <span>START A CONVERSATION</span>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -329,14 +331,17 @@ export default function Footer({ profile }: FooterProps) {
           </span>
         </div>
 
-        {/* Quick Navigation Links (Canonical Sequence) */}
-        <div className="flex flex-wrap justify-center gap-6 text-[10px] font-mono font-bold uppercase tracking-widest text-[#1E293B] dark:text-[#CBD5E1]">
-          <button onClick={() => handleScrollTo("home")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer">Home</button>
-          <button onClick={() => handleScrollTo("work")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer">Selected Work</button>
-          <button onClick={() => handleScrollTo("process")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer">Process</button>
-          <button onClick={() => handleScrollTo("about")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer">About</button>
-          <button onClick={() => handleScrollTo("contact")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer">Contact</button>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors cursor-pointer flex items-center space-x-1">
+        {/* Quick Navigation Links (Multi-Page Routes) */}
+        <div className="flex flex-wrap justify-center gap-5 sm:gap-6 text-[10px] font-mono font-bold uppercase tracking-widest text-[#1E293B] dark:text-[#CBD5E1]">
+          <Link href="/" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">Home</Link>
+          <Link href="/ux" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">UI/UX Studies</Link>
+          <Link href="/gallery/posters" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">Posters</Link>
+          <Link href="/gallery/manipulation" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">Manipulation</Link>
+          <Link href="/gallery" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">All 13 Galleries</Link>
+          <Link href="/motion" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">Motion</Link>
+          <Link href="/about" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">About &amp; Skills</Link>
+          <Link href="/#contact" onClick={() => handleScrollTo("contact")} className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors">Contact</Link>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-[#003882] dark:hover:text-[#00E5FF] transition-colors flex items-center space-x-1">
             <span>Resume (PDF)</span>
             <ExternalLink className="w-3 h-3" />
           </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -35,6 +36,7 @@ export default function CommandPalette({
   onClose,
   onOpenUXCaseStudy,
 }: CommandPaletteProps) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
@@ -117,27 +119,27 @@ export default function CommandPalette({
       if (onOpenUXCaseStudy) {
         onOpenUXCaseStudy(entry.target);
       } else {
-        const el = document.getElementById("work");
-        el?.scrollIntoView({ behavior: "smooth" });
+        router.push(`/ux?project=${encodeURIComponent(entry.target)}`);
       }
     } else if (entry.actionType === "open_category_gallery") {
       const parts = entry.target.split(":");
       const catId = parts[0];
-      const targetCat = CREATIVE_CATEGORIES.find((c) => c.id === catId);
-      if (targetCat) {
-        if (catId === "flyers") {
-          setFlyerOverlayOpen(true);
+      const itemId = parts[1];
+      router.push(itemId ? `/gallery/${catId}?item=${encodeURIComponent(itemId)}` : `/gallery/${catId}`);
+    } else if (entry.actionType === "scroll_to_section") {
+      if (entry.target.startsWith("/")) {
+        router.push(entry.target);
+      } else {
+        const el = document.getElementById(entry.target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
         } else {
-          setSelectedCategory(targetCat);
-          setGalleryModalOpen(true);
+          router.push(`/#${entry.target}`);
         }
       }
-    } else if (entry.actionType === "scroll_to_section") {
-      const el = document.getElementById(entry.target);
-      el?.scrollIntoView({ behavior: "smooth" });
     } else if (entry.actionType === "open_link") {
-      if (entry.target.startsWith("/")) {
-        window.location.href = entry.target;
+      if (entry.target.startsWith("/") && !entry.target.endsWith(".pdf")) {
+        router.push(entry.target);
       } else {
         window.open(entry.target, "_blank", "noopener,noreferrer");
       }

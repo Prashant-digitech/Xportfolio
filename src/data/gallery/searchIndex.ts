@@ -112,29 +112,31 @@ export function buildSearchIndex(): SearchEntry[] {
       categoryBadge: "Motion & Film",
       description: m.desc,
       keywords: [m.title.toLowerCase(), "video", "motion", "film", "premiere", "after effects", "showreel", "brand", "prasolar", m.tools.toLowerCase()],
-      actionType: "scroll_to_section",
-      target: "motion",
+      actionType: "open_link",
+      target: "/motion",
       extraMeta: "Motion Project",
     });
   });
 
   // 5. Labs & Key Sections
   const labSections = [
-    { id: "sec-deepastro", title: "DeepAstro AI Life Intelligence", target: "deepastro", desc: "Astrological intelligence platform case study" },
-    { id: "sec-movie-posters", title: "Movie Posters & Theatrical Keyart", target: "movie-posters", desc: "Original cinematic one-sheets, billing blocks & festival keyart" },
-    { id: "sec-photo-manipulation", title: "Photo Manipulation & Surreal Matte Art", target: "photo-manipulation", desc: "16-bit compositing, volumetric passes & fine-art painting" },
-    { id: "sec-social-media", title: "Social Media & Performance Campaigns", target: "social-media", desc: "High-CTR 9-grid narratives, YouTube master thumbnails & ads" },
-    { id: "sec-brand-identity", title: "Brand Identity & Vector Systems", target: "brand-identity", desc: "Corporate identity manuals, logos, stationery & vector glyphs" },
-    { id: "sec-skills", title: "Skill Universe & Interactive Constellation", target: "skills", desc: "Interactive node network of technical competencies & tools" },
-    { id: "sec-process", title: "UX Design Process & Heuristic Framework", target: "process", desc: "Nielsen Norman heuristics, design tokens & design sprints" },
-    { id: "sec-before-after", title: "Interface Transformation (Before / After)", target: "before-after", desc: "Interactive comparison sliders from wireframe to final UI" },
-    { id: "sec-figma-lab", title: "Figma Lab & Design Systems", target: "figma-lab", desc: "Interactive wireframes, token hierarchy and prototypes" },
-    { id: "sec-evolution", title: "Design Evolution (2020 → 2026)", target: "evolution", desc: "Chronological journey from visual craft to systemic product design" },
-    { id: "sec-canva-deck", title: "Canva Executive Deck (26 Slides)", target: "presentation-deck", desc: "Full slide presentation viewer" },
-    { id: "sec-client-websites", title: "Client Web Flagships (Veronixx)", target: "websites", desc: "Real-world production clients & retail systems" },
-    { id: "sec-certifications", title: "Certification Vault", target: "certifications", desc: "Verified credentials from Google, IBM, interaction design" },
-    { id: "sec-about", title: "About & Career Evolution", target: "about", desc: "Multidisciplinary career path, philosophy, and background" },
-    { id: "sec-contact", title: "Contact & Collaboration", target: "contact", desc: "Direct messaging, email, and project inquiries" },
+    { id: "sec-ux-work", title: "All 11 UI/UX Case Studies", target: "/ux", desc: "DeepAstro, TradeX, SecureX, FutureMind, Veronixx & more" },
+    { id: "sec-deepastro", title: "DeepAstro AI Life Intelligence", target: "/ux?project=deepastro", desc: "Astrological intelligence platform case study" },
+    { id: "sec-movie-posters", title: "Movie Posters & Theatrical Keyart", target: "/gallery/posters", desc: "Original cinematic one-sheets, billing blocks & festival keyart" },
+    { id: "sec-photo-manipulation", title: "Photo Manipulation & Surreal Matte Art", target: "/gallery/manipulation", desc: "16-bit compositing, volumetric passes & fine-art painting" },
+    { id: "sec-social-media", title: "Social Media & Performance Campaigns", target: "/gallery/social", desc: "High-CTR 9-grid narratives, YouTube master thumbnails & ads" },
+    { id: "sec-brand-identity", title: "Brand Identity & Vector Systems", target: "/gallery/branding", desc: "Corporate identity manuals, logos, stationery & vector glyphs" },
+    { id: "sec-all-galleries", title: "All 13 Creative Exhibition Rooms", target: "/gallery", desc: "Complete curated gallery index across all graphic disciplines" },
+    { id: "sec-skills", title: "Skill Universe & Interactive Constellation", target: "/about#skills", desc: "Interactive node network of technical competencies & tools" },
+    { id: "sec-process", title: "UX Design Process & Heuristic Framework", target: "/ux#process", desc: "Nielsen Norman heuristics, design tokens & design sprints" },
+    { id: "sec-before-after", title: "Interface Transformation (Before / After)", target: "/ux#before-after", desc: "Interactive comparison sliders from wireframe to final UI" },
+    { id: "sec-figma-lab", title: "Figma Lab & Design Systems", target: "/ux#figma-lab", desc: "Interactive wireframes, token hierarchy and prototypes" },
+    { id: "sec-evolution", title: "Design Evolution (2020 → 2026)", target: "/experiments#evolution", desc: "Chronological journey from visual craft to systemic product design" },
+    { id: "sec-canva-deck", title: "Canva Executive Deck (26 Slides)", target: "/experiments#presentation-deck", desc: "Full slide presentation viewer" },
+    { id: "sec-client-websites", title: "Client Web Flagships (Veronixx)", target: "/experiments#websites", desc: "Real-world production clients & retail systems" },
+    { id: "sec-certifications", title: "Certification Vault", target: "/about#certifications", desc: "Verified credentials from Google, IBM, interaction design" },
+    { id: "sec-about", title: "About & Career Evolution", target: "/about", desc: "Multidisciplinary career path, philosophy, and background" },
+    { id: "sec-contact", title: "Contact & Collaboration", target: "/#contact", desc: "Direct messaging, email, and project inquiries" },
   ];
   labSections.forEach((s) => {
     entries.push({
@@ -144,7 +146,7 @@ export function buildSearchIndex(): SearchEntry[] {
       categoryBadge: "Portfolio Section",
       description: s.desc,
       keywords: [s.title.toLowerCase(), s.target, "section", "overview"],
-      actionType: "scroll_to_section",
+      actionType: "open_link",
       target: s.target,
     });
   });

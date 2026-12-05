@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Outfit, Inter, Great_Vibes } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { PortfolioProvider } from "@/components/PortfolioContext";
+import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -92,7 +94,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
+          <PortfolioProvider>
+            <SiteChrome>{children}</SiteChrome>
+          </PortfolioProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -9,7 +9,7 @@ import {
   Printer, ArrowUpRight, Search, SlidersHorizontal, Copy, SplitSquareVertical
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import BackgroundParticles from "@/components/BackgroundParticles";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
 
 export interface PhotoshopArtwork {
@@ -908,19 +908,22 @@ export default function PhotoshopGallery() {
   );
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white relative overflow-x-hidden pb-24 font-sans selection:bg-gold/30 selection:text-gold-light">
-      
-      {/* 3D WebGL Ambient Particles Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-40">
-        <BackgroundParticles accent={accent} />
-      </div>
+    <div className="min-h-screen bg-[#050505] text-white relative overflow-x-hidden pt-20 pb-24 font-sans selection:bg-gold/30 selection:text-gold-light">
+      <Breadcrumbs
+        items={[
+          { label: "Creative Galleries", href: "/gallery" },
+          { label: "68-Work Graphic Vault" },
+        ]}
+        backHref="/gallery"
+        backLabel="All 13 Galleries"
+      />
 
       {/* Decorative glows */}
       <div className="absolute top-[5%] left-[-10%] w-[500px] h-[500px] bg-gold/5 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute top-[35%] right-[-10%] w-[550px] h-[550px] bg-[#00E5FF]/5 blur-[170px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[10%] left-[20%] w-[450px] h-[450px] bg-gold/5 blur-[150px] rounded-full pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-4">
         
         {/* Navigation / Header Area */}
         <header className="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12 border-b border-white/5 pb-8">
@@ -935,25 +938,25 @@ export default function PhotoshopGallery() {
               <span>Home Base</span>
             </Link>
             <Link
-              href="/#movie-posters"
+              href="/gallery/posters"
               className="px-3 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 hover:bg-red-500 hover:text-white text-red-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
             >
               🎬 Movie Posters
             </Link>
             <Link
-              href="/#photo-manipulation"
+              href="/gallery/manipulation"
               className="px-3 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500 hover:text-white text-purple-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
             >
               🌌 Manipulation
             </Link>
             <Link
-              href="/#social-media"
+              href="/gallery/social"
               className="px-3 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500 hover:text-white text-cyan-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
             >
               📱 Social Media
             </Link>
             <Link
-              href="/#brand-identity"
+              href="/gallery/branding"
               className="px-3 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-400 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
             >
               📐 Brand Identity

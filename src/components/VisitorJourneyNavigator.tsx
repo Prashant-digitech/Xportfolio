@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Compass, Briefcase, Sparkles, Film, GraduationCap, 
@@ -38,10 +39,10 @@ export const VISITOR_JOURNEYS: Record<Exclude<VisitorJourneyId, "all">, VisitorJ
     accent: "#00E5FF",
     icon: Briefcase,
     milestones: [
-      { title: "Experience & Background", targetId: "about", desc: "Multidisciplinary career, MTech silver medal, and 3+ years experience" },
-      { title: "Interactive Skill Universe", targetId: "skills", desc: "Core tool competencies across Figma, React, Premiere & UI heuristics" },
-      { title: "Selected Product Studies", targetId: "work", desc: "High-impact product UX/UI engineering projects" },
-      { title: "Certification Vault", targetId: "certifications", desc: "Verified credentials from Google, Cisco, Arena & Academic VTU" },
+      { title: "Experience & Background", targetId: "/about", desc: "Multidisciplinary career, MTech silver medal, and 3+ years experience" },
+      { title: "Interactive Skill Universe", targetId: "/about#skills", desc: "Core tool competencies across Figma, React, Premiere & UI heuristics" },
+      { title: "Selected Product Studies", targetId: "/ux", desc: "High-impact product UX/UI engineering projects" },
+      { title: "Certification Vault", targetId: "/about#certifications", desc: "Verified credentials from Google, Cisco, Arena & Academic VTU" },
       { title: "Official Resume (PDF)", targetId: "resume", isExternalLink: true, href: "/resume.pdf", desc: "One-click access to verified curriculum vitae" }
     ]
   },
@@ -53,11 +54,11 @@ export const VISITOR_JOURNEYS: Record<Exclude<VisitorJourneyId, "all">, VisitorJ
     accent: "#D4AF37",
     icon: Sparkles,
     milestones: [
-      { title: "Theatrical Movie Posters", targetId: "movie-posters", desc: "Original cinematic one-sheets and commercial marketing posters" },
-      { title: "Corporate Brand Identity", targetId: "brand-identity", desc: "Enterprise identity manuals, logos, stationery, and vector guidelines" },
-      { title: "Social Media Suites", targetId: "social-media", desc: "High-CTR Instagram narrative feeds and campaign creatives" },
-      { title: "4K Motion & Commercials", targetId: "motion-lab", desc: "PRASOLAR brand commercial, speed-ramp edits, and video reels" },
-      { title: "Project Commissioning", targetId: "contact", desc: "Direct inquiry form, scope discussion, and email launch" }
+      { title: "Theatrical Movie Posters", targetId: "/gallery/posters", desc: "Original cinematic one-sheets and commercial marketing posters" },
+      { title: "Corporate Brand Identity", targetId: "/gallery/branding", desc: "Enterprise identity manuals, logos, stationery, and vector guidelines" },
+      { title: "Social Media Suites", targetId: "/gallery/social", desc: "High-CTR Instagram narrative feeds and campaign creatives" },
+      { title: "4K Motion & Commercials", targetId: "/motion", desc: "PRASOLAR brand commercial, speed-ramp edits, and video reels" },
+      { title: "Project Commissioning", targetId: "/#contact", desc: "Direct inquiry form, scope discussion, and email launch" }
     ]
   },
   director: {
@@ -68,10 +69,10 @@ export const VISITOR_JOURNEYS: Record<Exclude<VisitorJourneyId, "all">, VisitorJ
     accent: "#8B5CF6",
     icon: Film,
     milestones: [
-      { title: "Product Flagship Case Studies", targetId: "work", desc: "DeepAstro, TradeX, and JobOS systems architecture" },
-      { title: "Surreal Matte Painting", targetId: "photo-manipulation", desc: "16-bit compositing, volumetric lighting, and fine-art painting" },
-      { title: "Design Evolution (2020-2026)", targetId: "evolution", desc: "Chronological craft progression with full 43MB PDF lookbooks" },
-      { title: "Design Systems & Token Hierarchy", targetId: "process", desc: "Figma tokens, Nielsen Norman heuristics, and design processes" },
+      { title: "Product Flagship Case Studies", targetId: "/ux", desc: "DeepAstro, TradeX, and JobOS systems architecture" },
+      { title: "Surreal Matte Painting", targetId: "/gallery/manipulation", desc: "16-bit compositing, volumetric lighting, and fine-art painting" },
+      { title: "Design Evolution (2020-2026)", targetId: "/experiments#evolution", desc: "Chronological craft progression with full 43MB PDF lookbooks" },
+      { title: "Design Systems & Token Hierarchy", targetId: "/ux#process", desc: "Figma tokens, Nielsen Norman heuristics, and design processes" },
       { title: "Photoshop 68-Deliverable Vault", targetId: "photoshop-vault", isExternalLink: true, href: "/photoshop", desc: "Full commercial production archive" }
     ]
   },
@@ -83,11 +84,11 @@ export const VISITOR_JOURNEYS: Record<Exclude<VisitorJourneyId, "all">, VisitorJ
     accent: "#10B981",
     icon: GraduationCap,
     milestones: [
-      { title: "UX Research & Process", targetId: "process", desc: "Empathy mapping, user flows, and wireframing best practices" },
-      { title: "Design Systems & Tokens", targetId: "process", desc: "Mathematical grid alignment, color contrast, and component libraries" },
-      { title: "500+ Student Cohort Pedagogy", targetId: "about", desc: "Classroom instruction experience at Ducat Vikaspuri" },
-      { title: "Skill Map & Knowledge Constellation", targetId: "skills", desc: "Interrelated technical skill vectors and suggested projects" },
-      { title: "Canva Design Deck (26 Slides)", targetId: "presentation-deck", desc: "Full slide deck breaking down design system ROI" }
+      { title: "UX Research & Process", targetId: "/ux#process", desc: "Empathy mapping, user flows, and wireframing best practices" },
+      { title: "Design Systems & Tokens", targetId: "/ux#figma-lab", desc: "Mathematical grid alignment, color contrast, and component libraries" },
+      { title: "500+ Student Cohort Pedagogy", targetId: "/about", desc: "Classroom instruction experience at Ducat Vikaspuri" },
+      { title: "Skill Map & Knowledge Constellation", targetId: "/about#skills", desc: "Interrelated technical skill vectors and suggested projects" },
+      { title: "Canva Design Deck (26 Slides)", targetId: "/experiments#presentation-deck", desc: "Full slide deck breaking down design system ROI" }
     ]
   }
 };
@@ -103,6 +104,7 @@ export default function VisitorJourneyNavigator({
   onSelectJourney,
   onOpenRecruiterDossier
 }: VisitorJourneyNavigatorProps) {
+  const router = useRouter();
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [currentStep, setCurrentStep] = useState<number>(0);
 
@@ -113,14 +115,15 @@ export default function VisitorJourneyNavigator({
 
   const activeConfig = currentJourney !== "all" ? VISITOR_JOURNEYS[currentJourney] : null;
 
-  const handleNextStep = () => {
-    if (!activeConfig) return;
-    soundManager.playClick();
-    const nextIdx = (currentStep + 1) % activeConfig.milestones.length;
-    setCurrentStep(nextIdx);
-    const milestone = activeConfig.milestones[nextIdx];
+  const navigateMilestone = (milestone: JourneyMilestone) => {
     if (milestone.isExternalLink && milestone.href) {
-      window.open(milestone.href, "_blank", "noopener,noreferrer");
+      if (milestone.href.startsWith("/") && !milestone.href.endsWith(".pdf")) {
+        router.push(milestone.href);
+      } else {
+        window.open(milestone.href, "_blank", "noopener,noreferrer");
+      }
+    } else if (milestone.targetId.startsWith("/")) {
+      router.push(milestone.targetId);
     } else {
       const el = document.getElementById(milestone.targetId);
       if (el) {
@@ -129,19 +132,19 @@ export default function VisitorJourneyNavigator({
     }
   };
 
+  const handleNextStep = () => {
+    if (!activeConfig) return;
+    soundManager.playClick();
+    const nextIdx = (currentStep + 1) % activeConfig.milestones.length;
+    setCurrentStep(nextIdx);
+    navigateMilestone(activeConfig.milestones[nextIdx]);
+  };
+
   const handleGoToMilestone = (idx: number) => {
     if (!activeConfig) return;
     soundManager.playClick();
     setCurrentStep(idx);
-    const milestone = activeConfig.milestones[idx];
-    if (milestone.isExternalLink && milestone.href) {
-      window.open(milestone.href, "_blank", "noopener,noreferrer");
-    } else {
-      const el = document.getElementById(milestone.targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
-    }
+    navigateMilestone(activeConfig.milestones[idx]);
   };
 
   return (

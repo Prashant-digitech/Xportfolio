@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX, ExternalLink } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -21,6 +23,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({ profile, onUpdateProfile, recruiterMode, onToggleRecruiterMode, onOpenUpload, onOpenCommandPalette, onOpenControlCenter, soundEnabled = false, onToggleSound }: NavbarProps) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -179,19 +183,33 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
     { label: "Contact", id: "contact" },
   ];
 
-  const scrollToSection = (id: string) => {
+  const navigateTo = (target: string) => {
     setMobileMenuOpen(false);
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current);
     }
-    const element = document.getElementById(id);
+    if (target.startsWith("/")) {
+      if (target === "/" && pathname === "/") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (target === "/#contact" && pathname === "/") {
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        router.push(target);
+      }
+      return;
+    }
+    const element = document.getElementById(target);
     if (element) {
       element.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
+    } else {
+      router.push(`/#${target}`);
     }
   };
+
+  const scrollToSection = (id: string) => navigateTo(id);
 
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault();
@@ -210,8 +228,14 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
       >
         <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
           {/* Left: Brand Logo & Title */}
-          <div 
-            onClick={() => scrollToSection("home")}
+          <Link
+            href="/"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             className="flex items-center space-x-3 cursor-pointer group shrink-0"
           >
             {/* Glowing blue square logo */}
@@ -227,27 +251,42 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                 {profile.name.split(" ")[1] || "SISODHIYA"}
               </span>
             </div>
-          </div>
+          </Link>
 
-          {/* Center: Desktop Navigation Pills (Adaptive Responsiveness) */}
+          {/* Center: Desktop Navigation Pills (Multi-Page Routes) */}
           <div className="hidden lg:flex items-center space-x-1.5 shrink-0">
             {[
-              { label: "WORK", id: "work", extended: false },
-              { label: "POSTERS", id: "movie-posters", extended: true },
-              { label: "MANIPULATION", id: "photo-manipulation", extended: true },
-              { label: "SOCIAL", id: "social-media", extended: true },
-              { label: "BRANDING", id: "brand-identity", extended: true },
-              { label: "GALLERY", id: "creative-gallery", extended: false },
-              { label: "MOTION", id: "motion-lab", extended: false },
-              { label: "RESUME", id: "resume", href: "/resume.pdf", extended: false },
-              { label: "CONTACT", id: "contact", extended: false },
-            ].map((item) => (
-              item.extended ? (
-                <div key={item.id} className="hidden 2xl:block">
+              { label: "WORK", route: "/ux", extended: false },
+              { label: "POSTERS", route: "/gallery/posters", extended: true },
+              { label: "MANIPULATION", route: "/gallery/manipulation", extended: true },
+              { label: "SOCIAL", route: "/gallery/social", extended: true },
+              { label: "BRANDING", route: "/gallery/branding", extended: true },
+              { label: "GALLERY", route: "/gallery", extended: false },
+              { label: "MOTION", route: "/motion", extended: false },
+              { label: "ABOUT", route: "/about", extended: false },
+              { label: "RESUME", route: "/resume.pdf", external: true, extended: false },
+              { label: "CONTACT", route: "/#contact", extended: false },
+            ].map((item) => {
+              const isActive = item.route === pathname || (item.route === "/gallery" && pathname.startsWith("/gallery") && !item.extended);
+              if (item.external) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.route}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-[38px] px-3.5 rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-[#003882]/40 dark:hover:border-[#00E5FF]/40 text-xs font-bold uppercase tracking-wider flex items-center transition-all duration-200 font-sans"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+              return (
+                <div key={item.label} className={item.extended ? "hidden 2xl:block" : "block"}>
                   <button
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => navigateTo(item.route)}
                     className={`h-[38px] px-3.5 rounded-full border text-xs uppercase tracking-wider flex items-center transition-all duration-200 cursor-pointer font-sans ${
-                      activeSection === item.id
+                      isActive
                         ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]"
                         : "border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-gray-300 dark:hover:border-gray-500 font-semibold"
                     }`}
@@ -255,30 +294,8 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     {item.label}
                   </button>
                 </div>
-              ) : item.href ? (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-[38px] px-3.5 rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-[#003882]/40 dark:hover:border-[#00E5FF]/40 text-xs font-bold uppercase tracking-wider flex items-center transition-all duration-200 font-sans"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`h-[38px] px-3.5 rounded-full border text-xs uppercase tracking-wider flex items-center transition-all duration-200 cursor-pointer font-sans ${
-                    activeSection === item.id
-                      ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]"
-                      : "border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-gray-300 dark:hover:border-gray-500 font-semibold"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              )
-            ))}
+              );
+            })}
           </div>
 
           {/* Far Right: Theme, Accent, Utilities (Sections 09, 13, 14) */}
@@ -674,26 +691,27 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     Portfolio Navigation
                   </span>
                   {[
-                    { label: "Selected Flagship Work", id: "work", icon: "🏆", badge: "01-08" },
-                    { label: "Theatrical Movie Posters", id: "movie-posters", icon: "🎬", badge: "Keyart" },
-                    { label: "Photo Manipulation & Art", id: "photo-manipulation", icon: "🎨", badge: "Composites" },
-                    { label: "Social Media Campaigns", id: "social-media", icon: "📱", badge: "Ads" },
-                    { label: "Brand Identity & Systems", id: "brand-identity", icon: "⚡", badge: "Vectors" },
-                    { label: "13 Exhibition Rooms", id: "creative-gallery", icon: "🏛️", badge: "All Art" },
-                    { label: "Motion & Film Lab", id: "motion-lab", icon: "🎞️", badge: "4K Video" },
-                    { label: "Career Timeline", id: "career-timeline", icon: "⏳", badge: "Milestones" },
-                    { label: "Skill Constellation", id: "skills", icon: "🌌", badge: "8 Groups" },
-                    { label: "Before / After Explorer", id: "before-after", icon: "🔄", badge: "Interactive" },
-                    { label: "Get In Touch", id: "contact", icon: "✉️", badge: "Inquire" },
+                    { label: "Home Overview", route: "/", icon: "🏠", badge: "Hub" },
+                    { label: "UI/UX Case Studies & Before/After", route: "/ux", icon: "🏆", badge: "11 Studies" },
+                    { label: "Theatrical Movie Posters", route: "/gallery/posters", icon: "🎬", badge: "Keyart" },
+                    { label: "Photo Manipulation & Art", route: "/gallery/manipulation", icon: "🌌", badge: "Composites" },
+                    { label: "Social Media Campaigns", route: "/gallery/social", icon: "📱", badge: "Ads" },
+                    { label: "Brand Identity & Systems", route: "/gallery/branding", icon: "📐", badge: "Vectors" },
+                    { label: "All 13 Creative Galleries", route: "/gallery", icon: "🏛️", badge: "Directory" },
+                    { label: "68-Work Graphic & Print Vault", route: "/photoshop", icon: "🖨️", badge: "Archive" },
+                    { label: "Motion & Film Lab", route: "/motion", icon: "🎞️", badge: "4K Video" },
+                    { label: "About, Timeline & Skills", route: "/about", icon: "⏳", badge: "Credentials" },
+                    { label: "AI Lab, Websites & Decks", route: "/experiments", icon: "🧪", badge: "R&D" },
+                    { label: "Get In Touch", route: "/#contact", icon: "✉️", badge: "Inquire" },
                   ].map((item) => (
                     <button
-                      key={item.id}
+                      key={item.route}
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        scrollToSection(item.id);
+                        navigateTo(item.route);
                       }}
                       className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between text-xs font-bold transition-all cursor-pointer ${
-                        activeSection === item.id
+                        pathname === item.route
                           ? "bg-[#003882]/10 dark:bg-[#00E5FF]/10 border-[#003882] dark:border-[#00E5FF] text-[#003882] dark:text-[#00E5FF] shadow-sm font-extrabold"
                           : "bg-white dark:bg-[#101420] border-gray-200 dark:border-white/5 text-gray-700 dark:text-gray-200 hover:border-gold hover:text-gold"
                       }`}

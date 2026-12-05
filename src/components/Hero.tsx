@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Phone, Mail, MapPin, Layers, Film, PenTool, Award, Users, CheckCircle, Briefcase } from "lucide-react";
 import { ProfileData } from "@/app/page";
 import { useMagnetic, useTilt, useCountUp } from "@/hooks/useAnimations";
@@ -109,26 +110,33 @@ export default function Hero({ profile }: HeroProps) {
               <span>AI PRODUCT DESIGNER</span>
             </motion.div>
 
-            {/* CTAs (Section 06: [EXPLORE WORK], [CONTACT], [VIEW RESUME]) */}
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-4 pt-3">
-              <button
-                ref={hireBtn.ref}
+            {/* CTAs ([UI/UX CASE STUDIES], [CREATIVE GALLERIES], [CONTACT], [VIEW RESUME]) */}
+            <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-3.5 pt-3">
+              <Link
+                href="/ux"
+                ref={hireBtn.ref as React.Ref<HTMLAnchorElement>}
                 onMouseMove={hireBtn.handleMouseMove}
                 onMouseLeave={hireBtn.handleMouseLeave}
                 style={hireBtn.style}
-                onClick={() => scrollToSection("work")}
                 className="px-6 py-3 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all duration-200 shadow-md cursor-pointer"
               >
-                <span>EXPLORE SELECTED WORK</span>
+                <span>UI/UX CASE STUDIES</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-              </button>
+              </Link>
+              <Link
+                href="/gallery"
+                className="px-5 py-3 rounded-xl bg-white dark:bg-[#1A1F2B] border-2 border-gray-300 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] text-[#0A0F1D] dark:text-[#F8FAFC] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm flex items-center space-x-1.5"
+              >
+                <span>ALL 13 GALLERIES</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
               <button
                 ref={aboutBtn.ref}
                 onMouseMove={aboutBtn.handleMouseMove}
                 onMouseLeave={aboutBtn.handleMouseLeave}
                 style={aboutBtn.style}
                 onClick={() => scrollToSection("contact")}
-                className="px-6 py-3 rounded-xl bg-white dark:bg-[#1A1F2B] border-2 border-gray-300 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] text-[#0A0F1D] dark:text-[#F8FAFC] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm flex items-center space-x-1.5"
+                className="px-5 py-3 rounded-xl bg-white dark:bg-[#1A1F2B] border-2 border-gray-300 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] text-[#0A0F1D] dark:text-[#F8FAFC] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm flex items-center space-x-1.5"
               >
                 <span>CONTACT</span>
               </button>
@@ -136,7 +144,7 @@ export default function Hero({ profile }: HeroProps) {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-[46px] px-5 rounded-xl text-[#1E293B] dark:text-[#CBD5E1] hover:text-[#003882] dark:hover:text-[#00E5FF] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center space-x-1.5"
+                className="h-[46px] px-4 rounded-xl text-[#1E293B] dark:text-[#CBD5E1] hover:text-[#003882] dark:hover:text-[#00E5FF] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center space-x-1.5"
               >
                 <span>VIEW RESUME</span>
                 <ArrowUpRight className="w-4 h-4" />
