@@ -9,6 +9,7 @@ import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronD
 import { useTheme } from "next-themes";
 import { ProfileData } from "@/app/page";
 import { trackEvent } from "@/utils/telemetry";
+import { uxProjectsList } from "@/data/uxProjects";
 import QRCode from "qrcode";
 
 interface NavbarProps {
@@ -697,7 +698,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                   </span>
                   {[
                     { label: "Home Overview", route: "/", icon: "🏠", badge: "Hub" },
-                    { label: "UI/UX Case Studies & Before/After", route: "/ux", icon: "🏆", badge: "11 Studies" },
+                    { label: "UI/UX Case Studies & Before/After", route: "/ux", icon: "🏆", badge: `${uxProjectsList.length} Studies` },
                     { label: "Theatrical Movie Posters", route: "/gallery/posters", icon: "🎬", badge: "Keyart" },
                     { label: "Photo Manipulation & Art", route: "/gallery/manipulation", icon: "🌌", badge: "Composites" },
                     { label: "Social Media Campaigns", route: "/gallery/social", icon: "📱", badge: "Ads" },

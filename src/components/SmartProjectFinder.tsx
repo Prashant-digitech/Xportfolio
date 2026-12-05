@@ -32,7 +32,7 @@ const FINDER_TRACKS: FinderTrack[] = [
     label: "UI/UX Design",
     tagline: "Product systems, fintech dashboards, AI astrology & POS design architectures.",
     exploreHref: "/ux",
-    exploreLabel: "Explore All 11 UI/UX Projects",
+    exploreLabel: `Explore All ${uxProjectsList.length} UI/UX Projects`,
   },
   {
     id: "graphic-design",

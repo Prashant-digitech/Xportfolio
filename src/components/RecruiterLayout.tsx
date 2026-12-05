@@ -383,10 +383,10 @@ VERIFICATION TICKET STATUS:
       {/* ── 01B: 30-SECOND EXECUTIVE CANDIDATE DIGEST (INTERNATIONAL RECRUITER CLARITY) ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
         {[
-          { k: "Foundation & Craft", v: "10+ Yrs Tech & Design", sub: "BE/MTech Silver Medal + 3+ Yrs Product UX" },
-          { k: "Documented Work", v: "12 UX · 112 Visuals", sub: "Case boards, identity, posters & 4K reels" },
+          { k: "Experience & Roots", v: "3+ Yrs UX · MTech", sub: "Dedicated Product UX + BE/MTech Silver Medal" },
+          { k: "Documented Work", v: `${uxProjectsList.length} UX · 112 Visuals`, sub: "Case boards, identity, posters & 4K reels" },
           { k: "Design Pedagogy", v: "500+ Alumni Mentored", sub: "Ducat & Arena curriculum instruction" },
-          { k: "Engagement Scope", v: "Immediate Worldwide", sub: "Remote / Relocation · Direct Portfolio Proof" },
+          { k: "Engagement Scope", v: "Immediate Availability", sub: "Global Remote / Relocation · Direct Proof" },
         ].map((item) => (
           <div
             key={item.k}

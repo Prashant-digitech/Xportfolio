@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Phone, Mail, MapPin, Layers, Film, PenTool, Award, Users, CheckCircle, Briefcase } from "lucide-react";
 import { ProfileData } from "@/app/page";
 import { useMagnetic, useTilt, useCountUp } from "@/hooks/useAnimations";
+import { uxProjectsList } from "@/data/uxProjects";
 import { motion } from "framer-motion";
 
 interface HeroProps {
@@ -35,9 +36,9 @@ export default function Hero({ profile }: HeroProps) {
   ];
 
   const stats = [
-    { value: "12", label: "UX Case Studies", icon: <Briefcase className="w-5 h-5 text-gold" /> },
-    { value: "112", label: "Curated Visual Works", icon: <Layers className="w-5 h-5 text-gold" /> },
-    { value: "10+", label: "Years Tech & Craft", icon: <Award className="w-5 h-5 text-gold" /> },
+    { value: `${uxProjectsList.length}`, label: "UX Case Studies", icon: <Briefcase className="w-5 h-5 text-gold" /> },
+    { value: "10+", label: "Verified Certs", icon: <CheckCircle className="w-5 h-5 text-gold" /> },
+    { value: "3+", label: "Years Design Craft", icon: <Award className="w-5 h-5 text-gold" /> },
     { value: "500+", label: "Designers Mentored", icon: <Users className="w-5 h-5 text-gold" /> },
   ];
 
@@ -99,7 +100,7 @@ export default function Hero({ profile }: HeroProps) {
                 UI/UX Projects &bull; Graphic Design &bull; Motion &amp; Visual Storytelling
               </p>
               <p className="text-[#1E293B] dark:text-[#CBD5E1] text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K motion commercials. Combining a 10+ year engineering &amp; technical foundation (MTech Silver Medalist) with 3+ years of dedicated UI/UX &amp; visual craft and 500+ mentored designers.
+                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K motion commercials. Combining an engineering foundation (MTech Silver Medalist, VTU) with 3+ years of dedicated UI/UX &amp; visual craft and 500+ mentored designers.
               </p>
             </motion.div>
 
@@ -241,7 +242,7 @@ export default function Hero({ profile }: HeroProps) {
                   <span className="absolute bottom-1 left-1.5 text-[8px] font-mono text-[#00F5A0] font-semibold">Institutional Terminal</span>
                 </div>
                 <div className="flex items-center justify-between text-[8px] font-mono text-gray-600 dark:text-slate-300 pt-0.5">
-                  <span className="text-[#B8941F] dark:text-[#F5BA42]">11 UX Case Studies</span>
+                  <span className="text-[#B8941F] dark:text-[#F5BA42]">{uxProjectsList.length} UX Case Studies</span>
                   <span className="text-[#003882] dark:text-[#00F0FF] group-hover/hud:translate-x-0.5 transition-transform">Explore →</span>
                 </div>
               </Link>

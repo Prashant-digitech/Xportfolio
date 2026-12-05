@@ -16,6 +16,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
+import { uxProjectsList } from "@/data/uxProjects";
 import SmartProjectFinder from "@/components/SmartProjectFinder";
 import { trackEvent } from "@/utils/telemetry";
 
@@ -80,7 +81,7 @@ export default function HomeDirectoryHub() {
     {
       title: "UI/UX Design",
       href: "/ux",
-      count: "11 Studies",
+      count: `${uxProjectsList.length} Studies`,
       desc: "End-to-end research, IA, wireframes, design systems & interactive Before/After UI.",
       image: "/images/ux/deepastro/DeepAstro-page-01.png",
     },
@@ -189,7 +190,7 @@ export default function HomeDirectoryHub() {
               href="/ux"
               className="px-5 py-3 rounded-xl border border-[#003882] dark:border-[#00E5FF] bg-[#003882] hover:bg-[#002B66] dark:bg-[#00E5FF] dark:hover:bg-[#00C8E0] text-white dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-all shrink-0"
             >
-              <span>Explore All 12 UI/UX Projects</span>
+              <span>Explore All {uxProjectsList.length} UI/UX Projects</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
