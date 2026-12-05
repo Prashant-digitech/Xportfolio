@@ -276,9 +276,11 @@ VERIFICATION TICKET STATUS:
     }
   };
 
-  // Scroll Chat to Bottom
+  // Scroll Chat to Bottom ONLY after user initiates a chat message (never yank scroll on initial mount)
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (messages.length > 1 || isTyping) {
+      chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }, [messages, isTyping]);
 
   // Pre-load default match on mount
@@ -313,8 +315,8 @@ VERIFICATION TICKET STATUS:
             <span className="hover:text-gold transition-colors">VISUAL DESIGN</span>
           </div>
           <div className="hidden lg:flex items-center space-x-2 text-[10px] font-mono text-gray-500 dark:text-gray-400 shrink-0">
-            <span className="text-green-500 font-bold">● 0-Day Notice</span>
-            <span>• Immediate Remote / Relocation</span>
+            <span className="text-green-500 font-bold">● Immediate Availability</span>
+            <span>• Global Remote / Relocation</span>
           </div>
         </div>
       </div>
@@ -377,6 +379,31 @@ VERIFICATION TICKET STATUS:
           </a>
         </div>
       </motion.div>
+
+      {/* ── 01B: 30-SECOND EXECUTIVE CANDIDATE DIGEST (INTERNATIONAL RECRUITER CLARITY) ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
+        {[
+          { k: "Foundation & Craft", v: "10+ Yrs Tech & Design", sub: "BE/MTech Silver Medal + 3+ Yrs Product UX" },
+          { k: "Documented Work", v: "12 UX · 112 Visuals", sub: "Case boards, identity, posters & 4K reels" },
+          { k: "Design Pedagogy", v: "500+ Alumni Mentored", sub: "Ducat & Arena curriculum instruction" },
+          { k: "Engagement Scope", v: "Immediate Worldwide", sub: "Remote / Relocation · Direct Portfolio Proof" },
+        ].map((item) => (
+          <div
+            key={item.k}
+            className="p-4 rounded-2xl bg-gray-50 dark:bg-[#111827]/90 border border-gray-200 dark:border-[#2A3441]"
+          >
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#B8941F] dark:text-gold block">
+              {item.k}
+            </span>
+            <span className="text-sm font-black uppercase text-black dark:text-white block mt-1">
+              {item.v}
+            </span>
+            <span className="text-[11px] text-gray-600 dark:text-[#94A3B8] block mt-0.5">
+              {item.sub}
+            </span>
+          </div>
+        ))}
+      </div>
 
       {/* ── 02: SELECTED PRODUCT WORK (Req 27 & 29) ── */}
       <section className="mb-12">

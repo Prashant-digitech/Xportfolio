@@ -480,14 +480,50 @@ export default function CinematicCategoryGalleryModal({
                     <ZoomIn className="w-3.5 h-3.5" />
                   </button>
                   {zoomLevel > 1 && (
-                    <button
-                      type="button"
-                      onClick={resetZoomPan}
-                      aria-label="Reset zoom and pan"
-                      className="p-1 text-[#00E5FF] hover:text-white cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                    </button>
+                    <>
+                      <div className="flex items-center gap-0.5 border-l border-white/15 pl-1.5 ml-1">
+                        <button
+                          type="button"
+                          onClick={() => setPan((p) => ({ ...p, x: Math.min(360, p.x + 60) }))}
+                          aria-label="Pan artwork left"
+                          className="px-1.5 py-0.5 text-[10px] font-mono text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                        >
+                          ←
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPan((p) => ({ ...p, y: Math.min(360, p.y + 60) }))}
+                          aria-label="Pan artwork up"
+                          className="px-1.5 py-0.5 text-[10px] font-mono text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                        >
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPan((p) => ({ ...p, y: Math.max(-360, p.y - 60) }))}
+                          aria-label="Pan artwork down"
+                          className="px-1.5 py-0.5 text-[10px] font-mono text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                        >
+                          ↓
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPan((p) => ({ ...p, x: Math.max(-360, p.x - 60) }))}
+                          aria-label="Pan artwork right"
+                          className="px-1.5 py-0.5 text-[10px] font-mono text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                        >
+                          →
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={resetZoomPan}
+                        aria-label="Reset zoom and pan"
+                        className="p-1 text-[#00E5FF] hover:text-white cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      </button>
+                    </>
                   )}
                 </div>
 

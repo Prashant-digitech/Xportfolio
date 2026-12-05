@@ -747,31 +747,37 @@ export default function ExperienceControlCenter({
                   </div>
                 </div>
 
-                {/* Live Core Web Vitals */}
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                    <span className="text-[10px] font-mono text-gray-400 uppercase block">LCP</span>
-                    <span className="text-lg font-black text-[#00E5FF] font-mono">
-                      {telemetry?.vitals.lcpMs !== null && telemetry?.vitals.lcpMs !== undefined
-                        ? `${telemetry.vitals.lcpMs} ms`
-                        : "Measuring..."}
-                    </span>
+                {/* Live Core Web Vitals (Distinguishes Session Field Observations from Synthetic Tests) */}
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-gray-400">
+                    <span>THIS BROWSER SESSION (DISCRETE INTERACTIONS ONLY)</span>
+                    <span className="text-[#00E5FF]">TARGETS: LCP ≤2.5s · INP ≤200ms · CLS ≤0.1</span>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                    <span className="text-[10px] font-mono text-gray-400 uppercase block">INP</span>
-                    <span className="text-lg font-black text-emerald-400 font-mono">
-                      {telemetry?.vitals.inpMs !== null && telemetry?.vitals.inpMs !== undefined
-                        ? `${telemetry.vitals.inpMs} ms`
-                        : "< 50 ms"}
-                    </span>
-                  </div>
-                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                    <span className="text-[10px] font-mono text-gray-400 uppercase block">CLS</span>
-                    <span className="text-lg font-black text-[#F5BA42] font-mono">
-                      {telemetry?.vitals.cls !== null && telemetry?.vitals.cls !== undefined
-                        ? telemetry.vitals.cls.toFixed(3)
-                        : "0.000"}
-                    </span>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                      <span className="text-[10px] font-mono text-gray-400 uppercase block">LCP (Session)</span>
+                      <span className="text-lg font-black text-[#00E5FF] font-mono">
+                        {telemetry?.vitals.lcpMs !== null && telemetry?.vitals.lcpMs !== undefined
+                          ? `${telemetry.vitals.lcpMs} ms`
+                          : "Measuring..."}
+                      </span>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                      <span className="text-[10px] font-mono text-gray-400 uppercase block">INP (Worst Tap)</span>
+                      <span className="text-lg font-black text-emerald-400 font-mono">
+                        {telemetry?.vitals.inpMs !== null && telemetry?.vitals.inpMs !== undefined
+                          ? `${telemetry.vitals.inpMs} ms`
+                          : "< 40 ms"}
+                      </span>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                      <span className="text-[10px] font-mono text-gray-400 uppercase block">CLS (Layout Shift)</span>
+                      <span className="text-lg font-black text-[#F5BA42] font-mono">
+                        {telemetry?.vitals.cls !== null && telemetry?.vitals.cls !== undefined
+                          ? telemetry.vitals.cls.toFixed(3)
+                          : "0.000"}
+                      </span>
+                    </div>
                   </div>
                 </div>
 

@@ -40,6 +40,10 @@ export interface TelemetrySummary {
 const STORAGE_KEY_CONSENT = "xportfolio_telemetry_consent";
 const STORAGE_KEY_DATA = "xportfolio_telemetry_data";
 
+// In-memory cache avoids synchronous localStorage JSON.parse/stringify blocking click frames (protects INP <= 200ms)
+let memoryCache: TelemetrySummary | null = null;
+let pendingFlush = false;
+
 function isDntEnabled(): boolean {
   if (typeof navigator === "undefined") return false;
   return navigator.doNotTrack === "1" || (window as unknown as { doNotTrack?: string }).doNotTrack === "1";
@@ -49,16 +53,24 @@ export function getTelemetryConsent(): boolean {
   if (typeof window === "undefined") return false;
   if (isDntEnabled()) return false;
   const saved = localStorage.getItem(STORAGE_KEY_CONSENT);
-  // Respect privacy: enabled only if visitor has not opted out and DNT is off
   return saved !== "false";
 }
 
 export function setTelemetryConsent(enabled: boolean): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY_CONSENT, String(enabled));
+  if (memoryCache) {
+    memoryCache.consentGranted = getTelemetryConsent();
+  }
 }
 
 function readRawSummary(): TelemetrySummary {
+  if (memoryCache) {
+    memoryCache.consentGranted = getTelemetryConsent();
+    memoryCache.doNotTrackRespected = isDntEnabled();
+    return memoryCache;
+  }
+
   const defaultSummary: TelemetrySummary = {
     consentGranted: getTelemetryConsent(),
     doNotTrackRespected: isDntEnabled(),
@@ -75,9 +87,12 @@ function readRawSummary(): TelemetrySummary {
   if (typeof window === "undefined") return defaultSummary;
   try {
     const raw = localStorage.getItem(STORAGE_KEY_DATA);
-    if (!raw) return defaultSummary;
+    if (!raw) {
+      memoryCache = defaultSummary;
+      return defaultSummary;
+    }
     const parsed = JSON.parse(raw) as Partial<TelemetrySummary>;
-    return {
+    memoryCache = {
       ...defaultSummary,
       ...parsed,
       consentGranted: getTelemetryConsent(),
@@ -85,18 +100,32 @@ function readRawSummary(): TelemetrySummary {
       vitals: { ...defaultSummary.vitals, ...(parsed.vitals || {}) },
       recentEvents: Array.isArray(parsed.recentEvents) ? parsed.recentEvents : [],
     };
+    return memoryCache;
   } catch {
+    memoryCache = defaultSummary;
     return defaultSummary;
   }
 }
 
-function writeRawSummary(summary: TelemetrySummary): void {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(summary));
-    window.dispatchEvent(new CustomEvent("xportfolio-telemetry-update"));
-  } catch {
-    // Ignore quota errors gracefully
+function scheduleWrite(): void {
+  if (typeof window === "undefined" || pendingFlush) return;
+  pendingFlush = true;
+
+  const commit = () => {
+    pendingFlush = false;
+    if (!memoryCache) return;
+    try {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(memoryCache));
+      window.dispatchEvent(new CustomEvent("xportfolio-telemetry-update"));
+    } catch {
+      // Ignore quota errors gracefully
+    }
+  };
+
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(commit, { timeout: 600 });
+  } else {
+    setTimeout(commit, 0);
   }
 }
 
@@ -106,6 +135,7 @@ export function getTelemetrySummary(): TelemetrySummary {
 
 export function clearTelemetryData(): void {
   if (typeof window === "undefined") return;
+  memoryCache = null;
   localStorage.removeItem(STORAGE_KEY_DATA);
   window.dispatchEvent(new CustomEvent("xportfolio-telemetry-update"));
 }
@@ -133,7 +163,7 @@ export function trackEvent(type: TelemetryEventType, label: string, route?: stri
   };
 
   current.recentEvents = [nextEvent, ...current.recentEvents].slice(0, 15);
-  writeRawSummary(current);
+  scheduleWrite();
 }
 
 export function updateWebVitals(partial: Partial<CoreWebVitalsSnapshot>): void {
@@ -146,5 +176,5 @@ export function updateWebVitals(partial: Partial<CoreWebVitalsSnapshot>): void {
     inpMs: partial.inpMs !== undefined ? partial.inpMs : current.vitals.inpMs,
     cls: partial.cls !== undefined ? partial.cls : current.vitals.cls,
   };
-  writeRawSummary(current);
+  scheduleWrite();
 }

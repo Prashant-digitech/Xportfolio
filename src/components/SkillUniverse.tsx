@@ -14,11 +14,10 @@ export interface SkillGroup {
   name: string;
   category: "product" | "visual" | "tech" | "mentorship";
   categoryLabel: string;
-  proficiency: string;
-  proficiencyScore: number;
+  focusTag: string;
   description: string;
   tools: string[];
-  projects: { title: string; link?: string }[];
+  projects: { title: string; link: string }[];
   accentColor: string;
   // Node canvas coordinates (normalized to 500x500 virtual canvas)
   x: number;
@@ -26,21 +25,20 @@ export interface SkillGroup {
   r: number;
 }
 
-// 8 Verified Skill Groups (Phase 5 Canonical Specification)
+// 8 Verified Capability Groups (Zero fabricated percentages; direct project links)
 const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "uiux",
     name: "UI/UX Design",
     category: "product",
     categoryLabel: "Product & Research",
-    proficiency: "98%",
-    proficiencyScore: 98,
+    focusTag: "12 Case Studies",
     description: "User research, interaction flows, high-fidelity interactive prototypes, Nielsen Norman heuristics, and WCAG 2.1 AA accessibility standards.",
     tools: ["Figma", "FigJam", "User Testing", "WCAG 2.1 AA", "Miro"],
     projects: [
-      { title: "DeepAstro AI Life Platform (SUS 91.4)", link: "#work" },
-      { title: "TradeX Pro Financial Terminal", link: "#work" },
-      { title: "FutureMind Career Elevation OS", link: "#work" }
+      { title: "DeepAstro AI Life Platform (16 Boards)", link: "/ux?project=deepastro" },
+      { title: "TradeX Pro Financial Terminal", link: "/ux?project=tradex" },
+      { title: "FutureMind Career Operating System", link: "/ux?project=futuremind" }
     ],
     accentColor: "#00F0FF",
     x: 150,
@@ -52,14 +50,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Product Design",
     category: "product",
     categoryLabel: "Systems & Architecture",
-    proficiency: "96%",
-    proficiencyScore: 96,
-    description: "Design systems architecture, multi-platform token pipelines, information architecture, complex SaaS dashboards, and zero-drift engineer handshakes.",
+    focusTag: "Design Systems",
+    description: "Design systems architecture, multi-platform token pipelines, information architecture, complex SaaS dashboards, and clean engineer handoffs.",
     tools: ["Design Tokens", "Auto-Layout Strictness", "Figma Tokens", "Information Architecture"],
     projects: [
-      { title: "Veronixx Retail POS Platform (<450ms)", link: "#work" },
-      { title: "PresentX AI Slide System", link: "#work" },
-      { title: "CosmosX Orbit Mission Control", link: "#work" }
+      { title: "Veronixx Storefront & Offline POS", link: "/ux?project=veronixx" },
+      { title: "PresentX AI Slide System", link: "/ux?project=presentx" },
+      { title: "CosmosX Mission Control Exploration", link: "/ux?project=cosmosx" }
     ],
     accentColor: "#00F5A0",
     x: 350,
@@ -71,14 +68,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Graphic Design",
     category: "visual",
     categoryLabel: "Visual Arts & Composition",
-    proficiency: "98%",
-    proficiencyScore: 98,
-    description: "High-impact theatrical movie posters, photorealistic digital matte painting, complex composites, lighting balance, and editorial publication design.",
+    focusTag: "112 Curated Works",
+    description: "Theatrical movie posters, photorealistic digital matte painting, complex composites, lighting balance, and editorial publication design.",
     tools: ["Adobe Photoshop", "Camera RAW", "Lightroom", "Wacom Intuos", "Matte Painting"],
     projects: [
-      { title: "68-Deliverable Production Archive", link: "/photoshop" },
-      { title: "Theatrical Movie Posters & Keyart", link: "#movie-posters" },
-      { title: "Editorial Magazine Covers", link: "/photoshop?cat=editorial" }
+      { title: "Production Archive & Galleries", link: "/photoshop" },
+      { title: "Theatrical Movie Posters & Keyart", link: "/gallery/posters" },
+      { title: "Editorial Magazine Covers", link: "/gallery/magazine" }
     ],
     accentColor: "#D4AF37",
     x: 90,
@@ -90,14 +86,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Brand Identity",
     category: "visual",
     categoryLabel: "Corporate & Identity",
-    proficiency: "94%",
-    proficiencyScore: 94,
-    description: "Corporate visual identities, vector typography, brand style guides, packaging mockups, CMYK print design, and high-impact commercial collateral.",
+    focusTag: "Systems & Collateral",
+    description: "Corporate visual identities, vector typography, brand style guides, packaging mockups, CMYK print design, and commercial collateral.",
     tools: ["Adobe Illustrator", "Vector Architecture", "Brand Guidelines", "Packaging Design"],
     projects: [
-      { title: "PRASOLAR Brand Identity System", link: "#brand-identity" },
-      { title: "Commercial Marketing Collateral Pack", link: "#brand-identity" },
-      { title: "Luxury Event Stationery Suite", link: "#brand-identity" }
+      { title: "Brand Identity Systems Gallery", link: "/gallery/branding" },
+      { title: "Logo Design & Wordmark Folio", link: "/gallery/logos" },
+      { title: "Client Collateral & Stationery", link: "/gallery/collateral" }
     ],
     accentColor: "#FF6B00",
     x: 230,
@@ -109,14 +104,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Motion Graphics",
     category: "visual",
     categoryLabel: "Kinetic & 3D Motion",
-    proficiency: "94%",
-    proficiencyScore: 94,
+    focusTag: "4K Motion Lab",
     description: "Kinetic typography, 3D camera tracking, vector icon animations, alpha glitch transitions, and cinema-grade brand showreels.",
     tools: ["After Effects", "Cinema 4D", "3D Space Tracking", "Lottie", "Dynamic Typography"],
     projects: [
-      { title: "Motion Graphics & Brand Showreel (4K)", link: "#work" },
-      { title: "Witch Theatrical Motion Teaser", link: "#work" },
-      { title: "Brand Identity Kinetic Reveals", link: "#work" }
+      { title: "Motion Graphics & Brand Showreel (4K)", link: "/motion" },
+      { title: "Witch Theatrical Motion Teaser", link: "/motion" },
+      { title: "PRASOLAR Brand Commercial 4K", link: "/motion" }
     ],
     accentColor: "#9D4EDD",
     x: 410,
@@ -128,14 +122,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Video Editing",
     category: "visual",
     categoryLabel: "Cinematic Film & Audio",
-    proficiency: "96%",
-    proficiencyScore: 96,
-    description: "4K commercial film editing, 140 BPM speed ramping, multi-track audio sound design, and Rec.709 cinema color grading.",
+    focusTag: "10+ Film Cuts",
+    description: "4K commercial film editing, rhythmic speed ramping, multi-track audio sound design, and Rec.709 cinema color grading.",
     tools: ["Premiere Pro", "DaVinci Resolve", "Soundly", "Rec.709 Color Science"],
     projects: [
-      { title: "Portfolio 4K Master Showreel", link: "#work" },
-      { title: "Veronixx Retail Launch Commercial", link: "#work" },
-      { title: "Travel Cinema Film (4K)", link: "#work" }
+      { title: "Portfolio 4K Master Showreel", link: "/motion" },
+      { title: "Veronixx Retail Launch Commercial", link: "/motion" },
+      { title: "Travel Cinema Film (4K)", link: "/motion" }
     ],
     accentColor: "#EC4899",
     x: 370,
@@ -147,14 +140,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "AI & Creative Technology",
     category: "tech",
     categoryLabel: "Generative AI & Code",
-    proficiency: "92%",
-    proficiencyScore: 92,
+    focusTag: "Live AI + Next.js",
     description: "Prompt engineering architectures, generative diffusion pipelines, multi-agent workflows, React/Next.js frontend integration, and telemetry HUDs.",
     tools: ["Gemini API", "React", "Next.js", "TypeScript", "Tailwind CSS", "LLM Prompting"],
     projects: [
-      { title: "DeepAstro Vedic AI Life Intelligence", link: "#work" },
-      { title: "FutureMind AI Career Navigation OS", link: "#work" },
-      { title: "DesignOS Knowledge Operating System", link: "#work" }
+      { title: "AI Experiments & UI Synthesis Lab", link: "/experiments" },
+      { title: "DeepAstro Vedic AI Life Intelligence", link: "/ux?project=deepastro" },
+      { title: "DesignOS Knowledge System", link: "/ux?project=designos" }
     ],
     accentColor: "#38BDF8",
     x: 200,
@@ -166,14 +158,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     name: "Teaching & Mentorship",
     category: "mentorship",
     categoryLabel: "Pedagogy & Leadership",
-    proficiency: "98%",
-    proficiencyScore: 98,
+    focusTag: "500+ Alumni",
     description: "Trained 500+ design students across Ducat Vikaspuri and Arena Animation cohorts in UI/UX heuristics, Figma tokens, Adobe Creative Cloud, and portfolio critique.",
     tools: ["Ducat Curriculum", "Arena Animation Labs", "500+ Alumni", "Design Critiques"],
     projects: [
-      { title: "500+ Design Students Trained (Ducat)", link: "#about" },
-      { title: "UI/UX & Web Design Cohort Mentorship", link: "#about" },
-      { title: "Masterclass Design Reviews & Portfolios", link: "#about" }
+      { title: "Career Timeline & Academic Credentials", link: "/about#timeline" },
+      { title: "UI/UX Case Studies & Design Process", link: "/ux#process-explorer" },
+      { title: "Recruiter Hiring Cockpit & Resume", link: "/recruiter" }
     ],
     accentColor: "#10B981",
     x: 250,
@@ -378,11 +369,11 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
           ctx.fillText(n.name, n.x, n.y);
         }
 
-        // Tiny percentage badge below node
+        // Verified scope badge below selected/hovered node
         if (isSelected || isHovered) {
           ctx.fillStyle = n.accentColor;
           ctx.font = "bold 8px monospace";
-          ctx.fillText(n.proficiency, n.x, n.y + n.r + 9);
+          ctx.fillText(n.focusTag, n.x, n.y + n.r + 9);
         }
       });
 
@@ -535,23 +526,12 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
                     </p>
                   </div>
 
-                  {/* Proficiency Meter */}
-                  <div className="space-y-1.5 pt-1">
-                    <div className="flex items-baseline justify-between text-xs font-mono font-bold">
-                      <span className="text-gray-500 uppercase tracking-wider">Proficiency Level</span>
-                      <span className="text-lg font-black" style={{ color: activeGroup.accentColor }}>
-                        {activeGroup.proficiency}
-                      </span>
-                    </div>
-                    <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-white/10 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${activeGroup.proficiencyScore}%` }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="h-full rounded-full"
-                        style={{ backgroundColor: activeGroup.accentColor }}
-                      />
-                    </div>
+                  {/* Capability Evidence Scope (No synthetic % score) */}
+                  <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#131926] border border-gray-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+                    <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Verified Proof Scope</span>
+                    <span className="font-black uppercase" style={{ color: activeGroup.accentColor }}>
+                      {activeGroup.focusTag}
+                    </span>
                   </div>
 
                   {/* Tools & Core Competencies */}
@@ -602,7 +582,7 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
                 key={g.id}
                 tabIndex={0}
                 className="p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200 dark:border-[#222A38] hover:border-gold shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between focus:ring-2 focus:ring-gold outline-none"
-                aria-label={`Skill group: ${g.name}, proficiency ${g.proficiency}`}
+                aria-label={`Skill group: ${g.name}, ${g.focusTag}`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -616,8 +596,8 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
                     >
                       {g.categoryLabel}
                     </span>
-                    <span className="text-sm font-black font-mono text-gold">
-                      {g.proficiency}
+                    <span className="text-[11px] font-black font-mono text-gold">
+                      {g.focusTag}
                     </span>
                   </div>
 

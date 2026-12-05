@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Inter, Great_Vibes } from "next/font/google";
+import { Outfit, Inter, Geist, Geist_Mono, Great_Vibes } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PortfolioProvider } from "@/components/PortfolioContext";
 import SiteChrome from "@/components/SiteChrome";
@@ -15,6 +15,16 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+});
+
+const geist = Geist({
+  variable: "--font-geist",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 const greatVibes = Great_Vibes({
@@ -76,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} ${greatVibes.variable} antialiased scroll-smooth`}
+      className={`${outfit.variable} ${geist.variable} ${geistMono.variable} ${inter.variable} ${greatVibes.variable} antialiased scroll-smooth`}
       suppressHydrationWarning
     >
       <body className="min-h-screen max-w-full bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-[#F8FAFC] font-sans overflow-x-clip selection:bg-[#00E5FF]/20 selection:text-white transition-colors duration-250">

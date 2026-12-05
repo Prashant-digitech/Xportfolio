@@ -143,6 +143,52 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
 
   const relatedCategories = CREATIVE_CATEGORIES.filter((c) => c.id !== category.id).slice(0, 3);
 
+  const disciplinePersonality = (() => {
+    switch (category.id) {
+      case "posters":
+        return {
+          modeLabel: "CINEMA KEYART SCREENING WALL",
+          focusText: "Theatrical billing typography, character rim lighting, mood grading & 27x40 display balance.",
+          aspectClass: "aspect-[3/4]",
+        };
+      case "manipulation":
+      case "retouching":
+      case "digital-art":
+        return {
+          modeLabel: "DARKROOM COMPOSITING STUDIO",
+          focusText: "Multi-layer compositing, atmospheric depth passes, Skin/Camera RAW toning & lighting continuity.",
+          aspectClass: "aspect-[4/3]",
+        };
+      case "magazine":
+      case "flyers":
+      case "collateral":
+        return {
+          modeLabel: "PRINT & EDITORIAL GRID STUDIO",
+          focusText: "Swiss publication grids, editorial cover hierarchy, bleed margins & CMYK production specs.",
+          aspectClass: category.id === "collateral" ? "aspect-[4/3]" : "aspect-[3/4]",
+        };
+      case "branding":
+      case "logos":
+      case "decks":
+      case "illustrator":
+        return {
+          modeLabel: category.id === "illustrator" ? "VECTOR PRECISION LAB" : "BRAND & SYSTEMS FOLIO",
+          focusText:
+            category.id === "decks"
+              ? "16:9 executive deck pacing, clean information hierarchy & high-contrast narrative visual storytelling."
+              : "Scalable logomark geometry, cohesive brand guidelines, color calibration & crisp vector construction.",
+          aspectClass: category.id === "decks" ? "aspect-[16/10]" : "aspect-[4/3]",
+        };
+      case "social":
+      default:
+        return {
+          modeLabel: "COMMERCIAL CAMPAIGN MATRIX",
+          focusText: "High-clarity campaign storytelling, scroll-stopping hierarchy & platform-specific creative framing.",
+          aspectClass: "aspect-[4/3]",
+        };
+    }
+  })();
+
   return (
     <div className="min-h-screen pt-20 pb-24 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white font-sans">
       <Breadcrumbs
@@ -183,6 +229,15 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
                 {category.description}
               </p>
+
+              <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-mono font-extrabold text-[10px] uppercase tracking-wider">
+                  {disciplinePersonality.modeLabel}
+                </span>
+                <span className="text-gray-700 dark:text-[#CBD5E1]">
+                  {disciplinePersonality.focusText}
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -374,11 +429,7 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                 className="group rounded-3xl overflow-hidden bg-white dark:bg-[#111622] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
               >
                 <div
-                  className={`relative w-full bg-[#090B10] overflow-hidden ${
-                    category.id === "posters" || category.id === "magazine" || category.id === "flyers"
-                      ? "aspect-[3/4]"
-                      : "aspect-[4/3]"
-                  }`}
+                  className={`relative w-full bg-[#090B10] overflow-hidden ${disciplinePersonality.aspectClass}`}
                 >
                   <Image
                     src={item.image}
@@ -414,6 +465,11 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                     <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-[#0A0F1D] dark:text-white group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-2">
                       {item.title}
                     </h3>
+                    {item.specs && (
+                      <span className="inline-block mt-1.5 px-2 py-0.5 rounded bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-600 dark:text-[#94A3B8]">
+                        {item.specs}
+                      </span>
+                    )}
                     <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 mt-1.5 leading-relaxed">
                       {item.description}
                     </p>

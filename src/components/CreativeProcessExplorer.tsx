@@ -34,7 +34,7 @@ interface ProcessStage {
   bullets: string[];
 }
 
-const FLAGSHIP_IDS = ["deepastro", "tradex", "cosmosx"] as const;
+const FLAGSHIP_IDS = ["deepastro", "tradex", "cosmosx", "futuremind", "presentx", "securex"] as const;
 
 export default function CreativeProcessExplorer() {
   const [selectedProjectId, setSelectedProjectId] = useState<string>("deepastro");
@@ -53,16 +53,39 @@ export default function CreativeProcessExplorer() {
   const stages: ProcessStage[] = useMemo(() => {
     if (!activeProject) return [];
     const artifacts = activeProject.caseStudy.evidenceArtifacts || [];
-    const pickBoard = (idx: number, fallbackIdx = 0) =>
-      artifacts[idx] ||
-      artifacts[fallbackIdx] || {
+    const gal = activeProject.gallery || [];
+    const pickBoard = (idx: number, fallbackIdx = 0) => {
+      if (artifacts[idx]) return artifacts[idx];
+      if (gal[idx]) {
+        return {
+          image: gal[idx].url,
+          title: gal[idx].title,
+          badge: "GALLERY ARTIFACT",
+          explanation: gal[idx].caption,
+          keyInsight: activeProject.summary,
+          designDecision: activeProject.caseStudy.overview,
+        };
+      }
+      if (artifacts[fallbackIdx]) return artifacts[fallbackIdx];
+      if (gal[fallbackIdx]) {
+        return {
+          image: gal[fallbackIdx].url,
+          title: gal[fallbackIdx].title,
+          badge: "CASE ARTIFACT",
+          explanation: gal[fallbackIdx].caption,
+          keyInsight: activeProject.summary,
+          designDecision: activeProject.caseStudy.overview,
+        };
+      }
+      return {
         image: activeProject.image,
         title: activeProject.title,
-        badge: "ARTIFACT",
+        badge: activeProject.credibilityBadge || "CASE OVERVIEW",
         explanation: activeProject.summary,
-        keyInsight: "",
-        designDecision: "",
+        keyInsight: activeProject.summary,
+        designDecision: activeProject.caseStudy.overview,
       };
+    };
 
     if (activeProject.id === "deepastro") {
       return [
@@ -177,7 +200,12 @@ export default function CreativeProcessExplorer() {
       ];
     }
 
-    // Standard mapping for TradeX and CosmosX from their real board datasets
+    const isConceptOrExploration =
+      activeProject.id === "cosmosx" ||
+      activeProject.id === "presentx" ||
+      activeProject.id === "securex";
+
+    // PresentX, FutureMind, SecureX, TradeX & CosmosX mapping from genuine assets
     return [
       {
         id: "challenge",
@@ -186,7 +214,7 @@ export default function CreativeProcessExplorer() {
         icon: Target,
         boardImage: pickBoard(1, 0).image,
         boardCaption: pickBoard(1, 0).title,
-        evidenceType: "Verified Case Board",
+        evidenceType: isConceptOrExploration ? "Product Concept Target" : "Verified Case Board",
         headline: `Core Product Problem — ${activeProject.title}`,
         narrative: activeProject.caseStudy.problem.statement,
         bullets: activeProject.caseStudy.problem.points.slice(0, 4),
@@ -198,7 +226,7 @@ export default function CreativeProcessExplorer() {
         icon: Search,
         boardImage: pickBoard(2, 0).image,
         boardCaption: pickBoard(2, 0).title,
-        evidenceType: "Verified Case Board",
+        evidenceType: isConceptOrExploration ? "Product Concept Target" : "Verified Case Board",
         headline: "Domain Research & User Personas",
         narrative: activeProject.caseStudy.research.summary,
         bullets: activeProject.caseStudy.research.personas.map(
@@ -210,9 +238,9 @@ export default function CreativeProcessExplorer() {
         num: "03",
         label: "Ideation",
         icon: Lightbulb,
-        boardImage: pickBoard(4, 0).image,
-        boardCaption: pickBoard(4, 0).title,
-        evidenceType: "Verified Case Board",
+        boardImage: pickBoard(activeProject.id === "presentx" ? 3 : 4, 0).image,
+        boardCaption: pickBoard(activeProject.id === "presentx" ? 3 : 4, 0).title,
+        evidenceType: isConceptOrExploration ? "Product Concept Target" : "Verified Case Board",
         headline: "Information Architecture & Signal Hierarchy",
         narrative: activeProject.caseStudy.solution.statement,
         bullets: activeProject.caseStudy.solution.highlights.slice(0, 3).map((h) => `${h.title}: ${h.desc}`),
@@ -222,14 +250,14 @@ export default function CreativeProcessExplorer() {
         num: "04",
         label: "Wireframes",
         icon: LayoutTemplate,
-        boardImage: pickBoard(5, 1).image,
-        boardCaption: pickBoard(5, 1).title,
+        boardImage: pickBoard(activeProject.id === "presentx" ? 2 : 5, 1).image,
+        boardCaption: pickBoard(activeProject.id === "presentx" ? 2 : 5, 1).title,
         evidenceType: "Verified Case Board",
         headline: "Ergonomic Workspace & Flow Validation",
-        narrative: pickBoard(5, 1).explanation,
+        narrative: pickBoard(activeProject.id === "presentx" ? 2 : 5, 1).explanation,
         bullets: [
-          pickBoard(5, 1).keyInsight || activeProject.summary || activeProject.subtitle,
-          pickBoard(5, 1).designDecision || activeProject.caseStudy.overview,
+          pickBoard(activeProject.id === "presentx" ? 2 : 5, 1).keyInsight || activeProject.summary || activeProject.subtitle,
+          pickBoard(activeProject.id === "presentx" ? 2 : 5, 1).designDecision || activeProject.caseStudy.overview,
         ],
       },
       {
@@ -237,11 +265,11 @@ export default function CreativeProcessExplorer() {
         num: "05",
         label: "Visual Exploration",
         icon: Sparkles,
-        boardImage: pickBoard(6, 0).image,
-        boardCaption: pickBoard(6, 0).title,
+        boardImage: pickBoard(activeProject.id === "presentx" ? 1 : 6, 0).image,
+        boardCaption: pickBoard(activeProject.id === "presentx" ? 1 : 6, 0).title,
         evidenceType: "Verified Case Board",
         headline: "High-Fidelity Interaction & Feature Execution",
-        narrative: pickBoard(6, 0).explanation,
+        narrative: pickBoard(activeProject.id === "presentx" ? 1 : 6, 0).explanation,
         bullets: activeProject.caseStudy.keyFeatures.map((f) => `${f.title}: ${f.desc}`),
       },
       {
@@ -249,8 +277,8 @@ export default function CreativeProcessExplorer() {
         num: "06",
         label: "Design System",
         icon: Palette,
-        boardImage: pickBoard(8, 2).image,
-        boardCaption: pickBoard(8, 2).title,
+        boardImage: pickBoard(activeProject.id === "presentx" ? 4 : 8, 2).image,
+        boardCaption: pickBoard(activeProject.id === "presentx" ? 4 : 8, 2).title,
         evidenceType: "Verified Case Board",
         headline: activeProject.caseStudy.designSystem.theme,
         narrative: activeProject.caseStudy.designSystem.typography,
@@ -273,8 +301,8 @@ export default function CreativeProcessExplorer() {
         num: "08",
         label: "Verified Outcomes",
         icon: Award,
-        boardImage: pickBoard(9, artifacts.length - 1).image,
-        boardCaption: pickBoard(9, artifacts.length - 1).title,
+        boardImage: pickBoard(9, Math.max(0, artifacts.length - 1)).image,
+        boardCaption: pickBoard(9, Math.max(0, artifacts.length - 1)).title,
         evidenceType: activeProject.id === "cosmosx" ? "Verified Case Board" : "Product Concept Target",
         headline: "Measured Architecture & Target Benchmarks",
         narrative: activeProject.caseStudy.impact.summary,

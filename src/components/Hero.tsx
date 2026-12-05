@@ -35,10 +35,10 @@ export default function Hero({ profile }: HeroProps) {
   ];
 
   const stats = [
-    { value: "10+", label: "Product Studies", icon: <Briefcase className="w-5 h-5 text-gold" /> },
-    { value: "10+", label: "Certifications", icon: <CheckCircle className="w-5 h-5 text-gold" /> },
-    { value: "3+", label: "Years Craft", icon: <Award className="w-5 h-5 text-gold" /> },
-    { value: "100%", label: "System-Driven", icon: <Layers className="w-5 h-5 text-gold" /> },
+    { value: "12", label: "UX Case Studies", icon: <Briefcase className="w-5 h-5 text-gold" /> },
+    { value: "112", label: "Curated Visual Works", icon: <Layers className="w-5 h-5 text-gold" /> },
+    { value: "10+", label: "Years Tech & Craft", icon: <Award className="w-5 h-5 text-gold" /> },
+    { value: "500+", label: "Designers Mentored", icon: <Users className="w-5 h-5 text-gold" /> },
   ];
 
   const nameParts = profile.name.split(" ");
@@ -46,15 +46,17 @@ export default function Hero({ profile }: HeroProps) {
   const lastName = nameParts.slice(1).join(" ") || "SISODHIYA";
 
   const fadeInUp = {
-    initial: { opacity: 0, y: 25 },
+    initial: { opacity: 1, y: 0 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+    transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
   };
 
   const staggerContainer = {
+    initial: { opacity: 1 },
     animate: {
+      opacity: 1,
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.05
       }
     }
   };
@@ -97,7 +99,7 @@ export default function Hero({ profile }: HeroProps) {
                 UI/UX Projects &bull; Graphic Design &bull; Motion &amp; Visual Storytelling
               </p>
               <p className="text-[#1E293B] dark:text-[#CBD5E1] text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K commercials. 3+ years industry craft, 500+ students mentored, MTech Silver Medalist (VTU).
+                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K motion commercials. Combining a 10+ year engineering &amp; technical foundation (MTech Silver Medalist) with 3+ years of dedicated UI/UX &amp; visual craft and 500+ mentored designers.
               </p>
             </motion.div>
 
@@ -156,9 +158,9 @@ export default function Hero({ profile }: HeroProps) {
 
           {/* Right Panel: Portrait with halo, icons, UI screens */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 1, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 relative flex justify-center lg:justify-end items-center"
           >
             {/* Custom Pulsing Hero Halo Effect */}

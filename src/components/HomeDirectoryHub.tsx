@@ -26,7 +26,8 @@ const FEATURED_UX_FLAGSHIPS = [
     title: "DeepAstro AI Life Platform",
     discipline: "UI/UX & Systems Architecture",
     badge: "16 Boards • Authentic Artifact",
-    summary: "Structured complex Vedic astrological telemetry into a modern AI cosmic workspace.",
+    spec: "11 Product Modules · Tokenized Design System · Web + Mobile",
+    summary: "Transformed dense Vedic astrological math into an empowering AI workspace anchored by clear information hierarchy and a complete 16-board case study.",
     image: "/images/ux/deepastro/DeepAstro-page-01.png",
   },
   {
@@ -34,26 +35,39 @@ const FEATURED_UX_FLAGSHIPS = [
     num: "02",
     title: "TradeX Pro Financial Terminal",
     discipline: "Fintech UX & Data Visualization",
-    badge: "10 Screens • Authentic Artifact",
-    summary: "High-frequency quantitative trading terminal with live order depth and smart tiles.",
+    badge: "4 Case Boards • Authentic Artifact",
+    spec: "Obsidian Signal System · Order Depth HUD · Brand Tokens",
+    summary: "High-frequency quantitative trading workspace unifying market depth heatmaps, sub-second order entry docking, and WCAG AA contrast tokens.",
     image: "/images/ux/tradex/case-study-preview.png",
   },
   {
-    id: "securex",
+    id: "futuremind",
     num: "03",
-    title: "SecureX Zero-Trust Security",
-    discipline: "Cybersecurity UX & Tokens",
-    badge: "SOC Dashboard • UX Concept",
-    summary: "Attack path topology graphs designed to lower SecOps alert fatigue and triage time.",
-    image: "/images/ux/projects/secureX.png",
+    title: "FutureMind Career Operating System",
+    discipline: "AI EdTech & Skill Architecture",
+    badge: "Authentic Artifact · Multi-Flow UI",
+    spec: "Adaptive Career Maps · Role Intelligence · Interactive UI",
+    summary: "AI-assisted career clarity workspace mapping verified skills to industry growth paths through clean modular card systems.",
+    image: "/images/ux/futuremind/overview-case-study.png",
+  },
+  {
+    id: "cosmosx",
+    num: "04",
+    title: "CosmosX Planetary Mission Control",
+    discipline: "Aerospace Telemetry Exploration",
+    badge: "10 Case Boards • UX Exploration",
+    spec: "3-Tier Alert Hierarchy · Orbit HUD · Dark Mission Tokens",
+    summary: "Ten-board UX exploration reimagining aerospace telemetry monitoring with radial orbital arcs and tabular Geist Mono instrumentation.",
+    image: "/case-studies/cosmosx/assets/boards/01-overview.png",
   },
   {
     id: "veronixx",
-    num: "04",
+    num: "05",
     title: "VS Veronixx Storefront & POS",
-    discipline: "Full-Stack Client Flagship",
-    badge: "Production Web & Offline POS",
-    summary: "Commercial retail ecosystem uniting web commerce, offline SQLite POS, and AI concierge.",
+    discipline: "Production Client Flagship",
+    badge: "Implemented Production System",
+    spec: "Next.js Commerce · Offline SQLite POS · Retail Brand Suite",
+    summary: "Commercial retail ecosystem delivered for an operating business—uniting web commerce, offline ESC/POS terminal UI, and print identity collateral.",
     image: "/images/clients/veronixx/veronixx.png",
   },
 ];
@@ -161,7 +175,7 @@ export default function HomeDirectoryHub() {
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/20 dark:border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] text-xs font-mono font-bold uppercase tracking-widest">
                 <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Selected Work • Flagship Case Studies</span>
+                <span>01 // Flagship Case Studies</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC]">
                 Selected <span className="text-[#003882] dark:text-[#00E5FF]">UI/UX Work</span>
@@ -173,69 +187,85 @@ export default function HomeDirectoryHub() {
 
             <Link
               href="/ux"
-              className="px-5 py-3 rounded-xl bg-[#003882] hover:bg-[#002B66] dark:bg-[#00E5FF] dark:hover:bg-[#00C8E0] text-white dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-all shrink-0"
+              className="px-5 py-3 rounded-xl border border-[#003882] dark:border-[#00E5FF] bg-[#003882] hover:bg-[#002B66] dark:bg-[#00E5FF] dark:hover:bg-[#00C8E0] text-white dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-all shrink-0"
             >
-              <span>Explore All 11 UI/UX Projects</span>
+              <span>Explore All 12 UI/UX Projects</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {FEATURED_UX_FLAGSHIPS.map((proj, idx) => (
-              <motion.div
-                key={proj.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-              >
-                <Link
-                  href={`/ux?project=${proj.id}`}
-                  className="group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
+            {FEATURED_UX_FLAGSHIPS.map((proj, idx) => {
+              const isLead = idx === 0;
+              return (
+                <motion.div
+                  key={proj.id}
+                  initial={{ opacity: 1, y: 0 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
+                  className={isLead ? "md:col-span-2" : ""}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
-                    <Image
-                      src={proj.image}
-                      alt={proj.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+                  <Link
+                    href={`/ux?project=${proj.id}`}
+                    onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
+                    className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-md hover:shadow-xl transition-all duration-300 ${
+                      isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
+                    }`}
+                  >
+                    <div
+                      className={`relative overflow-hidden bg-[#0A0E17] ${
+                        isLead ? "lg:col-span-7 aspect-[16/10] lg:min-h-[340px]" : "aspect-[16/10] w-full"
+                      }`}
+                    >
+                      <Image
+                        src={proj.image}
+                        alt={proj.title}
+                        fill
+                        sizes={isLead ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 50vw"}
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
-                      #{proj.num} Flagship
-                    </div>
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase">
-                      {proj.badge}
-                    </div>
-                  </div>
-
-                  <div className="p-6 flex-grow flex flex-col justify-between space-y-3">
-                    <div>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block mb-1">
-                        {proj.discipline}
-                      </span>
-                      <h3 className="text-xl font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2">
-                        <span>{proj.title}</span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </h3>
-                      <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] mt-1.5 leading-relaxed">
-                        {proj.summary}
-                      </p>
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
+                        SPEC // {proj.num}
+                      </div>
+                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase">
+                        {proj.badge}
+                      </div>
                     </div>
 
-                    <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
-                      <span className="flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                        Open Full Case Study
-                      </span>
-                      <span>Read →</span>
+                    <div className={`p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4 ${isLead ? "lg:col-span-5" : ""}`}>
+                      <div className="space-y-2.5">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block">
+                          {proj.discipline}
+                        </span>
+                        <h3 className={`${isLead ? "text-2xl sm:text-3xl" : "text-xl"} font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2`}>
+                          <span>{proj.title}</span>
+                          <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </h3>
+                        <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
+                          {proj.summary}
+                        </p>
+                        <div className="pt-2">
+                          <span className="inline-block px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-700 dark:text-[#CBD5E1]">
+                            {proj.spec}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
+                        <span className="flex items-center gap-1.5">
+                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          Open Case Study Deck
+                        </span>
+                        <span>Inspect →</span>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

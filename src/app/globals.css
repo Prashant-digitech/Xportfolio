@@ -3,7 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-outfit), sans-serif;
+  --font-sans: var(--font-geist), var(--font-inter), sans-serif;
+  --font-heading: "Satoshi", var(--font-heading), var(--font-outfit), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-signature: var(--font-signature), cursive;
 
   --color-bg: var(--bg);

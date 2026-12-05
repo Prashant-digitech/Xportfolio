@@ -51,18 +51,21 @@ export default function TelemetryTracker() {
     }
 
     try {
+      // Only measure real discrete user interactions per Core Web Vitals INP spec (interactionId > 0)
       let maxInp = 0;
       const inpObserver = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries() as Array<PerformanceEntry & { duration?: number }>) {
-          if (typeof entry.duration === "number" && entry.duration > maxInp) {
-            maxInp = Math.round(entry.duration);
+        for (const entry of list.getEntries() as Array<PerformanceEntry & { duration?: number; interactionId?: number }>) {
+          if (entry.interactionId && entry.interactionId > 0 && typeof entry.duration === "number") {
+            if (entry.duration > maxInp) {
+              maxInp = Math.round(entry.duration);
+            }
           }
         }
         if (maxInp > 0) {
           updateWebVitals({ inpMs: maxInp });
         }
       });
-      inpObserver.observe({ type: "event", buffered: true });
+      inpObserver.observe({ type: "event", durationThreshold: 40, buffered: true } as PerformanceObserverInit);
       observers.push(inpObserver);
     } catch {
       // Unsupported entry type fallback
