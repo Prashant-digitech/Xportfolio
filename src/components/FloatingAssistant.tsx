@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { MessageSquare, ArrowUp, Send, X, Bot, User, Sparkles, Briefcase } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProfileData } from "@/app/page";
@@ -18,6 +19,7 @@ interface Message {
 }
 
 export default function FloatingAssistant({ profile, recruiterMode, onToggleRecruiterMode }: FloatingAssistantProps) {
+  const router = useRouter();
   const [showScrollUp, setShowScrollUp] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [inputMsg, setInputMsg] = useState("");
@@ -132,32 +134,28 @@ export default function FloatingAssistant({ profile, recruiterMode, onToggleRecr
   const handleSuggestionClick = (chip: { label: string; text: string }) => {
     handleSendMessage(chip.text);
 
-    // Dynamic scroll routing
     setTimeout(() => {
-      const scrollTargets: Record<string, string> = {
-        "Who is Prashant?": "about",
-        "Show Skills": "about",
-        "Show Projects": "work",
-        "Show Certificates": "about",
-        "Contact Prashant": "contact"
+      const routeTargets: Record<string, string> = {
+        "Who is Prashant?": "/about",
+        "Show Skills": "/about#skills",
+        "Show Projects": "/ux",
+        "Show Certificates": "/about#certifications",
+        "Contact Prashant": "/contact",
       };
 
-      const targetId = scrollTargets[chip.text];
-      if (targetId) {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+      const targetRoute = routeTargets[chip.text];
+      if (targetRoute) {
+        router.push(targetRoute);
       }
 
       if (chip.text === "Download Resume") {
-        window.open("/resume.pdf", "_blank");
+        window.open("/resume.pdf", "_blank", "noopener,noreferrer");
       }
 
       if (chip.text === "Book Meeting") {
-        window.open(`mailto:${profile.email}?subject=Meeting%20Booking`, "_blank");
+        window.open(`mailto:${profile.email}?subject=Meeting%20Booking`, "_blank", "noopener,noreferrer");
       }
-    }, 1200);
+    }, 800);
   };
 
   return (

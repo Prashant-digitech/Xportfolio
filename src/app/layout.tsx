@@ -80,6 +80,34 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen max-w-full bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-[#F8FAFC] font-sans overflow-x-clip selection:bg-[#00E5FF]/20 selection:text-white transition-colors duration-250">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Prashant Sisodhiya",
+              jobTitle: "Senior Product, UI/UX & Multidisciplinary Creative Designer",
+              url: "https://xportfolio-sigma.vercel.app",
+              email: "mailto:psisodhiya01@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Vadodara",
+                addressCountry: "IN",
+              },
+              knowsAbout: [
+                "Product Design",
+                "UI/UX Design",
+                "Design Systems",
+                "Graphic Design",
+                "Brand Identity",
+                "Motion Graphics",
+                "Video Editing",
+                "Front-end Development",
+              ],
+            }),
+          }}
+        />
         {/* WCAG AA Skip to Main Content Link */}
         <a
           href="#main-content"

@@ -265,7 +265,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               { label: "MOTION", route: "/motion", extended: false },
               { label: "ABOUT", route: "/about", extended: false },
               { label: "RESUME", route: "/resume.pdf", external: true, extended: false },
-              { label: "CONTACT", route: "/#contact", extended: false },
+              { label: "CONTACT", route: "/contact", extended: false },
             ].map((item) => {
               const isActive = item.route === pathname || (item.route === "/gallery" && pathname.startsWith("/gallery") && !item.extended);
               if (item.external) {
@@ -702,7 +702,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     { label: "Motion & Film Lab", route: "/motion", icon: "🎞️", badge: "4K Video" },
                     { label: "About, Timeline & Skills", route: "/about", icon: "⏳", badge: "Credentials" },
                     { label: "AI Lab, Websites & Decks", route: "/experiments", icon: "🧪", badge: "R&D" },
-                    { label: "Get In Touch", route: "/#contact", icon: "✉️", badge: "Inquire" },
+                    { label: "Get In Touch", route: "/contact", icon: "✉️", badge: "Inquire" },
                   ].map((item) => (
                     <button
                       key={item.route}

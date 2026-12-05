@@ -251,15 +251,15 @@ export default function UXCaseStudyModal({
         className="relative w-full max-w-6xl h-full sm:h-[94vh] max-h-[94vh] flex flex-col rounded-none sm:rounded-2xl bg-[#06080F] border-0 sm:border border-white/15 shadow-[0_0_50px_rgba(0,0,0,0.9)] overflow-hidden z-10 text-white"
       >
         {/* Sticky Header */}
-        <div className="flex-shrink-0 px-4 sm:px-8 py-4 border-b border-white/10 bg-[#080C18]/90 backdrop-blur-md flex items-center justify-between z-20">
-          <div className="flex items-center space-x-3 overflow-hidden">
+        <div className="flex-shrink-0 px-4 sm:px-8 py-4 border-b border-white/10 bg-[#080C18]/90 backdrop-blur-md flex items-center justify-between gap-3 z-20">
+          <div className="flex items-center space-x-3 min-w-0 flex-1 overflow-hidden">
             <span className="flex-shrink-0 px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-black uppercase tracking-wider bg-gold/10 text-gold border border-gold/30">
-              UX CASE STUDY
+              {project.id === "veronixx" ? "CLIENT PRODUCTION" : "UX CASE STUDY"}
             </span>
-            <div className="truncate">
+            <div className="min-w-0 truncate">
               <h2 className="text-base sm:text-xl md:text-2xl font-black text-white truncate flex items-center gap-2">
                 {project.title}
-                <span className="hidden md:inline-block text-xs font-normal text-gray-400">
+                <span className="hidden lg:inline-block text-xs font-normal text-gray-400 truncate">
                   — {project.subtitle}
                 </span>
               </h2>
