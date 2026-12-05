@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   X, Sliders, Volume2, VolumeX, Eye, MousePointer, 
@@ -611,7 +612,14 @@ export default function ExperienceControlCenter({
                 <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row items-center gap-5">
                   {qrDataUrl && (
                     <div className="w-28 h-28 rounded-2xl bg-white p-2 flex items-center justify-center shrink-0 shadow-xl">
-                      <img src={qrDataUrl} alt="Portfolio QR Code" className="w-full h-full object-contain" />
+                      <Image
+                        src={qrDataUrl}
+                        alt="Portfolio QR Code"
+                        width={112}
+                        height={112}
+                        unoptimized
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                   )}
                   <div className="space-y-2 text-center sm:text-left">

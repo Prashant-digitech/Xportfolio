@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -364,13 +365,19 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                 aria-label={`Inspect ${item.title}`}
                 className="group rounded-3xl overflow-hidden bg-white dark:bg-[#111622] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#090B10] overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div
+                  className={`relative w-full bg-[#090B10] overflow-hidden ${
+                    category.id === "posters" || category.id === "magazine" || category.id === "flyers"
+                      ? "aspect-[3/4]"
+                      : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    loading={idx < 6 ? "eager" : "lazy"}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
 
@@ -442,12 +449,13 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                 href={`/gallery/${rel.id}`}
                 className="p-4 rounded-2xl bg-white dark:bg-[#0D111A] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] flex items-center gap-4 group transition-all shadow-sm"
               >
-                <div className="w-16 h-16 rounded-xl overflow-hidden bg-black shrink-0 border border-white/10">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-black shrink-0 border border-white/10">
+                  <Image
                     src={rel.coverImage}
                     alt={rel.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    fill
+                    sizes="64px"
+                    className="object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
                 <div className="min-w-0">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Palette, ArrowUpRight, Layers, Sparkles, Search } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
@@ -99,11 +100,12 @@ export default function AllGalleriesPage() {
                 className="group h-full rounded-3xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF]/80 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={cat.coverImage}
                     alt={`${cat.title} Cover`}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 

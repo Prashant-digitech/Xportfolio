@@ -77,40 +77,42 @@ export default function Hero({ profile }: HeroProps) {
             animate="animate"
             className="lg:col-span-7 flex flex-col items-start space-y-6 z-10"
           >
-            {/* Eyebrow (Section 02 & 06) */}
+            {/* Eyebrow */}
             <motion.div variants={fadeInUp} className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#F8FAFC] text-xs font-bold tracking-wider uppercase shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>PRASHANT SISODHIYA • CREATIVE INTELLIGENCE OPERATING SYSTEM</span>
+              <span>THE PRASHANT EXPERIENCE</span>
             </motion.div>
 
-            {/* Main Title (Section 06) */}
+            {/* Main Title */}
             <motion.h1 variants={fadeInUp} className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.06] select-none">
-              <span className="block text-[#0A0F1D] dark:text-[#F8FAFC]">SENIOR PRODUCT &amp;</span>
-              <span className="block text-[#003882] dark:text-[#00E5FF] drop-shadow-sm dark:drop-shadow-[0_4px_16px_rgba(0,229,255,0.25)]">UX DESIGNER</span>
+              <span className="block text-[#0A0F1D] dark:text-[#F8FAFC]">PRASHANT SISODHIYA</span>
+              <span className="block text-[#003882] dark:text-[#00E5FF] text-2xl sm:text-4xl lg:text-5xl mt-2 drop-shadow-sm dark:drop-shadow-[0_4px_16px_rgba(0,229,255,0.25)]">
+                MULTIDISCIPLINARY DESIGNER
+              </span>
             </motion.h1>
 
-            {/* Primary Statement (Section 06) */}
+            {/* Primary Statement */}
             <motion.div variants={fadeInUp} className="space-y-2">
               <p className="text-lg sm:text-xl font-bold text-[#0A0F1D] dark:text-[#F8FAFC] leading-snug">
-                &ldquo;Designing intelligent products, visual systems and cinematic experiences.&rdquo;
+                UI/UX Projects &bull; Graphic Design &bull; Motion &amp; Visual Storytelling
               </p>
               <p className="text-[#1E293B] dark:text-[#CBD5E1] text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-                Bridging complex product architecture, mathematical visual craft, and cinematic motion design from strategic empathy to production-grade execution.
+                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K commercials. 3+ years industry craft, 500+ students mentored, MTech Silver Medalist (VTU).
               </p>
             </motion.div>
 
             {/* Credibility Strip Pill */}
             <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono uppercase tracking-widest text-[#003882] dark:text-[#00E5FF] font-bold">
-              <span>PRODUCT DESIGN</span>
+              <span>UI/UX CASE STUDIES</span>
               <span className="text-gray-400 dark:text-gray-600">•</span>
-              <span>VISUAL DESIGNER</span>
+              <span>BRAND &amp; GRAPHIC CRAFT</span>
               <span className="text-gray-400 dark:text-gray-600">•</span>
-              <span>MOTION / VFX ARTIST</span>
+              <span>MOTION &amp; 4K VFX</span>
               <span className="text-gray-400 dark:text-gray-600">•</span>
-              <span>AI PRODUCT DESIGNER</span>
+              <span>FRONT-END SYSTEMS</span>
             </motion.div>
 
-            {/* CTAs ([UI/UX CASE STUDIES], [CREATIVE GALLERIES], [CONTACT], [VIEW RESUME]) */}
+            {/* CTAs */}
             <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-3.5 pt-3">
               <Link
                 href="/ux"
@@ -120,26 +122,26 @@ export default function Hero({ profile }: HeroProps) {
                 style={hireBtn.style}
                 className="px-6 py-3 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all duration-200 shadow-md cursor-pointer"
               >
-                <span>UI/UX CASE STUDIES</span>
+                <span>EXPLORE MY WORK</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </Link>
               <Link
                 href="/gallery"
                 className="px-5 py-3 rounded-xl bg-white dark:bg-[#1A1F2B] border-2 border-gray-300 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] text-[#0A0F1D] dark:text-[#F8FAFC] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm flex items-center space-x-1.5"
               >
-                <span>ALL 13 GALLERIES</span>
+                <span>13 GALLERIES</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
-              <button
-                ref={aboutBtn.ref}
+              <Link
+                href="/contact"
+                ref={aboutBtn.ref as React.Ref<HTMLAnchorElement>}
                 onMouseMove={aboutBtn.handleMouseMove}
                 onMouseLeave={aboutBtn.handleMouseLeave}
                 style={aboutBtn.style}
-                onClick={() => scrollToSection("contact")}
                 className="px-5 py-3 rounded-xl bg-white dark:bg-[#1A1F2B] border-2 border-gray-300 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] text-[#0A0F1D] dark:text-[#F8FAFC] font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm flex items-center space-x-1.5"
               >
-                <span>CONTACT</span>
-              </button>
+                <span>CONTACT ME</span>
+              </Link>
               <a
                 href="/resume.pdf"
                 target="_blank"
@@ -212,17 +214,18 @@ export default function Hero({ profile }: HeroProps) {
               </div>
 
               {/* Floating Live Product Showcase Widget */}
-              <div 
-                onClick={() => scrollToSection("work")}
-                className="absolute top-[70%] sm:top-[74%] right-[-15px] sm:right-[-25px] w-48 sm:w-56 p-2.5 rounded-xl border border-[#D4AF37]/40 dark:border-[#D4AF37]/50 bg-white/95 dark:bg-[#0A0E17]/95 backdrop-blur-xl shadow-[0_15px_35px_rgba(0,0,0,0.35),0_0_20px_rgba(0,245,160,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(0,245,160,0.2)] hover:border-[#00F5A0] hover:scale-105 transition-all duration-300 animate-float z-20 group/hud cursor-pointer" 
+              <Link
+                href="/ux?project=tradex"
+                className="absolute top-[70%] sm:top-[74%] right-[-15px] sm:right-[-25px] w-48 sm:w-56 p-2.5 rounded-xl border border-[#D4AF37]/40 dark:border-[#D4AF37]/50 bg-white/95 dark:bg-[#0A0E17]/95 backdrop-blur-xl shadow-[0_15px_35px_rgba(0,0,0,0.35),0_0_20px_rgba(0,245,160,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.8),0_0_20px_rgba(0,245,160,0.2)] hover:border-[#00F5A0] hover:scale-105 transition-all duration-300 animate-float z-20 group/hud cursor-pointer"
                 style={{ animationDelay: "1s" }}
+                aria-label="Inspect TradeX Pro UX Case Study"
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-1.5 mb-1.5">
                   <div className="flex items-center space-x-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00F5A0] animate-ping" />
-                    <span className="text-[9px] font-mono font-bold text-white tracking-wider">TradeX Pro // 0.12s</span>
+                    <span className="text-[9px] font-mono font-bold text-[#0A0F1D] dark:text-white tracking-wider">TradeX Pro // UI/UX</span>
                   </div>
-                  <span className="text-[8px] font-mono text-[#00F5A0] font-bold px-1 rounded bg-[#00F5A0]/10 border border-[#00F5A0]/30">LIVE UI</span>
+                  <span className="text-[8px] font-mono text-[#00F5A0] font-bold px-1 rounded bg-[#00F5A0]/10 border border-[#00F5A0]/30">CASE STUDY</span>
                 </div>
                 <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden border border-white/10 mb-1.5">
                   <Image
@@ -235,11 +238,11 @@ export default function Hero({ profile }: HeroProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <span className="absolute bottom-1 left-1.5 text-[8px] font-mono text-[#00F5A0] font-semibold">Institutional Terminal</span>
                 </div>
-                <div className="flex items-center justify-between text-[8px] font-mono text-slate-300 pt-0.5">
-                  <span className="text-[#F5BA42]">7 UX Case Studies</span>
-                  <span className="text-[#00F0FF] group-hover/hud:translate-x-0.5 transition-transform">Explore →</span>
+                <div className="flex items-center justify-between text-[8px] font-mono text-gray-600 dark:text-slate-300 pt-0.5">
+                  <span className="text-[#B8941F] dark:text-[#F5BA42]">11 UX Case Studies</span>
+                  <span className="text-[#003882] dark:text-[#00F0FF] group-hover/hud:translate-x-0.5 transition-transform">Explore →</span>
                 </div>
-              </div>
+              </Link>
 
             </div>
           </motion.div>
@@ -253,55 +256,55 @@ export default function Hero({ profile }: HeroProps) {
             <h3 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-[#003882] dark:text-[#00E5FF] mb-6">Core Disciplines</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Card 1: Product Design */}
-              <div 
-                onClick={() => scrollToSection("work")}
-                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(0,229,255,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
+              <Link
+                href="/ux"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(0,229,255,0.12)] transition-all duration-300 cursor-pointer overflow-hidden block"
               >
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#003882]/40 dark:via-[#00E5FF]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-[#00E5FF]/10 border border-blue-200 dark:border-[#00E5FF]/20 flex items-center justify-center text-[#003882] dark:text-[#00E5FF] group-hover:scale-110 transition-transform duration-300">
                     <Layers className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors duration-300">Product &amp; UI/UX Design</h4>
+                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors duration-300">UI/UX &amp; Product Design</h4>
                 </div>
                 <p className="text-xs text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
                   Architecting multi-platform SaaS products, responsive layouts, and design systems grounded in user psychology.
                 </p>
-              </div>
+              </Link>
 
-              {/* Card 2: AI Interfaces */}
-              <div 
-                onClick={() => scrollToSection("lab")}
-                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#5B21B6] dark:hover:border-[#9D4EDD]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(157,78,221,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
+              {/* Card 2: AI & Client Systems */}
+              <Link
+                href="/experiments"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#5B21B6] dark:hover:border-[#9D4EDD]/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(157,78,221,0.12)] transition-all duration-300 cursor-pointer overflow-hidden block"
               >
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#5B21B6]/40 dark:via-[#9D4EDD]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-[#9d4edd]/10 border border-purple-200 dark:border-[#9d4edd]/20 flex items-center justify-center text-[#5B21B6] dark:text-[#9d4edd] group-hover:scale-110 transition-transform duration-300">
                     <Film className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#5B21B6] dark:group-hover:text-[#9d4edd] transition-colors duration-300">AI Interfaces &amp; Telemetry</h4>
+                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#5B21B6] dark:group-hover:text-[#9d4edd] transition-colors duration-300">AI Experiments &amp; Client Web</h4>
                 </div>
                 <p className="text-xs text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
-                  Designing conversational agent states, multimodal telemetry, real-time prompt surfaces, and autonomous copilot experiences.
+                  Designing conversational agent interfaces, production client websites, and responsive frontend workflows.
                 </p>
-              </div>
+              </Link>
 
-              {/* Card 3: Visual Identity */}
-              <div 
-                onClick={() => scrollToSection("work")}
-                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#8C6D0F] dark:hover:border-gold/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(212,175,55,0.12)] transition-all duration-300 cursor-pointer overflow-hidden"
+              {/* Card 3: Graphic & Motion Identity */}
+              <Link
+                href="/gallery"
+                className="group relative p-6 rounded-2xl bg-white dark:bg-[#0F1420] border border-gray-200/90 dark:border-[#2A3441] hover:border-[#8C6D0F] dark:hover:border-gold/70 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-[0_8px_30px_rgba(212,175,55,0.12)] transition-all duration-300 cursor-pointer overflow-hidden block"
               >
                 <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#8C6D0F]/40 dark:via-gold/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                 <div className="flex items-center space-x-4 mb-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#D4A017]/10 border border-amber-200 dark:border-[#D4A017]/20 flex items-center justify-center text-[#8C6D0F] dark:text-gold group-hover:scale-110 transition-transform duration-300">
                     <PenTool className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#8C6D0F] dark:group-hover:text-gold transition-colors duration-300">Visual Identity &amp; Motion</h4>
+                  <h4 className="font-bold tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#8C6D0F] dark:group-hover:text-gold transition-colors duration-300">Graphic Design &amp; Motion</h4>
                 </div>
                 <p className="text-xs text-[#1E293B] dark:text-[#CBD5E1] leading-relaxed">
-                  Delivering high-fidelity brand systems, micro-interactions, editorial typography, and cinematic motion graphics.
+                  Delivering theatrical movie posters, photo manipulation, brand identity systems, and 4K motion commercials.
                 </p>
-              </div>
+              </Link>
             </div>
           </div>
 
@@ -336,13 +339,13 @@ export default function Hero({ profile }: HeroProps) {
             </div>
           </div>
           
-          <button 
-            onClick={() => scrollToSection("contact")}
+          <Link
+            href="/contact"
             className="flex items-center space-x-2 px-4 py-2 rounded-xl bg-[#003882] dark:bg-[#00E5FF] text-white dark:text-[#06070A] hover:bg-[#002D6E] dark:hover:bg-[#00c8e0] transition-all duration-200 cursor-pointer shadow-sm font-extrabold uppercase tracking-wider text-[11px]"
           >
             <span>Let&apos;s Work Together</span>
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>
