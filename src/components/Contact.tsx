@@ -11,6 +11,7 @@ import { ProfileData } from "@/app/page";
 import { useMagnetic } from "@/hooks/useAnimations";
 import { motion, AnimatePresence } from "framer-motion";
 import { soundManager } from "@/utils/audioSystem";
+import { trackEvent } from "@/utils/telemetry";
 
 interface ContactProps {
   profile: ProfileData;
@@ -190,7 +191,10 @@ ${formData.message}`
           {/* Quick Action Channels Strip with 1-Click Copy Email */}
           <div className="flex flex-wrap justify-center items-center gap-3 mt-8">
             <button
-              onClick={handleCopyEmail}
+              onClick={() => {
+                trackEvent("contact_cta", "Copy Email Button");
+                handleCopyEmail();
+              }}
               className="px-5 py-2.5 rounded-xl bg-[#003882] hover:bg-[#002D6E] text-white dark:bg-[#00E5FF] dark:hover:bg-[#00c8e0] dark:text-black font-extrabold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all shadow-md cursor-pointer hover:scale-105 relative"
               title="Copy email to clipboard"
             >
@@ -209,6 +213,7 @@ ${formData.message}`
 
             <a
               href={`mailto:${profile.email}`}
+              onClick={() => trackEvent("contact_cta", "Direct Mailto CTA")}
               className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] font-bold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all cursor-pointer hover:scale-105 shadow-sm"
             >
               <Mail className="w-4 h-4 text-[#003882] dark:text-[#00E5FF]" />
@@ -219,6 +224,7 @@ ${formData.message}`
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("resume_download", "Contact Resume PDF")}
               className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] font-bold uppercase text-xs tracking-wider flex items-center space-x-2 transition-all cursor-pointer hover:scale-105 shadow-sm"
             >
               <span>VIEW RESUME</span>
@@ -324,10 +330,10 @@ ${formData.message}`
               </div>
 
               {/* Inquiry Intent Selector (Phase 11 Specification) */}
-              <div className="mb-6 space-y-2">
-                <label className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#1E293B] dark:text-[#CBD5E1]">
+              <fieldset className="mb-6 space-y-2 border-0 p-0 m-0">
+                <legend className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#1E293B] dark:text-[#CBD5E1] mb-2">
                   1. Select Inquiry Intent
-                </label>
+                </legend>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {INTENT_OPTIONS.map((opt) => {
                     const IconComp = opt.icon;
@@ -336,6 +342,7 @@ ${formData.message}`
                       <button
                         key={opt.id}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => handleSelectIntent(opt)}
                         className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[64px] ${
                           isSelected
@@ -344,8 +351,8 @@ ${formData.message}`
                         }`}
                       >
                         <div className="flex items-center justify-between w-full">
-                          <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-white dark:text-black" : "text-gold"}`} />
-                          {isSelected && <Check className="w-3 h-3 text-white dark:text-black stroke-[3]" />}
+                          <IconComp className={`w-3.5 h-3.5 ${isSelected ? "text-white dark:text-black" : "text-gold"}`} aria-hidden="true" />
+                          {isSelected && <Check className="w-3 h-3 text-white dark:text-black stroke-[3]" aria-hidden="true" />}
                         </div>
                         <span className="text-[11px] font-bold leading-tight mt-1">
                           {opt.label}
@@ -354,7 +361,7 @@ ${formData.message}`
                     );
                   })}
                 </div>
-              </div>
+              </fieldset>
 
               {/* Error message banner */}
               {errorMessage && (
@@ -376,38 +383,42 @@ ${formData.message}`
                 <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                      <label htmlFor="contact-name" className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
                         Your Name *
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
-                          <User className="w-4 h-4" />
+                          <User className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <input
+                          id="contact-name"
                           type="text"
                           name="name"
                           value={formData.name}
                           onChange={handleChange}
                           required
+                          aria-invalid={Boolean(errorMessage && !formData.name.trim())}
                           placeholder="Your Name"
                           className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                      <label htmlFor="contact-email" className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
                         Your Email *
                       </label>
                       <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
-                          <Mail className="w-4 h-4" />
+                          <Mail className="w-4 h-4" aria-hidden="true" />
                         </div>
                         <input
+                          id="contact-email"
                           type="email"
                           name="email"
                           value={formData.email}
                           onChange={handleChange}
                           required
+                          aria-invalid={Boolean(errorMessage && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim()))}
                           placeholder="you@company.com"
                           className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"
                         />
@@ -417,16 +428,17 @@ ${formData.message}`
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider">
+                      <label htmlFor="contact-subject" className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider">
                         Subject Line (Auto-prefilled by intent)
                       </label>
                       <span className="text-[10px] font-mono text-gray-400">Editable</span>
                     </div>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
-                        <PenTool className="w-4 h-4" />
+                        <PenTool className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <input
+                        id="contact-subject"
                         type="text"
                         name="subject"
                         value={formData.subject}
@@ -437,18 +449,20 @@ ${formData.message}`
                   </div>
 
                   <div>
-                    <label className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
+                    <label htmlFor="contact-message" className="block text-[10px] text-[#1E293B] dark:text-[#CBD5E1] font-mono font-bold uppercase tracking-wider mb-1.5">
                       Your Message *
                     </label>
                     <div className="relative">
                       <div className="absolute top-3 left-3.5 pointer-events-none text-[#003882]/70 dark:text-[#00E5FF]/70">
-                        <MessageSquare className="w-4 h-4" />
+                        <MessageSquare className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <textarea
+                        id="contact-message"
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
                         required
+                        aria-invalid={Boolean(errorMessage && formData.message.trim().length < 10)}
                         rows={4}
                         placeholder="Tell me about your product vision, timeline, team, or specific UX challenges..."
                         className="w-full bg-gray-50 dark:bg-[#111827] border border-gray-300 dark:border-[#2A3441] rounded-xl pl-10 pr-4 py-2.5 text-xs text-[#0A0F1D] dark:text-[#F8FAFC] placeholder-gray-400 dark:placeholder-[#94A3B8]/60 focus:outline-none focus:border-[#003882] dark:focus:border-[#00E5FF] transition-colors duration-200"

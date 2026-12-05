@@ -24,6 +24,7 @@ import { GalleryCategory } from "@/data/gallery/types";
 import CinematicCategoryGalleryModal from "@/components/CinematicCategoryGalleryModal";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
 import { soundManager } from "@/utils/audioSystem";
+import { trackEvent } from "@/utils/telemetry";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -45,6 +46,7 @@ export default function CommandPalette({
   const [flyerOverlayOpen, setFlyerOverlayOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
   const searchEntries = useMemo(() => buildSearchIndex(), []);
 
@@ -77,15 +79,20 @@ export default function CommandPalette({
     setSelectedIndex(0);
   }, [query, selectedFilter]);
 
-  // Autofocus input when opened
+  // Autofocus input & restore focus on close for screen-reader / keyboard accessibility
   useEffect(() => {
     if (isOpen) {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
       soundManager.playChime();
       setTimeout(() => inputRef.current?.focus(), 50);
       document.body.style.overflow = "hidden";
     } else {
       setQuery("");
       document.body.style.overflow = "";
+      if (prevFocusRef.current && typeof prevFocusRef.current.focus === "function") {
+        prevFocusRef.current.focus();
+        prevFocusRef.current = null;
+      }
     }
   }, [isOpen]);
 
@@ -113,6 +120,13 @@ export default function CommandPalette({
 
   const handleSelectEntry = (entry: SearchEntry) => {
     soundManager.playClick();
+    if (entry.actionType === "open_case_study" || entry.actionType === "open_category_gallery") {
+      trackEvent("project_open", `CommandPalette: ${entry.title}`);
+    } else if (entry.target === "/resume.pdf") {
+      trackEvent("resume_download", "CommandPalette Resume PDF", "/resume.pdf");
+    } else {
+      trackEvent("nav_click", `CommandPalette: ${entry.title}`, entry.target);
+    }
     onClose();
 
     if (entry.actionType === "open_case_study") {

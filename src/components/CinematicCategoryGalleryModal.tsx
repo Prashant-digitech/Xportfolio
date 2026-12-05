@@ -22,6 +22,7 @@ import {
   Download,
   Scroll,
 } from "lucide-react";
+import { trackEvent } from "@/utils/telemetry";
 import { GalleryCategory, GalleryItem } from "@/data/gallery/types";
 
 interface CinematicCategoryGalleryModalProps {
@@ -42,19 +43,41 @@ export default function CinematicCategoryGalleryModal({
   const [currentIndex, setCurrentIndex] = useState<number>(initialItemIndex);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isPanning, setIsPanning] = useState<boolean>(false);
+  const panOriginRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
   const filmstripRef = useRef<HTMLDivElement>(null);
+  const metadataPanelRef = useRef<HTMLDivElement>(null);
 
-  // Sync index when initialItemIndex changes or modal opens
+  const resetZoomPan = useCallback(() => {
+    setZoomLevel(1);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
+  // Reset metadata scroll top when switching artworks
+  useEffect(() => {
+    if (metadataPanelRef.current) {
+      metadataPanelRef.current.scrollTop = 0;
+    }
+  }, [currentIndex]);
+
+  // Sync index when initialItemIndex changes or modal opens & restore focus on close
   useEffect(() => {
     if (isOpen) {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
       setCurrentIndex(Math.max(0, Math.min(initialItemIndex, (category?.items.length || 1) - 1)));
-      setZoomLevel(1);
+      resetZoomPan();
       setIsFullscreen(false);
+      setTimeout(() => containerRef.current?.focus(), 0);
+    } else if (prevFocusRef.current) {
+      prevFocusRef.current.focus();
+      prevFocusRef.current = null;
     }
-  }, [isOpen, initialItemIndex, category]);
+  }, [isOpen, initialItemIndex, category, resetZoomPan]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -70,17 +93,52 @@ export default function CinematicCategoryGalleryModal({
   const items = category?.items || [];
   const currentItem: GalleryItem | undefined = items[currentIndex];
 
+  useEffect(() => {
+    if (isOpen && currentItem && category) {
+      trackEvent("project_open", `${category.title}: ${currentItem.title}`);
+    }
+  }, [isOpen, currentItem, category]);
+
   const handleNext = useCallback(() => {
     if (!items.length) return;
     setCurrentIndex((prev) => (prev + 1) % items.length);
-    setZoomLevel(1);
-  }, [items.length]);
+    resetZoomPan();
+  }, [items.length, resetZoomPan]);
 
   const handlePrev = useCallback(() => {
     if (!items.length) return;
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
-    setZoomLevel(1);
-  }, [items.length]);
+    resetZoomPan();
+  }, [items.length, resetZoomPan]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (zoomLevel <= 1) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsPanning(true);
+    panOriginRef.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isPanning || zoomLevel <= 1) return;
+    setPan({
+      x: Math.max(-420, Math.min(420, e.clientX - panOriginRef.current.x)),
+      y: Math.max(-420, Math.min(420, e.clientY - panOriginRef.current.y)),
+    });
+  };
+
+  const handlePointerUp = () => {
+    setIsPanning(false);
+  };
+
+  const handleWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaY) < 4) return;
+    const delta = e.deltaY < 0 ? 0.2 : -0.2;
+    setZoomLevel((prev) => {
+      const next = Math.max(1, Math.min(3, Number((prev + delta).toFixed(2))));
+      if (next === 1) setPan({ x: 0, y: 0 });
+      return next;
+    });
+  };
 
   // Keyboard navigation & accessibility
   useEffect(() => {
@@ -142,10 +200,11 @@ export default function CinematicCategoryGalleryModal({
     <AnimatePresence>
       <div
         ref={containerRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={`${category.title} Gallery — ${currentItem.title}`}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-[#06070A]/95 backdrop-blur-2xl text-[#F8FAFC] font-sans overflow-hidden"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-[#06070A]/95 backdrop-blur-2xl text-[#F8FAFC] font-sans overflow-hidden focus:outline-none"
       >
         {/* Fullscreen High-Resolution Inspection Mode */}
         {isFullscreen ? (
@@ -166,24 +225,28 @@ export default function CinematicCategoryGalleryModal({
               <div className="flex items-center space-x-2">
                 <div className="flex items-center space-x-1 bg-white/10 rounded-xl px-2 py-1">
                   <button
-                    onClick={() => setZoomLevel((z) => Math.max(0.8, z - 0.25))}
+                    onClick={() => {
+                      const next = Math.max(1, Number((zoomLevel - 0.25).toFixed(2)));
+                      setZoomLevel(next);
+                      if (next === 1) setPan({ x: 0, y: 0 });
+                    }}
                     aria-label="Zoom out"
-                    className="p-1 hover:text-[#00E5FF] transition-colors"
+                    className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center hover:text-[#00E5FF] transition-colors cursor-pointer"
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
-                  <span className="text-[11px] font-mono font-bold px-1.5">{Math.round(zoomLevel * 100)}%</span>
+                  <span className="text-[11px] font-mono font-bold px-1.5" aria-live="polite">{Math.round(zoomLevel * 100)}%</span>
                   <button
-                    onClick={() => setZoomLevel((z) => Math.min(2.5, z + 0.25))}
+                    onClick={() => setZoomLevel((z) => Math.min(3, Number((z + 0.25).toFixed(2))))}
                     aria-label="Zoom in"
-                    className="p-1 hover:text-[#00E5FF] transition-colors"
+                    className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center hover:text-[#00E5FF] transition-colors cursor-pointer"
                   >
                     <ZoomIn className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => setZoomLevel(1)}
-                    aria-label="Reset zoom"
-                    className="p-1 hover:text-[#00E5FF] transition-colors"
+                    onClick={resetZoomPan}
+                    aria-label="Reset zoom and pan"
+                    className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center hover:text-[#00E5FF] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -206,21 +269,39 @@ export default function CinematicCategoryGalleryModal({
               </div>
             </div>
 
-            {/* Centered High-Res Contain Viewport */}
+            {/* Centered High-Res Contain Viewport with Pan & Zoom */}
             <div
-              className="flex-grow flex items-center justify-center overflow-auto relative p-2 select-none"
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
+              className={`flex-grow flex items-center justify-center overflow-hidden relative p-2 select-none ${
+                zoomLevel > 1 ? (isPanning ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
+              }`}
+              onTouchStart={zoomLevel === 1 ? handleTouchStart : undefined}
+              onTouchMove={zoomLevel === 1 ? handleTouchMove : undefined}
+              onTouchEnd={zoomLevel === 1 ? handleTouchEnd : undefined}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onWheel={handleWheelZoom}
+              onDoubleClick={() => {
+                if (zoomLevel > 1) {
+                  resetZoomPan();
+                } else {
+                  setZoomLevel(2);
+                }
+              }}
             >
               <div
-                style={{ transform: `scale(${zoomLevel})`, transition: "transform 0.15s ease-out" }}
+                style={{
+                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+                  transition: isPanning ? "none" : "transform 0.16s ease-out",
+                }}
                 className="relative max-w-full max-h-[85vh] w-auto h-auto flex items-center justify-center"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={currentItem.image}
                   alt={currentItem.title}
+                  draggable={false}
                   className="max-h-[82vh] max-w-[92vw] w-auto h-auto object-contain rounded-lg shadow-2xl"
                 />
               </div>
@@ -310,12 +391,28 @@ export default function CinematicCategoryGalleryModal({
             {/* ── Main Stage: Artwork + Side Metadata Panel ── */}
             <div className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-0 overflow-y-auto lg:overflow-visible my-auto">
               
-              {/* Left / Center Artwork Display (8 cols) */}
+              {/* Left / Center Artwork Display (8 cols) with Interactive Pan/Zoom */}
               <div
-                className="lg:col-span-8 relative flex items-center justify-center h-[52vh] sm:h-[58vh] lg:h-[62vh] rounded-3xl bg-[#111827]/80 border border-[#2A3441] p-3 sm:p-5 overflow-hidden group shadow-2xl"
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
-                onTouchEnd={handleTouchEnd}
+                className={`lg:col-span-8 relative flex items-center justify-center h-[52vh] sm:h-[58vh] lg:h-[62vh] rounded-3xl bg-[#111827]/80 border border-[#2A3441] p-3 sm:p-5 overflow-hidden group shadow-2xl select-none ${
+                  zoomLevel > 1 ? (isPanning ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
+                }`}
+                onTouchStart={zoomLevel === 1 ? handleTouchStart : undefined}
+                onTouchMove={zoomLevel === 1 ? handleTouchMove : undefined}
+                onTouchEnd={zoomLevel === 1 ? handleTouchEnd : undefined}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
+                onWheel={handleWheelZoom}
+                onDoubleClick={(e) => {
+                  // Ignore rapid clicks on toolbar controls inside the stage
+                  if ((e.target as HTMLElement).closest("button")) return;
+                  if (zoomLevel > 1) {
+                    resetZoomPan();
+                  } else {
+                    setZoomLevel(2);
+                  }
+                }}
               >
                 {/* Background Ambient Glow */}
                 <div
@@ -329,20 +426,70 @@ export default function CinematicCategoryGalleryModal({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentItem.id}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.02 }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.14, ease: "easeOut" }}
                     className="relative w-full h-full flex items-center justify-center"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={currentItem.image}
-                      alt={currentItem.title}
-                      className="max-h-full max-w-full object-contain rounded-xl shadow-2xl transition-transform duration-300 group-hover:scale-[1.01]"
-                    />
+                    <div
+                      style={{
+                        transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})`,
+                        transition: isPanning ? "none" : "transform 0.16s ease-out",
+                      }}
+                      className="w-full h-full flex items-center justify-center"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={currentItem.image}
+                        alt={currentItem.title}
+                        draggable={false}
+                        className="max-h-full max-w-full object-contain rounded-xl shadow-2xl"
+                      />
+                    </div>
                   </motion.div>
                 </AnimatePresence>
+
+                {/* Inline Studio Zoom Bar */}
+                <div
+                  onDoubleClick={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  className="absolute bottom-4 left-4 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#06070A]/90 border border-white/15 backdrop-blur-md z-10"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = Math.max(1, Number((zoomLevel - 0.25).toFixed(2)));
+                      setZoomLevel(next);
+                      if (next === 1) setPan({ x: 0, y: 0 });
+                    }}
+                    aria-label="Zoom out artwork"
+                    className="p-1 text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                  >
+                    <ZoomOut className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="text-[10px] font-mono font-bold text-white min-w-[36px] text-center">
+                    {Math.round(zoomLevel * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.min(3, Number((z + 0.25).toFixed(2))))}
+                    aria-label="Zoom in artwork"
+                    className="p-1 text-gray-300 hover:text-[#00E5FF] cursor-pointer"
+                  >
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </button>
+                  {zoomLevel > 1 && (
+                    <button
+                      type="button"
+                      onClick={resetZoomPan}
+                      aria-label="Reset zoom and pan"
+                      className="p-1 text-[#00E5FF] hover:text-white cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
 
                 {/* Left / Right Nav Arrows on Artwork */}
                 <button
@@ -376,7 +523,10 @@ export default function CinematicCategoryGalleryModal({
               </div>
 
               {/* Right Side Metadata Inspector (4 cols) */}
-              <div className="lg:col-span-4 flex flex-col justify-between space-y-4 bg-[#1A1F2B]/90 border border-[#2A3441] rounded-3xl p-5 sm:p-6 shadow-xl h-full max-h-[62vh] overflow-y-auto">
+              <div
+                ref={metadataPanelRef}
+                className="lg:col-span-4 flex flex-col justify-start space-y-3 bg-[#1A1F2B]/90 border border-[#2A3441] rounded-3xl p-4 sm:p-5 shadow-xl lg:max-h-[68vh] overflow-y-auto"
+              >
                 <div>
                   <div className="flex items-center justify-between border-b border-[#2A3441] pb-3 mb-3">
                     <span className="text-[10px] font-mono font-bold text-[#00E5FF] uppercase tracking-widest">
@@ -442,6 +592,40 @@ export default function CinematicCategoryGalleryModal({
                       </span>
                     ))}
                   </div>
+
+                  {/* Related Works in Collection */}
+                  {items.length > 1 && (
+                    <div className="pt-4 mt-4 border-t border-[#2A3441]">
+                      <span className="text-[10px] font-mono font-bold text-gray-400 uppercase tracking-widest block mb-2.5">
+                        Related Artwork in {category.title}
+                      </span>
+                      <div className="grid grid-cols-3 gap-2">
+                        {items
+                          .map((item, idx) => ({ item, idx }))
+                          .filter((entry) => entry.idx !== currentIndex)
+                          .slice(0, 3)
+                          .map(({ item, idx }) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setCurrentIndex(idx);
+                                resetZoomPan();
+                              }}
+                              aria-label={`View related artwork: ${item.title}`}
+                              className="group/rel relative aspect-square rounded-lg overflow-hidden border border-[#2A3441] hover:border-[#00E5FF] bg-[#0B0F17] cursor-pointer transition-colors"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={item.image}
+                                alt={item.title}
+                                className="w-full h-full object-cover opacity-80 group-hover/rel:opacity-100 group-hover/rel:scale-105 transition-all"
+                              />
+                            </button>
+                          ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Bottom Actions: Fullscreen + Download */}

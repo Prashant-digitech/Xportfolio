@@ -16,6 +16,8 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
+import SmartProjectFinder from "@/components/SmartProjectFinder";
+import { trackEvent } from "@/utils/telemetry";
 
 const FEATURED_UX_FLAGSHIPS = [
   {
@@ -238,6 +240,9 @@ export default function HomeDirectoryHub() {
         </div>
       </section>
 
+      {/* ── B2. SMART PROJECT FINDER (GUIDED DISCOVERY ACROSS 9 TRACKS) ── */}
+      <SmartProjectFinder />
+
       {/* ── C. 12 CREATIVE DISCIPLINES DIRECTORY (DIRECT LINKS TO GALLERIES) ── */}
       <section
         id="creative-gallery"
@@ -393,10 +398,19 @@ export default function HomeDirectoryHub() {
                 <span>Explore AI Lab, Client Websites &amp; 26-Slide Deck</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </Link>
+              <Link
+                href="/recruiter"
+                onClick={() => trackEvent("project_open", "Recruiter Hiring Cockpit", "/recruiter")}
+                className="w-full px-6 py-4 rounded-xl bg-amber-500/10 border border-amber-500/40 hover:border-amber-400 text-[#0A0F1D] dark:text-[#F5BA42] font-extrabold text-xs uppercase tracking-wider flex items-center justify-between transition-all"
+              >
+                <span>Open Dedicated Recruiter View &amp; JD Matcher</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </Link>
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("resume_download", "Home Directory Resume PDF", "/")}
                 className="w-full px-6 py-3.5 rounded-xl border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] text-xs font-mono font-bold uppercase tracking-wider text-gray-700 dark:text-[#CBD5E1] flex items-center justify-between transition-all"
               >
                 <span>Download Verified Resume (PDF)</span>

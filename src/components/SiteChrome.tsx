@@ -12,6 +12,7 @@ import CommandPalette from "@/components/CommandPalette";
 import VisitorJourneyNavigator from "@/components/VisitorJourneyNavigator";
 import ExperienceControlCenter from "@/components/ExperienceControlCenter";
 import RecruiterLayout from "@/components/RecruiterLayout";
+import TelemetryTracker from "@/components/TelemetryTracker";
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const {
@@ -36,6 +37,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   return (
     <>
+      <TelemetryTracker />
       {mounted && !recruiterMode && preferences.cursor && <CustomCursor />}
       {mounted && !recruiterMode && preferences.visualFx !== "optimized" && (
         <BackgroundParticles accent={profile.accent} />
