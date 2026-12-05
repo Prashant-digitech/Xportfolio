@@ -55,10 +55,12 @@ export default function UXCaseStudyModal({
   const [activeTimestampIdx, setActiveTimestampIdx] = useState<number>(0);
   const videoPlayerRef = useRef<HTMLVideoElement>(null);
   const modalContainerRef = useRef<HTMLDivElement>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
 
-  // Reset indices when project changes
+  // Reset indices when project changes and preserve focus cleanly
   useEffect(() => {
     if (project) {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
       setActiveImageIdx(0);
       setActiveSlideIdx(0);
       setActiveTab(initialTab);
@@ -70,8 +72,13 @@ export default function UXCaseStudyModal({
       setActiveTimestampIdx(0);
       setInAppReaderOpen(false);
       document.body.style.overflow = "hidden";
+      setTimeout(() => modalContainerRef.current?.focus(), 0);
     } else {
       document.body.style.overflow = "";
+      if (prevFocusRef.current) {
+        prevFocusRef.current.focus();
+        prevFocusRef.current = null;
+      }
     }
     return () => {
       document.body.style.overflow = "";
@@ -347,18 +354,21 @@ export default function UXCaseStudyModal({
         {/* Section Navigator Bar - Scannable & Mobile Responsive */}
         <nav 
           aria-label="Case Study Section Navigation"
+          role="tablist"
           className="flex-shrink-0 px-4 sm:px-8 py-2.5 bg-[#0A0E1C] border-b border-white/5 overflow-x-auto no-scrollbar flex items-center space-x-2"
         >
           {tabs.map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold ${
                 activeTab === tab.id
                   ? "bg-gold text-black shadow-[0_0_15px_rgba(212,160,23,0.3)] font-black"
                   : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
               }`}
-              aria-current={activeTab === tab.id ? "page" : undefined}
             >
               <span>{tab.icon}</span>
               <span>{tab.label}</span>

@@ -14,6 +14,12 @@ import QRCode from "qrcode";
 import { soundManager } from "@/utils/audioSystem";
 import { ProfileData } from "@/app/page";
 import { VisitorJourneyId } from "@/components/VisitorJourneyNavigator";
+import {
+  getTelemetrySummary,
+  setTelemetryConsent,
+  clearTelemetryData,
+  type TelemetrySummary,
+} from "@/utils/telemetry";
 
 export interface ExperiencePreferences {
   motion: "full" | "reduced" | "minimal";
@@ -38,7 +44,7 @@ interface ExperienceControlCenterProps {
   onOpenCommandPalette?: () => void;
 }
 
-type SettingsTab = "appearance" | "motion" | "audio" | "journeys" | "tools" | "profile";
+type SettingsTab = "appearance" | "motion" | "audio" | "journeys" | "tools" | "insights" | "profile";
 
 export default function ExperienceControlCenter({
   isOpen,
@@ -59,6 +65,15 @@ export default function ExperienceControlCenter({
   const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
   const [copiedLink, setCopiedLink] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState("");
+  const [telemetry, setTelemetry] = useState<TelemetrySummary | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const refresh = () => setTelemetry(getTelemetrySummary());
+    refresh();
+    window.addEventListener("xportfolio-telemetry-update", refresh);
+    return () => window.removeEventListener("xportfolio-telemetry-update", refresh);
+  }, [isOpen, activeTab]);
   const [profileForm, setProfileForm] = useState<Partial<ProfileData>>({
     name: profile?.name || "PRASHANT SISODHIYA",
     title: profile?.title || "Senior Product & UX Designer",
@@ -178,6 +193,7 @@ export default function ExperienceControlCenter({
     { id: "audio", label: "Sound & Feedback", icon: Volume2 },
     { id: "journeys", label: "Visitor Lenses", icon: Compass },
     { id: "tools", label: "Tools & QR", icon: Sliders },
+    { id: "insights", label: "Insights & CWV", icon: Activity },
     { id: "profile", label: "Profile", icon: User },
   ];
 
@@ -678,6 +694,128 @@ export default function ExperienceControlCenter({
                   </a>
                 </div>
 
+              </motion.div>
+            )}
+
+            {/* ── TAB 5B: PERFORMANCE INTELLIGENCE & CWV INSIGHTS ── */}
+            {activeTab === "insights" && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
+                <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00E5FF] block">
+                      Privacy-Conscious Analytics
+                    </span>
+                    <h4 className="text-sm font-bold text-white mt-0.5">
+                      Local Session Telemetry &amp; Core Web Vitals
+                    </h4>
+                    <p className="text-[11px] text-gray-400 mt-0.5">
+                      Zero external tracking cookies, zero PII collected, and honours browser Do-Not-Track (DNT).
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !(telemetry?.consentGranted ?? true);
+                        setTelemetryConsent(next);
+                        setTelemetry(getTelemetrySummary());
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold uppercase border cursor-pointer transition-colors ${
+                        telemetry?.consentGranted
+                          ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
+                          : "bg-white/5 border-white/15 text-gray-300"
+                      }`}
+                    >
+                      {telemetry?.doNotTrackRespected
+                        ? "DNT Enforced"
+                        : telemetry?.consentGranted
+                        ? "Telemetry ON"
+                        : "Telemetry OFF"}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearTelemetryData();
+                        setTelemetry(getTelemetrySummary());
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/40 text-[11px] font-mono font-bold uppercase text-gray-300 hover:text-red-300 cursor-pointer transition-colors"
+                    >
+                      Clear Data
+                    </button>
+                  </div>
+                </div>
+
+                {/* Live Core Web Vitals */}
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                    <span className="text-[10px] font-mono text-gray-400 uppercase block">LCP</span>
+                    <span className="text-lg font-black text-[#00E5FF] font-mono">
+                      {telemetry?.vitals.lcpMs !== null && telemetry?.vitals.lcpMs !== undefined
+                        ? `${telemetry.vitals.lcpMs} ms`
+                        : "Measuring..."}
+                    </span>
+                  </div>
+                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                    <span className="text-[10px] font-mono text-gray-400 uppercase block">INP</span>
+                    <span className="text-lg font-black text-emerald-400 font-mono">
+                      {telemetry?.vitals.inpMs !== null && telemetry?.vitals.inpMs !== undefined
+                        ? `${telemetry.vitals.inpMs} ms`
+                        : "< 50 ms"}
+                    </span>
+                  </div>
+                  <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+                    <span className="text-[10px] font-mono text-gray-400 uppercase block">CLS</span>
+                    <span className="text-lg font-black text-[#F5BA42] font-mono">
+                      {telemetry?.vitals.cls !== null && telemetry?.vitals.cls !== undefined
+                        ? telemetry.vitals.cls.toFixed(3)
+                        : "0.000"}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Event Counters */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                  {[
+                    { label: "Page Views", value: telemetry?.pageViews ?? 0 },
+                    { label: "Nav Clicks", value: telemetry?.navInteractions ?? 0 },
+                    { label: "Project Opens", value: telemetry?.projectOpens ?? 0 },
+                    { label: "Filter / Finder", value: telemetry?.galleryFilters ?? 0 },
+                    { label: "Contact CTAs", value: telemetry?.contactClicks ?? 0 },
+                    { label: "Resume Downloads", value: telemetry?.resumeDownloads ?? 0 },
+                  ].map((stat) => (
+                    <div key={stat.label} className="p-3 rounded-xl bg-[#0D1322] border border-white/10 flex items-center justify-between">
+                      <span className="text-gray-400 font-mono text-[10px] uppercase">{stat.label}</span>
+                      <span className="font-mono font-black text-white">{stat.value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Recent Activity */}
+                <div className="space-y-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-gray-400 block">
+                    Recent Verified Interactions (Browser Local Only)
+                  </span>
+                  <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
+                    {telemetry?.recentEvents.length ? (
+                      telemetry.recentEvents.slice(0, 8).map((evt) => (
+                        <div
+                          key={evt.id}
+                          className="px-3 py-2 rounded-lg bg-white/[0.02] border border-white/5 flex items-center justify-between gap-2 text-[11px] font-mono"
+                        >
+                          <span className="text-[#00E5FF] uppercase font-bold shrink-0">{evt.type}</span>
+                          <span className="text-gray-300 truncate">{evt.label}</span>
+                          <span className="text-gray-500 shrink-0">{evt.route}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="px-3 py-3 rounded-lg bg-white/[0.02] border border-white/5 text-xs font-mono text-gray-500">
+                        No interactions recorded yet or telemetry is disabled.
+                      </div>
+                    )}
+                  </div>
+                </div>
               </motion.div>
             )}
 

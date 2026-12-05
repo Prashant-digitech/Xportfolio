@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMagnetic, useTilt } from "@/hooks/useAnimations";
 import { uxProjectsList, UXProject } from "@/data/uxProjects";
 import UXCaseStudyModal from "@/components/UXCaseStudyModal";
+import { trackEvent } from "@/utils/telemetry";
 
 interface RecruiterLayoutProps {
   profile: ProfileData;
@@ -348,6 +349,7 @@ VERIFICATION TICKET STATUS:
             style={downloadCvBtn.style}
             href="/resume.pdf" 
             download="Prashant_Sisodhiya_Resume.pdf" 
+            onClick={() => trackEvent("resume_download", "Recruiter Official CV", "/recruiter")}
             className="px-5 py-2.5 bg-gold text-black rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold-light transition-colors duration-300 cursor-pointer shadow-[0_4px_12px_rgba(212,160,23,0.15)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             aria-label="Download Official CV (PDF)"
           >
@@ -366,6 +368,7 @@ VERIFICATION TICKET STATUS:
           </a>
           <a 
             href={`mailto:${profile.email}`}
+            onClick={() => trackEvent("contact_cta", "Recruiter Email Interview Request", "/recruiter")}
             className="px-5 py-2.5 border border-black/15 dark:border-gold/30 hover:border-gold rounded font-black uppercase tracking-wider text-[11px] flex items-center space-x-2 hover:bg-gold/5 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             aria-label={`Email Interview Request to ${profile.email}`}
           >

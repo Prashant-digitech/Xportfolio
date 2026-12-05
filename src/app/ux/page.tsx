@@ -2,6 +2,7 @@
 
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import CreativeProcessExplorer from "@/components/CreativeProcessExplorer";
 import AstroSageShowcase from "@/components/AstroSageShowcase";
 import BeforeAfter from "@/components/BeforeAfter";
 import DesignProcess from "@/components/DesignProcess";
@@ -25,6 +26,8 @@ export default function UXCaseStudiesPage() {
         </p>
       </header>
       <ProjectShowcase profile={profile} />
+      <SectionSeparator />
+      <CreativeProcessExplorer />
       <SectionSeparator />
       <AstroSageShowcase />
       <SectionSeparator />

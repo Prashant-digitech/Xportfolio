@@ -136,6 +136,8 @@ export function buildSearchIndex(): SearchEntry[] {
     { id: "sec-client-websites", title: "Client Web Flagships (Veronixx)", target: "/experiments#websites", desc: "Real-world production clients & retail systems" },
     { id: "sec-certifications", title: "Certification Vault", target: "/about#certifications", desc: "Verified credentials from Google, IBM, interaction design" },
     { id: "sec-about", title: "About & Career Evolution", target: "/about", desc: "Multidisciplinary career path, philosophy, and background" },
+    { id: "sec-recruiter", title: "Recruiter Hiring Cockpit & Dossier", target: "/recruiter", desc: "Fast-track candidate dossier, JD matcher & verified credentials" },
+    { id: "sec-process-explorer", title: "Creative Process Explorer (8 Stages)", target: "/ux#process-explorer", desc: "Challenge through Verified Outcomes interactive board explorer" },
     { id: "sec-contact", title: "Contact & Collaboration", target: "/#contact", desc: "Direct messaging, email, and project inquiries" },
   ];
   labSections.forEach((s) => {

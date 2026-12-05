@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX, ExternalLink } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ProfileData } from "@/app/page";
+import { trackEvent } from "@/utils/telemetry";
 import QRCode from "qrcode";
 
 interface NavbarProps {
@@ -275,6 +276,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     href={item.route}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent("resume_download", "Navbar Resume PDF", "/resume.pdf")}
                     className="h-[38px] px-3.5 rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-[#003882]/40 dark:hover:border-[#00E5FF]/40 text-xs font-bold uppercase tracking-wider flex items-center transition-all duration-200 font-sans"
                   >
                     {item.label}
@@ -284,7 +286,10 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               return (
                 <div key={item.label} className={item.extended ? "hidden 2xl:block" : "block"}>
                   <button
-                    onClick={() => navigateTo(item.route)}
+                    onClick={() => {
+                      trackEvent("nav_click", `Navbar: ${item.label}`, item.route);
+                      navigateTo(item.route);
+                    }}
                     className={`h-[38px] px-3.5 rounded-full border text-xs uppercase tracking-wider flex items-center transition-all duration-200 cursor-pointer font-sans ${
                       isActive
                         ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]"

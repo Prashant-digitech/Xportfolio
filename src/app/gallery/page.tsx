@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { Palette, ArrowUpRight, Layers, Sparkles, Search } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import SmartProjectFinder from "@/components/SmartProjectFinder";
+import { trackEvent } from "@/utils/telemetry";
 
 export default function AllGalleriesPage() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -62,7 +64,10 @@ export default function AllGalleriesPage() {
             ].map((f) => (
               <button
                 key={f.id}
-                onClick={() => setActiveFilter(f.id)}
+                onClick={() => {
+                  setActiveFilter(f.id);
+                  trackEvent("gallery_filter", f.label, "/gallery");
+                }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   activeFilter === f.id
                     ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A] shadow-md"
@@ -145,6 +150,8 @@ export default function AllGalleriesPage() {
             </motion.div>
           ))}
         </div>
+
+        <SmartProjectFinder />
       </div>
     </div>
   );
