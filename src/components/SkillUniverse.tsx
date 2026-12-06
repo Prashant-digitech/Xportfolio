@@ -8,186 +8,198 @@ import {
 } from "lucide-react";
 import { ProfileData } from "@/app/page";
 import { useTheme } from "next-themes";
+import { UNIVERSE_PROJECTS } from "@/utils/universeCatalog";
+import Link from "next/link";
 
 export interface SkillGroup {
   id: string;
   name: string;
-  category: "product" | "visual" | "tech" | "mentorship";
+  category: "product" | "visual" | "tech";
   categoryLabel: string;
   focusTag: string;
   description: string;
+  deliverables: string[];
   tools: string[];
-  projects: { title: string; link: string }[];
+  verifiedContext: string;
+  relatedCapabilities: string[];
   accentColor: string;
-  // Node canvas coordinates (normalized to 500x500 virtual canvas)
   x: number;
   y: number;
   r: number;
 }
 
-// 8 Verified Capability Groups (Zero fabricated percentages; direct project links)
+// 10 Interconnected Creative DNA Capabilities (Feature 02)
 const SKILL_GROUPS: SkillGroup[] = [
   {
+    id: "graphic-design",
+    name: "Graphic Design",
+    category: "visual",
+    categoryLabel: "Visual Arts & Composition",
+    focusTag: "112 Curated Artworks",
+    description: "Editorial publication grids, commercial advertising keyart, poster typography hierarchy, color balance, and high-resolution compositing.",
+    deliverables: ["Magazine Editions", "Commercial Ads", "Print Flyers", "Digital Art"],
+    tools: ["Adobe Photoshop", "Camera RAW", "InDesign", "Illustrator"],
+    verifiedContext: "9+ print/visual exhibition categories across the production archive",
+    relatedCapabilities: ["Branding", "VFX", "Design Systems"],
+    accentColor: "#D4AF37",
+    x: 90,
+    y: 230,
+    r: 28
+  },
+  {
     id: "uiux",
-    name: "UI/UX Design",
+    name: "UI/UX",
     category: "product",
-    categoryLabel: "Product & Research",
-    focusTag: "12 Case Studies",
-    description: "User research, interaction flows, high-fidelity interactive prototypes, Nielsen Norman heuristics, and WCAG 2.1 AA accessibility standards.",
-    tools: ["Figma", "FigJam", "User Testing", "WCAG 2.1 AA", "Miro"],
-    projects: [
-      { title: "DeepAstro AI Life Platform (16 Boards)", link: "/ux?project=deepastro" },
-      { title: "TradeX Pro Financial Terminal", link: "/ux?project=tradex" },
-      { title: "FutureMind Career Operating System", link: "/ux?project=futuremind" }
-    ],
-    accentColor: "#00F0FF",
-    x: 150,
-    y: 130,
-    r: 32
+    categoryLabel: "Research & Interaction",
+    focusTag: "12 UX Case Studies",
+    description: "User research, personas, journey mapping, information architecture, Nielsen Norman heuristics, and WCAG 2.2 AA accessibility compliance.",
+    deliverables: ["Case Study Boards", "User Flows", "Wireframes", "Usability Reviews"],
+    tools: ["Figma", "FigJam", "Miro", "Maze / Testing"],
+    verifiedContext: "DeepAstro 16-board study, TradeX Pro, PathWise, FutureMind & PresentX",
+    relatedCapabilities: ["Product Design", "Design Systems", "AI-Assisted Workflows"],
+    accentColor: "#00E5FF",
+    x: 170,
+    y: 110,
+    r: 31
   },
   {
     id: "product",
     name: "Product Design",
     category: "product",
-    categoryLabel: "Systems & Architecture",
-    focusTag: "Design Systems",
-    description: "Design systems architecture, multi-platform token pipelines, information architecture, complex SaaS dashboards, and clean engineer handoffs.",
-    tools: ["Design Tokens", "Auto-Layout Strictness", "Figma Tokens", "Information Architecture"],
-    projects: [
-      { title: "Veronixx Storefront & Offline POS", link: "/ux?project=veronixx" },
-      { title: "PresentX AI Slide System", link: "/ux?project=presentx" },
-      { title: "CosmosX Mission Control Exploration", link: "/ux?project=cosmosx" }
-    ],
+    categoryLabel: "End-to-End Architecture",
+    focusTag: "Full Product Flows",
+    description: "Translating complex multi-domain workflows across AI platforms, fintech terminals, cybersecurity, and retail POS into cohesive products.",
+    deliverables: ["Multi-Platform UI", "Merchant POS Console", "Onboarding Flows", "Product Specs"],
+    tools: ["Figma", "Interactive Prototypes", "SQLite POS Specs", "Product Strategy"],
+    verifiedContext: "Shipped VS Veronixx storefront/POS + 5 flagship product architectures",
+    relatedCapabilities: ["UI/UX", "Design Systems", "Creative Technology"],
     accentColor: "#00F5A0",
-    x: 350,
-    y: 110,
+    x: 330,
+    y: 100,
     r: 30
   },
   {
-    id: "graphic",
-    name: "Graphic Design",
+    id: "branding",
+    name: "Branding",
     category: "visual",
-    categoryLabel: "Visual Arts & Composition",
-    focusTag: "112 Curated Works",
-    description: "Theatrical movie posters, photorealistic digital matte painting, complex composites, lighting balance, and editorial publication design.",
-    tools: ["Adobe Photoshop", "Camera RAW", "Lightroom", "Wacom Intuos", "Matte Painting"],
-    projects: [
-      { title: "Production Archive & Galleries", link: "/photoshop" },
-      { title: "Theatrical Movie Posters & Keyart", link: "/gallery/posters" },
-      { title: "Editorial Magazine Covers", link: "/gallery/magazine" }
-    ],
-    accentColor: "#D4AF37",
-    x: 90,
-    y: 270,
-    r: 30
-  },
-  {
-    id: "brand",
-    name: "Brand Identity",
-    category: "visual",
-    categoryLabel: "Corporate & Identity",
-    focusTag: "Systems & Collateral",
-    description: "Corporate visual identities, vector typography, brand style guides, packaging mockups, CMYK print design, and commercial collateral.",
-    tools: ["Adobe Illustrator", "Vector Architecture", "Brand Guidelines", "Packaging Design"],
-    projects: [
-      { title: "Brand Identity Systems Gallery", link: "/gallery/branding" },
-      { title: "Logo Design & Wordmark Folio", link: "/gallery/logos" },
-      { title: "Client Collateral & Stationery", link: "/gallery/collateral" }
-    ],
+    categoryLabel: "Identity & Mark Systems",
+    focusTag: "Brand Manuals & Logos",
+    description: "Logomark geometry, corporate identity guidelines, stationery packaging mockups, CMYK readiness, and cohesive cross-channel branding.",
+    deliverables: ["Identity Manuals", "Wordmarks & Monograms", "Stationery Suites", "Pitch Decks"],
+    tools: ["Adobe Illustrator", "Photoshop", "InDesign", "Figma"],
+    verifiedContext: "VS Veronixx identity, PRASOLAR brand kit, 12 identity & logo folios",
+    relatedCapabilities: ["Graphic Design", "Motion Design", "Design Systems"],
     accentColor: "#FF6B00",
-    x: 230,
-    y: 250,
-    r: 28
+    x: 120,
+    y: 350,
+    r: 27
   },
   {
     id: "motion",
-    name: "Motion Graphics",
+    name: "Motion Design",
     category: "visual",
-    categoryLabel: "Kinetic & 3D Motion",
-    focusTag: "4K Motion Lab",
-    description: "Kinetic typography, 3D camera tracking, vector icon animations, alpha glitch transitions, and cinema-grade brand showreels.",
-    tools: ["After Effects", "Cinema 4D", "3D Space Tracking", "Lottie", "Dynamic Typography"],
-    projects: [
-      { title: "Motion Graphics & Brand Showreel (4K)", link: "/motion" },
-      { title: "Witch Theatrical Motion Teaser", link: "/motion" },
-      { title: "PRASOLAR Brand Commercial 4K", link: "/motion" }
-    ],
+    categoryLabel: "Kinetic & Brand Motion",
+    focusTag: "4K Motion Reels",
+    description: "Kinetic typography, vector icon choreography, UI transition curves, and brand commercial sequences synchronized to multi-track sound.",
+    deliverables: ["Brand Motion Reels", "HUD Telemetry Graphics", "Title Sequences"],
+    tools: ["After Effects", "Cinema 4D", "Lottie / Framer Motion"],
+    verifiedContext: "Portfolio Showreel 4K, PRASOLAR Brand Commercial & Graphics Showreel",
+    relatedCapabilities: ["VFX", "Video Editing", "Branding"],
     accentColor: "#9D4EDD",
     x: 410,
-    y: 240,
-    r: 28
+    y: 220,
+    r: 27
+  },
+  {
+    id: "vfx",
+    name: "VFX",
+    category: "visual",
+    categoryLabel: "Compositing & CGI",
+    focusTag: "3D Tracking & Keys",
+    description: "3D camera match-moving, green-screen chroma extraction, volumetric atmospheric passes, particle simulations, and photo-real matte blends.",
+    deliverables: ["3D Camera Composites", "Sci-Fi Trailer Teasers", "Matte Painting Scenes"],
+    tools: ["After Effects", "Photoshop CC", "3D Space Tracking", "Wacom Intuos"],
+    verifiedContext: "VFX & CGI Showreel 4K, Avatar Teaser, 14 Manipulation works",
+    relatedCapabilities: ["Motion Design", "Video Editing", "Graphic Design"],
+    accentColor: "#F59E0B",
+    x: 390,
+    y: 340,
+    r: 26
   },
   {
     id: "video",
     name: "Video Editing",
     category: "visual",
-    categoryLabel: "Cinematic Film & Audio",
-    focusTag: "10+ Film Cuts",
-    description: "4K commercial film editing, rhythmic speed ramping, multi-track audio sound design, and Rec.709 cinema color grading.",
-    tools: ["Premiere Pro", "DaVinci Resolve", "Soundly", "Rec.709 Color Science"],
-    projects: [
-      { title: "Portfolio 4K Master Showreel", link: "/motion" },
-      { title: "Veronixx Retail Launch Commercial", link: "/motion" },
-      { title: "Travel Cinema Film (4K)", link: "/motion" }
-    ],
+    categoryLabel: "Editorial Rhythm & Grade",
+    focusTag: "10+ Film Productions",
+    description: "Narrative commercial pacing, speed-ramp match cuts, Rec.709 / LUT color grading in DaVinci Resolve, and multi-track sound mastering.",
+    deliverables: ["4K Showreels", "Retail Launch Films", "Commercial Ads", "Travel Films"],
+    tools: ["Premiere Pro", "DaVinci Resolve", "Soundly", "Audition"],
+    verifiedContext: "10+ verified reels & client launch videos in the Motion & Film Lab",
+    relatedCapabilities: ["Motion Design", "VFX", "Creative Technology"],
     accentColor: "#EC4899",
-    x: 370,
-    y: 380,
+    x: 270,
+    y: 410,
+    r: 27
+  },
+  {
+    id: "creative-tech",
+    name: "Creative Technology",
+    category: "tech",
+    categoryLabel: "Front-End & Systems",
+    focusTag: "Next.js · TypeScript",
+    description: "Bridging visual design and production implementation using React, Next.js, TypeScript, Tailwind CSS tokens, Canvas/Three.js, and hardware POS UI.",
+    deliverables: ["Production Web Apps", "Design Token Contracts", "Canvas Tools"],
+    tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
+    verifiedContext: "Built VS Veronixx web commerce + offline ESC/POS terminal & XPortfolio",
+    relatedCapabilities: ["Product Design", "Design Systems", "AI-Assisted Workflows"],
+    accentColor: "#3B82F6",
+    x: 270,
+    y: 230,
     r: 30
   },
   {
-    id: "ai",
-    name: "AI & Creative Technology",
+    id: "ai-workflows",
+    name: "AI-Assisted Workflows",
     category: "tech",
-    categoryLabel: "Generative AI & Code",
-    focusTag: "Live AI + Next.js",
-    description: "Prompt engineering architectures, generative diffusion pipelines, multi-agent workflows, React/Next.js frontend integration, and telemetry HUDs.",
-    tools: ["Gemini API", "React", "Next.js", "TypeScript", "Tailwind CSS", "LLM Prompting"],
-    projects: [
-      { title: "AI Experiments & UI Synthesis Lab", link: "/experiments" },
-      { title: "DeepAstro Vedic AI Life Intelligence", link: "/ux?project=deepastro" },
-      { title: "DesignOS Knowledge System", link: "/ux?project=designos" }
-    ],
+    categoryLabel: "Generative UX & Agents",
+    focusTag: "Human-in-Loop AI",
+    description: "Designing transparent AI interfaces, prompt pipelines, verifiable confidence UX, and deterministic-vs-AI separation patterns.",
+    deliverables: ["AI Astrology OS", "AI Slide Workspace", "OpenRouter Sandbox"],
+    tools: ["Prompt Systems", "Gemini / OpenRouter", "Human-Centered AI Patterns"],
+    verifiedContext: "DeepAstro AI, FutureMind OS, PresentX Copilot & AI Lab playground",
+    relatedCapabilities: ["UI/UX", "Creative Technology", "Product Design"],
     accentColor: "#38BDF8",
-    x: 200,
-    y: 410,
-    r: 32
+    x: 190,
+    y: 295,
+    r: 27
   },
   {
-    id: "mentorship",
-    name: "Teaching & Mentorship",
-    category: "mentorship",
-    categoryLabel: "Pedagogy & Leadership",
-    focusTag: "500+ Alumni",
-    description: "Trained 500+ design students across Ducat Vikaspuri and Arena Animation cohorts in UI/UX heuristics, Figma tokens, Adobe Creative Cloud, and portfolio critique.",
-    tools: ["Ducat Curriculum", "Arena Animation Labs", "500+ Alumni", "Design Critiques"],
-    projects: [
-      { title: "Career Timeline & Academic Credentials", link: "/about#timeline" },
-      { title: "UI/UX Case Studies & Design Process", link: "/ux#process-explorer" },
-      { title: "Recruiter Hiring Cockpit & Resume", link: "/recruiter" }
-    ],
+    id: "design-systems",
+    name: "Design Systems",
+    category: "product",
+    categoryLabel: "Tokens & Governance",
+    focusTag: "1:1 Figma-to-Code",
+    description: "Multi-theme color tokens, semantic typography scales (Satoshi/Geist/Inter), accessible contrast ratios, and documented React component specs.",
+    deliverables: ["Color & Type Tokens", "Component Libraries", "WCAG 2.2 AA Contrast Specs"],
+    tools: ["Figma Variables", "Auto-Layout", "Tailwind @theme", "CSS Custom Props"],
+    verifiedContext: "DeepAstro Obsidian System, TradeX Signal Tokens, PresentX & XPortfolio",
+    relatedCapabilities: ["UI/UX", "Product Design", "Branding"],
     accentColor: "#10B981",
     x: 250,
-    y: 160,
-    r: 32
+    y: 165,
+    r: 29
   }
 ];
 
-// Constellation edges linking interrelated skill groups
+// Constellation edges linking all 10 interrelated capability nodes
 const CONSTELLATION_EDGES = [
-  [0, 1], // UI/UX <-> Product Design
-  [0, 6], // UI/UX <-> AI & Creative Tech
-  [0, 7], // UI/UX <-> Mentorship
-  [1, 6], // Product Design <-> AI & Creative Tech
-  [2, 3], // Graphic Design <-> Brand Identity
-  [2, 4], // Graphic Design <-> Motion Graphics
-  [3, 4], // Brand Identity <-> Motion Graphics
-  [4, 5], // Motion Graphics <-> Video Editing
-  [5, 6], // Video Editing <-> AI & Creative Tech
-  [0, 2], // UI/UX <-> Graphic Design
-  [1, 7], // Product Design <-> Mentorship
-  [2, 7], // Graphic Design <-> Mentorship
-  [6, 7], // AI & Creative Tech <-> Mentorship
+  [0, 3], [0, 5], [0, 9],
+  [1, 2], [1, 8], [1, 9],
+  [2, 7], [2, 8], [2, 9],
+  [3, 4], [3, 9],
+  [4, 5], [4, 6],
+  [5, 6], [6, 7], [7, 8], [7, 9],
 ];
 
 interface SkillUniverseProps {
@@ -391,6 +403,7 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
   }, [hoveredIdx, selectedIdx, viewMode, resolvedTheme]);
 
   const activeGroup = SKILL_GROUPS[selectedIdx] || SKILL_GROUPS[0];
+  const linkedProjects = UNIVERSE_PROJECTS.filter((p) => p.capabilities.includes(activeGroup.name)).slice(0, 4);
 
   return (
     <section id="skills" className="relative py-24 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white transition-colors duration-300 overflow-hidden">
@@ -409,7 +422,7 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
           </h2>
           <div className="w-16 h-[2px] bg-gold mt-4 shadow-[0_0_12px_#D4AF37]" />
           <p className="text-[#4B5563] dark:text-slate-300 mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed">
-            An interconnected topology of 8 core disciplines mapping product design, visual artistry, systems architecture, generative AI, and professional pedagogy.
+            An interconnected topology of 10 core disciplines mapping product design, visual artistry, systems architecture, creative tech, and professional pedagogy.
           </p>
 
           {/* View Mode Toggle: Interactive Constellation vs WCAG AA Accessible List */}
@@ -526,12 +539,49 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
                     </p>
                   </div>
 
-                  {/* Capability Evidence Scope (No synthetic % score) */}
-                  <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#131926] border border-gray-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
-                    <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Verified Proof Scope</span>
-                    <span className="font-black uppercase" style={{ color: activeGroup.accentColor }}>
-                      {activeGroup.focusTag}
+                  {/* Deliverables & Verified Experience Context */}
+                  <div className="space-y-2.5">
+                    <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#131926] border border-gray-200 dark:border-white/10 text-xs">
+                      <span className="text-[10px] font-mono uppercase text-gray-500 dark:text-gray-400 font-bold block mb-1">
+                        Verified Experience &amp; Scope ({activeGroup.focusTag})
+                      </span>
+                      <span className="text-[#111318] dark:text-gray-200">{activeGroup.verifiedContext}</span>
+                    </div>
+
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-bold block mb-1.5">
+                        Key Deliverables
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeGroup.deliverables.map((d) => (
+                          <span key={d} className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200">
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Related Capabilities (Interactive Jump) */}
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-bold block mb-1.5">
+                      Connected Capabilities
                     </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeGroup.relatedCapabilities.map((capName) => {
+                        const targetIdx = SKILL_GROUPS.findIndex((s) => s.name === capName);
+                        return (
+                          <button
+                            key={capName}
+                            type="button"
+                            onClick={() => targetIdx >= 0 && setSelectedIdx(targetIdx)}
+                            className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#00E5FF]/10 border border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] hover:bg-[#00E5FF] hover:text-black transition-colors cursor-pointer"
+                          >
+                            {capName} →
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Tools & Core Competencies */}
@@ -551,21 +601,21 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
                     </div>
                   </div>
 
-                  {/* Associated Projects Links */}
+                  {/* Associated Projects Links Derived Dynamically from Catalog */}
                   <div>
                     <span className="text-[10px] font-mono uppercase tracking-wider text-gray-400 font-bold block mb-2">
-                      Verified Case Studies &amp; Artifacts
+                      Real Portfolio Projects Demonstrating {activeGroup.name}
                     </span>
                     <div className="space-y-2">
-                      {activeGroup.projects.map((proj, idx) => (
-                        <a
-                          key={idx}
-                          href={proj.link || "#work"}
+                      {linkedProjects.map((proj) => (
+                        <Link
+                          key={proj.id}
+                          href={proj.href}
                           className="p-2.5 rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#131926] hover:border-gold text-xs font-semibold text-[#111318] dark:text-gray-200 flex items-center justify-between group transition-all"
                         >
-                          <span className="group-hover:text-gold transition-colors">{proj.title}</span>
+                          <span className="group-hover:text-gold transition-colors truncate">{proj.title}</span>
                           <ArrowRight className="w-3.5 h-3.5 text-gray-400 group-hover:text-gold group-hover:translate-x-1 transition-all shrink-0" />
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -625,15 +675,19 @@ export default function SkillUniverse({ profile }: SkillUniverseProps) {
 
                 <div className="pt-4 border-t border-gray-100 dark:border-white/5 mt-4">
                   <span className="text-[10px] font-mono uppercase text-gray-400 font-bold block mb-1">
-                    Related Projects:
+                    Demonstrated In:
                   </span>
                   <ul className="space-y-1">
-                    {g.projects.map((p, pIdx) => (
-                      <li key={pIdx} className="text-xs text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3 h-3 text-gold shrink-0" />
-                        <span className="truncate">{p.title}</span>
-                      </li>
-                    ))}
+                    {UNIVERSE_PROJECTS.filter((p) => p.capabilities.includes(g.name))
+                      .slice(0, 3)
+                      .map((p) => (
+                        <li key={p.id} className="text-xs text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3 h-3 text-gold shrink-0" />
+                          <Link href={p.href} className="truncate hover:text-[#00E5FF]">
+                            {p.title}
+                          </Link>
+                        </li>
+                      ))}
                   </ul>
                 </div>
               </div>

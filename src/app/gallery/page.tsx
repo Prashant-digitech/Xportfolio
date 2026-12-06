@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -9,6 +10,11 @@ import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SmartProjectFinder from "@/components/SmartProjectFinder";
 import { trackEvent } from "@/utils/telemetry";
+
+const PortfolioConstellation = dynamic(
+  () => import("@/components/PortfolioConstellation"),
+  { ssr: false }
+);
 
 export default function AllGalleriesPage() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -150,6 +156,8 @@ export default function AllGalleriesPage() {
             </motion.div>
           ))}
         </div>
+
+        <PortfolioConstellation />
 
         <SmartProjectFinder />
       </div>

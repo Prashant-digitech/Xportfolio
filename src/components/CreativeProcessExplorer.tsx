@@ -17,6 +17,8 @@ import {
   Award,
   ArrowUpRight,
   ShieldCheck,
+  HelpCircle,
+  SplitSquareHorizontal,
 } from "lucide-react";
 import { uxProjectsList } from "@/data/uxProjects";
 import { trackEvent } from "@/utils/telemetry";
@@ -39,6 +41,8 @@ const FLAGSHIP_IDS = ["deepastro", "tradex", "cosmosx", "futuremind", "presentx"
 export default function CreativeProcessExplorer() {
   const [selectedProjectId, setSelectedProjectId] = useState<string>("deepastro");
   const [activeStageIdx, setActiveStageIdx] = useState<number>(0);
+  const [whyOpen, setWhyOpen] = useState<boolean>(false);
+  const [compareToggle, setCompareToggle] = useState<boolean>(false);
 
   const flagships = useMemo(
     () => uxProjectsList.filter((p) => FLAGSHIP_IDS.includes(p.id as (typeof FLAGSHIP_IDS)[number])),
@@ -406,26 +410,68 @@ export default function CreativeProcessExplorer() {
 
         {/* Active Chapter Stage Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch bg-white dark:bg-[#111827]/90 border border-gray-200 dark:border-[#2A3441] rounded-3xl p-5 sm:p-7 shadow-xl">
-          {/* Left: Real Case Board Artifact (7 cols) */}
+          {/* Left: Real Case Board Artifact (7 cols) with Optional Compare */}
           <div className="lg:col-span-7 flex flex-col justify-between space-y-3">
             <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#06070A] border border-gray-200 dark:border-[#2A3441]">
-              <Image
-                src={currentStage.boardImage}
-                alt={`${activeProject.title} — ${currentStage.label}: ${currentStage.boardCaption}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-contain p-1.5"
-              />
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-bold uppercase text-[#00E5FF]">
-                STAGE {currentStage.num} / 08 • {currentStage.label}
-              </span>
+              {compareToggle ? (
+                <div className="grid grid-cols-2 gap-1 w-full h-full bg-[#06070A] p-1">
+                  <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/10">
+                    <Image
+                      src={(stages[3] || stages[0]).boardImage}
+                      alt={`${activeProject.title} Wireframe / Exploration`}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 30vw"
+                      className="object-contain"
+                    />
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-[#F5BA42] uppercase">
+                      Wireframe / Stage 04
+                    </span>
+                  </div>
+                  <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/10">
+                    <Image
+                      src={(stages[6] || stages[stages.length - 1]).boardImage}
+                      alt={`${activeProject.title} Final Output`}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 30vw"
+                      className="object-contain"
+                    />
+                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[9px] font-mono text-[#00E5FF] uppercase">
+                      Final UI / Stage 07
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <Image
+                    src={currentStage.boardImage}
+                    alt={`${activeProject.title} — ${currentStage.label}: ${currentStage.boardCaption}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-contain p-1.5"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-bold uppercase text-[#00E5FF]">
+                    STAGE {currentStage.num} / 08 • {currentStage.label}
+                  </span>
+                </>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-gray-500 dark:text-[#94A3B8]">
               <span className="truncate">{currentStage.boardCaption}</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold uppercase text-[10px]">
-                {currentStage.evidenceType}
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={compareToggle}
+                  onClick={() => setCompareToggle((v) => !v)}
+                  className="px-2.5 py-1 rounded bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-[#00E5FF] text-[10px] font-bold uppercase text-[#0A0F1D] dark:text-[#CBD5E1] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <SplitSquareHorizontal className="w-3 h-3 text-[#00E5FF]" />
+                  <span>{compareToggle ? "Single Board" : "Wireframe vs Final"}</span>
+                </button>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold uppercase text-[10px]">
+                  {currentStage.evidenceType}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -457,6 +503,36 @@ export default function CreativeProcessExplorer() {
                   </li>
                 ))}
               </ul>
+
+              {/* WHY THIS DECISION? Interactive Reasoning Drawer (Feature 03) */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  aria-expanded={whyOpen}
+                  onClick={() => setWhyOpen((prev) => !prev)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/30 dark:border-[#00E5FF]/35 text-[#003882] dark:text-[#00E5FF] font-mono font-extrabold text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer hover:bg-[#003882]/15 dark:hover:bg-[#00E5FF]/15 transition-colors"
+                >
+                  <span className="flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>WHY THIS DECISION?</span>
+                  </span>
+                  <span>{whyOpen ? "Hide Rationale ▲" : "Inspect Reasoning ▼"}</span>
+                </button>
+                {whyOpen && (
+                  <div className="mt-2 p-3.5 rounded-xl bg-gray-50 dark:bg-[#080B13] border border-gray-200 dark:border-[#2A3441] text-xs space-y-1.5 leading-relaxed">
+                    <span className="text-[10px] font-mono font-bold uppercase text-amber-600 dark:text-[#F5BA42] block">
+                      {currentStage.evidenceType === "Verified Case Board"
+                        ? "Documented Decision Rationale"
+                        : "Explanation of Design Rationale (Architecture Target)"}
+                    </span>
+                    <p className="text-gray-700 dark:text-[#CBD5E1]">
+                      {activeProject.caseStudy.designDecisions?.[0]
+                        ? `${activeProject.caseStudy.designDecisions[0].decision} — Chosen to resolve: ${activeProject.caseStudy.designDecisions[0].problem}`
+                        : `Structured around ${activeProject.caseStudy.designSystem.principles.join(", ")} to eliminate cognitive noise at the ${currentStage.label.toLowerCase()} stage.`}
+                    </p>
+                  </div>
+                )}
+              </div>
 
               {/* Design System live palette preview on Design System stage */}
               {currentStage.id === "design-system" && (

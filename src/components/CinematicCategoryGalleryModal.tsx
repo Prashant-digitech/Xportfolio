@@ -21,9 +21,13 @@ import {
   Tag,
   Download,
   Scroll,
+  Grid,
+  Bookmark,
+  Palette,
 } from "lucide-react";
 import { trackEvent } from "@/utils/telemetry";
 import { GalleryCategory, GalleryItem } from "@/data/gallery/types";
+import { usePortfolio } from "./PortfolioContext";
 
 interface CinematicCategoryGalleryModalProps {
   category: GalleryCategory | null;
@@ -45,7 +49,10 @@ export default function CinematicCategoryGalleryModal({
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState<boolean>(false);
+  const [showCompositionGrid, setShowCompositionGrid] = useState<boolean>(false);
+  const [inspectionSurface, setInspectionSurface] = useState<"studio" | "darkroom" | "light">("studio");
   const panOriginRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const { isInShortlist, toggleShortlist } = usePortfolio();
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -356,8 +363,23 @@ export default function CinematicCategoryGalleryModal({
                 </h2>
               </div>
 
-              {/* Action Buttons: Scrollable Flyer (if flyers), Fullscreen, Close */}
+              {/* Action Buttons: Shortlist, Scrollable Flyer (if flyers), Fullscreen, Close */}
               <div className="flex items-center space-x-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => toggleShortlist(`gal-${category.id}`)}
+                  aria-pressed={isInShortlist(`gal-${category.id}`)}
+                  className={`px-3 py-2 rounded-xl border text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer ${
+                    isInShortlist(`gal-${category.id}`)
+                      ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                      : "bg-white/5 hover:bg-white/10 border-[#2A3441] text-gray-200 hover:border-[#00E5FF]"
+                  }`}
+                >
+                  <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">
+                    {isInShortlist(`gal-${category.id}`) ? "Saved" : "Shortlist"}
+                  </span>
+                </button>
                 {category.id === "flyers" && onOpenScrollableFlyer && (
                   <button
                     onClick={onOpenScrollableFlyer}
@@ -391,9 +413,15 @@ export default function CinematicCategoryGalleryModal({
             {/* ── Main Stage: Artwork + Side Metadata Panel ── */}
             <div className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-0 overflow-y-auto lg:overflow-visible my-auto">
               
-              {/* Left / Center Artwork Display (8 cols) with Interactive Pan/Zoom */}
+              {/* Left / Center Artwork Display (8 cols) with Interactive Pan/Zoom & Artifact Microscope */}
               <div
-                className={`lg:col-span-8 relative flex items-center justify-center h-[52vh] sm:h-[58vh] lg:h-[62vh] rounded-3xl bg-[#111827]/80 border border-[#2A3441] p-3 sm:p-5 overflow-hidden group shadow-2xl select-none ${
+                className={`lg:col-span-8 relative flex items-center justify-center h-[52vh] sm:h-[58vh] lg:h-[62vh] rounded-3xl border border-[#2A3441] p-3 sm:p-5 overflow-hidden group shadow-2xl select-none transition-colors ${
+                  inspectionSurface === "darkroom"
+                    ? "bg-[#040507]"
+                    : inspectionSurface === "light"
+                    ? "bg-[#E2E8F0]"
+                    : "bg-[#111827]/80"
+                } ${
                   zoomLevel > 1 ? (isPanning ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
                 }`}
                 onTouchStart={zoomLevel === 1 ? handleTouchStart : undefined}
@@ -447,6 +475,19 @@ export default function CinematicCategoryGalleryModal({
                         className="max-h-full max-w-full object-contain rounded-xl shadow-2xl"
                       />
                     </div>
+                    {showCompositionGrid && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none z-10 rounded-xl overflow-hidden"
+                      >
+                        <div className="absolute inset-y-0 left-1/3 w-px bg-[#00E5FF]/45" />
+                        <div className="absolute inset-y-0 left-2/3 w-px bg-[#00E5FF]/45" />
+                        <div className="absolute inset-x-0 top-1/3 h-px bg-[#00E5FF]/45" />
+                        <div className="absolute inset-x-0 top-2/3 h-px bg-[#00E5FF]/45" />
+                        <div className="absolute inset-x-0 top-1/2 h-px bg-white/15 border-t border-dashed border-white/25" />
+                        <div className="absolute inset-y-0 left-1/2 w-px bg-white/15 border-l border-dashed border-white/25" />
+                      </div>
+                    )}
                   </motion.div>
                 </AnimatePresence>
 
@@ -478,6 +519,32 @@ export default function CinematicCategoryGalleryModal({
                     className="p-1 text-gray-300 hover:text-[#00E5FF] cursor-pointer"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="h-3.5 w-px bg-white/15 mx-0.5" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={() => setShowCompositionGrid((g) => !g)}
+                    aria-pressed={showCompositionGrid}
+                    aria-label="Toggle Rule-of-Thirds composition grid"
+                    title="Rule-of-Thirds & Center Crosshair Overlay"
+                    className={`p-1 rounded transition-colors cursor-pointer ${
+                      showCompositionGrid ? "text-[#00E5FF] bg-[#00E5FF]/15" : "text-gray-300 hover:text-[#00E5FF]"
+                    }`}
+                  >
+                    <Grid className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspectionSurface((s) =>
+                        s === "studio" ? "darkroom" : s === "darkroom" ? "light" : "studio"
+                      )
+                    }
+                    aria-label={`Inspection mat surface: ${inspectionSurface}`}
+                    title="Cycle Backdrop (Studio / Darkroom / Light Paper)"
+                    className="px-1.5 py-0.5 text-[10px] font-mono text-gray-300 hover:text-[#00E5FF] uppercase cursor-pointer"
+                  >
+                    {inspectionSurface}
                   </button>
                   {zoomLevel > 1 && (
                     <>
@@ -615,6 +682,31 @@ export default function CinematicCategoryGalleryModal({
                         <span className="text-gray-300 font-mono text-[11px]">{currentItem.specs}</span>
                       </div>
                     )}
+
+                    {/* Artifact Microscope Palette & Inspection Surface */}
+                    <div className="p-2.5 rounded-xl bg-[#111827] border border-[#2A3441]/80 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                          <Palette className="w-3.5 h-3.5 text-[#00E5FF]" aria-hidden="true" />
+                          DISCIPLINE &amp; SURFACE PALETTE
+                        </span>
+                        <span className="text-[10px] font-mono text-[#00E5FF] uppercase">
+                          {category.discipline}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {[category.accent, "#06070A", "#1A1F2B", "#F8FAFC"].map((hex) => (
+                          <div key={hex} className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/40 border border-white/10">
+                            <span
+                              className="w-2.5 h-2.5 rounded-full border border-white/25"
+                              style={{ backgroundColor: hex }}
+                              aria-hidden="true"
+                            />
+                            <span className="text-[9px] font-mono text-gray-300">{hex}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
 
                   {/* Tags */}

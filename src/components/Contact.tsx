@@ -12,6 +12,7 @@ import { useMagnetic } from "@/hooks/useAnimations";
 import { motion, AnimatePresence } from "framer-motion";
 import { soundManager } from "@/utils/audioSystem";
 import { trackEvent } from "@/utils/telemetry";
+import { resolveShortlistProjects } from "@/utils/universeCatalog";
 
 interface ContactProps {
   profile: ProfileData;
@@ -71,6 +72,23 @@ export default function Contact({ profile }: ContactProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const raw = new URLSearchParams(window.location.search).get("shortlist");
+    if (!raw) return;
+    const ids = raw.split(",").map((s) => s.trim()).filter(Boolean);
+    const resolved = resolveShortlistProjects(ids);
+    if (resolved.length > 0) {
+      setFormData((prev) => ({
+        ...prev,
+        subject: `[Shortlist Brief] Discussion regarding ${resolved.length} selected portfolio works`,
+        message: `Hi Prashant,\n\nI shortlisted these works from XPortfolio and would love to discuss them further:\n${resolved
+          .map((p, idx) => `${idx + 1}. ${p.title} (${p.discipline})`)
+          .join("\n")}\n\nNext steps:`,
+      }));
+    }
+  }, []);
 
   const handleSelectIntent = (intent: IntentOption) => {
     setSelectedIntent(intent.id);

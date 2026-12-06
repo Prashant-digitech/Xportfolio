@@ -5,9 +5,10 @@ import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   Play, Pause, Volume2, VolumeX, Maximize2, Film,
-  CheckCircle2, ArrowRight, X,
+  CheckCircle2, ArrowRight, X, Bookmark,
 } from "lucide-react";
 import ShowreelModal from "@/components/ShowreelModal";
+import { usePortfolio } from "./PortfolioContext";
 
 interface MotionProject {
   id: string;
@@ -70,8 +71,10 @@ export default function MotionLab() {
   const [activeModalProject, setActiveModalProject] = useState<MotionProject | null>(null);
   const [showreelCinemaOpen, setShowreelCinemaOpen] = useState<boolean>(false);
   const [cinemaReelId, setCinemaReelId] = useState<string>("portfolio-showreel");
+  const [slowMo, setSlowMo] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const { isInShortlist, toggleShortlist } = usePortfolio();
 
   /* ─── Scroll-trigger refs ─────────────────────────────── */
   const sectionRef = useRef<HTMLElement>(null);
@@ -289,8 +292,20 @@ export default function MotionLab() {
 
   /* ─── Pause inline player when project changes ────────── */
   useEffect(() => {
-    if (videoRef.current) { videoRef.current.load(); setIsPlaying(false); }
+    if (videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.playbackRate = slowMo ? 0.5 : 1;
+      setIsPlaying(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeProjectIdx]);
+
+  /* ─── Apply 0.5x frame-inspection speed without resetting playback ── */
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = slowMo ? 0.5 : 1;
+    }
+  }, [slowMo]);
 
   /* ─── Accessibility: scroll lock + ESC ───────────────── */
   useEffect(() => {
@@ -410,7 +425,20 @@ export default function MotionLab() {
                   </div>
 
                   <div className="flex items-center space-x-2">
-                    <span aria-hidden="true" className="px-2 py-0.5 rounded bg-black/80 border border-[#D4AF37]/40 text-[9px] font-mono text-[#F5BA42] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setSlowMo((s) => !s)}
+                      aria-pressed={slowMo}
+                      aria-label="Toggle 0.5x frame inspection speed"
+                      className={`px-2 py-0.5 rounded border text-[9px] font-mono font-bold transition-colors cursor-pointer ${
+                        slowMo
+                          ? "bg-[#D4AF37] text-black border-[#D4AF37]"
+                          : "bg-black/80 text-gray-200 border-white/20 hover:border-[#D4AF37]"
+                      }`}
+                    >
+                      {slowMo ? "0.5× FRAME" : "1.0×"}
+                    </button>
+                    <span aria-hidden="true" className="hidden sm:inline px-2 py-0.5 rounded bg-black/80 border border-[#D4AF37]/40 text-[9px] font-mono text-[#F5BA42] font-bold">
                       {currentProject.statsBadge}
                     </span>
                     <button
@@ -463,14 +491,29 @@ export default function MotionLab() {
                     </span>
                   ))}
                 </div>
-                <button
-                  onClick={() => setActiveModalProject(currentProject)}
-                  aria-label={`Watch ${currentProject.title} fullscreen`}
-                  className="btn-primary text-xs flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
-                >
-                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                  <span>Watch Project</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleShortlist(`motion-${currentProject.id}`)}
+                    aria-pressed={isInShortlist(`motion-${currentProject.id}`)}
+                    className={`px-3 py-2 rounded-xl border text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      isInShortlist(`motion-${currentProject.id}`)
+                        ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                        : "bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/15 hover:border-[#00E5FF]"
+                    }`}
+                  >
+                    <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{isInShortlist(`motion-${currentProject.id}`) ? "Saved" : "Save Reel"}</span>
+                  </button>
+                  <button
+                    onClick={() => handleOpenProjectModal(currentProject)}
+                    aria-label={`Watch ${currentProject.title} fullscreen`}
+                    className="btn-primary text-xs flex items-center space-x-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                    <span>Watch Project</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

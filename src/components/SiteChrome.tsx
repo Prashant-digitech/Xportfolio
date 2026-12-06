@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { usePortfolio } from "@/components/PortfolioContext";
 import CustomCursor from "@/components/CustomCursor";
-import BackgroundParticles from "@/components/BackgroundParticles";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingAssistant from "@/components/FloatingAssistant";
@@ -13,8 +14,25 @@ import VisitorJourneyNavigator from "@/components/VisitorJourneyNavigator";
 import ExperienceControlCenter from "@/components/ExperienceControlCenter";
 import RecruiterLayout from "@/components/RecruiterLayout";
 import TelemetryTracker from "@/components/TelemetryTracker";
+import AdaptiveStorytelling from "@/components/AdaptiveStorytelling";
+import MyShortlistDrawer from "@/components/MyShortlistDrawer";
+
+const BackgroundParticles = dynamic(() => import("@/components/BackgroundParticles"), {
+  ssr: false,
+});
+
+function resolveAtmosphere(pathname: string): string {
+  if (pathname.startsWith("/ux")) return "editorial";
+  if (pathname.startsWith("/gallery") || pathname.startsWith("/photoshop")) return "darkroom";
+  if (pathname.startsWith("/motion")) return "cinema";
+  if (pathname.startsWith("/recruiter")) return "executive";
+  if (pathname.startsWith("/experiments")) return "playground";
+  return "universe";
+}
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname() || "/";
+  const atmosphere = resolveAtmosphere(pathname);
   const {
     profile,
     updateProfile,
@@ -36,10 +54,13 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   } = usePortfolio();
 
   return (
-    <>
+    <div data-atmosphere={atmosphere} className="xportfolio-atmosphere relative min-h-screen transition-colors duration-300">
       <TelemetryTracker />
+      {mounted && preferences.motion === "full" && (
+        <div aria-hidden="true" className="xportfolio-grain" />
+      )}
       {mounted && !recruiterMode && preferences.cursor && <CustomCursor />}
-      {mounted && !recruiterMode && preferences.visualFx !== "optimized" && (
+      {mounted && !recruiterMode && preferences.motion !== "minimal" && preferences.visualFx !== "optimized" && (
         <BackgroundParticles accent={profile.accent} />
       )}
 
@@ -58,9 +79,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
         <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none w-full max-w-full overflow-x-clip">
           {recruiterMode ? <RecruiterLayout profile={profile} /> : children}
+          {!recruiterMode && <AdaptiveStorytelling />}
         </main>
 
         <Footer profile={profile} />
+        <MyShortlistDrawer />
 
         <FloatingAssistant
           profile={profile}
@@ -101,6 +124,6 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         />
       </div>
-    </>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import CreativeProcessExplorer from "@/components/CreativeProcessExplorer";
@@ -10,6 +11,10 @@ import DesignSystemShowcase from "@/components/DesignSystemShowcase";
 import FigmaLab from "@/components/FigmaLab";
 import SectionSeparator from "@/components/SectionSeparator";
 import { usePortfolio } from "@/components/PortfolioContext";
+
+const ImpactSimulator = dynamic(() => import("@/components/ImpactSimulator"), { ssr: false });
+const CreativeTimeMachine = dynamic(() => import("@/components/CreativeTimeMachine"), { ssr: false });
+const LivingCaseStudy = dynamic(() => import("@/components/LivingCaseStudy"), { ssr: false });
 
 export default function UXCaseStudiesPage() {
   const { profile } = usePortfolio();
@@ -28,6 +33,14 @@ export default function UXCaseStudiesPage() {
       <ProjectShowcase profile={profile} />
       <SectionSeparator />
       <CreativeProcessExplorer />
+      <SectionSeparator />
+      <CreativeTimeMachine />
+      <SectionSeparator />
+      <ImpactSimulator />
+      <SectionSeparator />
+      <section id="living-case-study" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <LivingCaseStudy />
+      </section>
       <SectionSeparator />
       <AstroSageShowcase />
       <SectionSeparator />

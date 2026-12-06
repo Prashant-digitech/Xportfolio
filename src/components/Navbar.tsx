@@ -5,9 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX, ExternalLink } from "lucide-react";
+import { Moon, Sun, Laptop, Settings, User, Menu, X, Briefcase, Upload, ChevronDown, Check, Search, Command, Sliders, Volume2, VolumeX, ExternalLink, Bookmark } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ProfileData } from "@/app/page";
+import { usePortfolio } from "@/components/PortfolioContext";
 import { trackEvent } from "@/utils/telemetry";
 import { uxProjectsList } from "@/data/uxProjects";
 import QRCode from "qrcode";
@@ -27,6 +28,7 @@ interface NavbarProps {
 export default function Navbar({ profile, onUpdateProfile, recruiterMode, onToggleRecruiterMode, onOpenUpload, onOpenCommandPalette, onOpenControlCenter, soundEnabled = false, onToggleSound }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { shortlistIds, setShortlistDrawerOpen } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -468,6 +470,22 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               <span className="hidden xl:inline">{recruiterMode ? "Exit Recruiter" : "Recruiter View"}</span>
             </button>
 
+            {/* Shortlist Counter Button (XPortfolio 4.0) */}
+            <button
+              type="button"
+              onClick={() => setShortlistDrawerOpen(true)}
+              className={`h-[38px] px-2.5 rounded-full border transition-all duration-200 cursor-pointer flex items-center gap-1.5 text-xs font-mono font-bold shadow-sm ${
+                shortlistIds.length > 0
+                  ? "bg-[#00E5FF]/15 border-[#00E5FF] text-[#003882] dark:text-[#00E5FF]"
+                  : "bg-white dark:bg-[#1A1F2B] border-gray-300 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF]"
+              }`}
+              title={`My Shortlist (${shortlistIds.length} Saved)`}
+              aria-label={`Open My Shortlist (${shortlistIds.length} saved)`}
+            >
+              <Bookmark className="w-3.5 h-3.5 text-[#003882] dark:text-[#00E5FF]" aria-hidden="true" />
+              <span>{shortlistIds.length}</span>
+            </button>
+
             {/* 4. Intelligent Upload Engine Button */}
             <button
               onClick={onOpenUpload}
@@ -761,6 +779,17 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     >
                       {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
                       <span>{soundEnabled ? "Audio ON" : "Audio OFF"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setShortlistDrawerOpen(true);
+                      }}
+                      className="col-span-2 py-3 px-3 rounded-xl border border-[#003882]/30 dark:border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] text-xs font-bold flex items-center justify-center space-x-2 cursor-pointer"
+                    >
+                      <Bookmark className="w-4 h-4" aria-hidden="true" />
+                      <span>My Shortlist ({shortlistIds.length} Saved)</span>
                     </button>
                   </div>
                 </div>

@@ -17,12 +17,14 @@ import {
   Sparkles,
   Command,
   CornerDownLeft,
+  Bookmark,
 } from "lucide-react";
 import { buildSearchIndex, SearchEntry } from "@/data/gallery/searchIndex";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { GalleryCategory } from "@/data/gallery/types";
 import CinematicCategoryGalleryModal from "@/components/CinematicCategoryGalleryModal";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
+import { usePortfolio } from "@/components/PortfolioContext";
 import { soundManager } from "@/utils/audioSystem";
 import { trackEvent } from "@/utils/telemetry";
 
@@ -38,9 +40,11 @@ export default function CommandPalette({
   onOpenUXCaseStudy,
 }: CommandPaletteProps) {
   const router = useRouter();
+  const { isInShortlist, toggleShortlist } = usePortfolio();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
+  const [recentCommands, setRecentCommands] = useState<string[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory | null>(null);
   const [galleryModalOpen, setGalleryModalOpen] = useState(false);
   const [flyerOverlayOpen, setFlyerOverlayOpen] = useState(false);
@@ -50,9 +54,34 @@ export default function CommandPalette({
 
   const searchEntries = useMemo(() => buildSearchIndex(), []);
 
-  // Filter entries based on query and active filter tab
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("xportfolio_recent_cmds");
+      if (saved) setRecentCommands(JSON.parse(saved));
+    } catch {
+      // Ignore storage error
+    }
+  }, [isOpen]);
+
+  const QUICK_COMMANDS = [
+    { label: "Strongest UX Work", query: "deepastro" },
+    { label: "Explore Graphic Design", query: "posters" },
+    { label: "Show Motion Projects", query: "motion" },
+    { label: "Open Resume", query: "resume" },
+    { label: "Find Branding Work", query: "branding" },
+    { label: "Recruiter View", query: "recruiter" },
+  ];
+
+  // Filter entries based on natural-language intents & active filter tab
   const filteredEntries = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    let q = query.trim().toLowerCase();
+    if (q.includes("strongest ux") || q.includes("best ux")) q = "deepastro";
+    else if (q.includes("motion") || q.includes("video") || q.includes("reel")) q = "motion";
+    else if (q.includes("resume") || q.includes("cv")) q = "resume";
+    else if (q.includes("brand")) q = "branding";
+    else if (q.includes("graphic") || q.includes("poster")) q = "posters";
+    else if (q.includes("contact") || q.includes("hire")) q = "contact";
+
     return searchEntries.filter((item) => {
       // Category filter tab
       if (selectedFilter !== "all") {
@@ -120,6 +149,13 @@ export default function CommandPalette({
 
   const handleSelectEntry = (entry: SearchEntry) => {
     soundManager.playClick();
+    try {
+      const nextRecent = [entry.title, ...recentCommands.filter((t) => t !== entry.title)].slice(0, 4);
+      setRecentCommands(nextRecent);
+      sessionStorage.setItem("xportfolio_recent_cmds", JSON.stringify(nextRecent));
+    } catch {
+      // Ignore storage error
+    }
     if (entry.actionType === "open_case_study" || entry.actionType === "open_category_gallery") {
       trackEvent("project_open", `CommandPalette: ${entry.title}`);
     } else if (entry.target === "/resume.pdf") {
@@ -235,27 +271,50 @@ export default function CommandPalette({
             )}
           </div>
 
-          {/* ── Filter Pills ── */}
-          <div className="px-5 py-2.5 bg-[#06070A] border-b border-[#2A3441]/50 flex items-center space-x-2 overflow-x-auto scrollbar-none">
-            {[
-              { id: "all", label: "All Items" },
-              { id: "product", label: "Product UX" },
-              { id: "creative", label: "Creative Galleries" },
-              { id: "motion", label: "Motion & Film" },
-              { id: "actions", label: "Actions & Links" },
-            ].map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setSelectedFilter(f.id)}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
-                  selectedFilter === f.id
-                    ? "bg-[#00E5FF] text-[#06070A]"
-                    : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
+          {/* ── Filter Pills & Natural-Language Suggestions ── */}
+          <div className="px-5 py-2.5 bg-[#06070A] border-b border-[#2A3441]/50 space-y-2">
+            <div className="flex items-center space-x-2 overflow-x-auto scrollbar-none">
+              {[
+                { id: "all", label: "All Items" },
+                { id: "product", label: "Product UX" },
+                { id: "creative", label: "Creative Galleries" },
+                { id: "motion", label: "Motion & Film" },
+                { id: "actions", label: "Actions & Links" },
+              ].map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setSelectedFilter(f.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
+                    selectedFilter === f.id
+                      ? "bg-[#00E5FF] text-[#06070A]"
+                      : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
+            {!query && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                <span className="text-gray-500 uppercase mr-1">Try:</span>
+                {QUICK_COMMANDS.map((cmd) => (
+                  <button
+                    key={cmd.label}
+                    type="button"
+                    onClick={() => setQuery(cmd.query)}
+                    className="px-2 py-0.5 rounded bg-white/5 hover:bg-[#00E5FF]/15 text-gray-300 hover:text-[#00E5FF] border border-white/10 cursor-pointer transition-colors"
+                  >
+                    &ldquo;{cmd.label}&rdquo;
+                  </button>
+                ))}
+                {recentCommands.length > 0 && (
+                  <span className="text-gray-500 ml-2 truncate">
+                    Recent: {recentCommands[0]}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* ── Search Results List ── */}
@@ -314,6 +373,31 @@ export default function CommandPalette({
                     </div>
 
                     <div className="flex items-center space-x-2 shrink-0">
+                      {(entry.actionType === "open_case_study" || entry.actionType === "open_category_gallery") && (() => {
+                        const shortlistKey =
+                          entry.actionType === "open_case_study"
+                            ? `ux-${entry.target}`
+                            : `gal-${entry.target.split(":")[0]}`;
+                        const saved = isInShortlist(shortlistKey);
+                        return (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleShortlist(shortlistKey);
+                            }}
+                            aria-label={saved ? `Remove ${entry.title} from shortlist` : `Save ${entry.title} to shortlist`}
+                            className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold border transition-colors cursor-pointer flex items-center gap-1 ${
+                              saved
+                                ? "bg-[#00E5FF]/20 border-[#00E5FF]/50 text-[#00E5FF]"
+                                : "bg-white/5 border-white/10 text-gray-400 hover:text-white"
+                            }`}
+                          >
+                            <Bookmark className="w-3 h-3" />
+                            <span>{saved ? "Saved" : "Save"}</span>
+                          </button>
+                        );
+                      })()}
                       {entry.extraMeta && (
                         <span className="text-[10px] font-mono text-gray-500 hidden sm:inline">
                           {entry.extraMeta}

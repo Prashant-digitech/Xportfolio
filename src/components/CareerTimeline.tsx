@@ -13,7 +13,7 @@ interface Milestone {
   period: string;
   title: string;
   organization: string;
-  roleType: "product" | "teaching" | "academic";
+  roleType: "employment" | "teaching" | "education" | "certifications" | "projects";
   badge: string;
   badgeColor: string;
   summary: string;
@@ -30,79 +30,79 @@ const MILESTONES: Milestone[] = [
     id: "lead-product-designer",
     period: "2025 – Present",
     title: "Lead Product Designer & Systems Architect",
-    organization: "Independent Practice & Enterprise AI Platforms",
-    roleType: "product",
-    badge: "CURRENT FLAGSHIP ERA",
+    organization: "Independent Practice & Product Flagships",
+    roleType: "projects",
+    badge: "PRODUCT SYSTEMS & CASE STUDIES",
     badgeColor: "border-[#00E5FF]/40 text-[#00E5FF] bg-[#00E5FF]/10",
-    summary: "Spearheading end-to-end UX, design tokens, and production frontend architectures for complex AI, FinTech, and cybersecurity platforms.",
+    summary: "Architecting multi-device UX architectures, tokenized design systems, and frontend implementations across AI, FinTech, and knowledge systems.",
     details: {
       responsibilities: [
-        "Architecting comprehensive design systems with tokenized typography, spacing, and multi-device elevation.",
-        "Executing quantitative UX heuristics, SUS usability benchmarks (target 91.4), and WCAG 2.1 AA accessibility audits.",
-        "Collaborating directly with engineering teams on Next.js/React component implementation and sub-100ms micro-interactions."
+        "Architecting design systems with tokenized typography, spacing, and multi-device elevation.",
+        "Documenting UX heuristics, SUS usability reviews, and WCAG 2.2 AA accessibility audits.",
+        "Building responsive Next.js/TypeScript implementations matching Figma component rules."
       ],
       skillsUsed: ["Figma Design Tokens", "UX Heuristics", "Design Systems", "Next.js", "TypeScript", "Tailwind CSS"],
-      deliverables: ["DeepAstro AI Life Platform (16-Board Master Deck)", "TradeX Pro 10-Screen Terminal", "FutureMind Career OS", "SecureX SOC Dashboard"]
+      deliverables: ["DeepAstro AI Life Platform (16-Board Deck)", "TradeX Pro Case Study", "FutureMind Career OS", "PresentX & CosmosX"]
     },
-    highlight: "18 Synthesized domain insights, 16-board master case studies, and enterprise-grade design token systems."
+    highlight: "12 documented UI/UX studies with multi-board process documentation and tokenized systems."
   },
   {
     id: "senior-ux-consultant",
     period: "2023 – 2025",
-    title: "Senior Visual & UI/UX Consultant",
+    title: "Visual & UI/UX Consultant (Freelance / Client Delivery)",
     organization: "Commercial Clients & Strategic Brands",
-    roleType: "product",
-    badge: "ENTERPRISE DELIVERY",
+    roleType: "employment",
+    badge: "FREELANCE & CLIENT DELIVERY",
     badgeColor: "border-gold/40 text-gold bg-gold/10",
     summary: "Designed and delivered production client software, retail checkout ecosystems, corporate pitch decks, and brand marketing collateral.",
     details: {
       responsibilities: [
-        "Designed the full-scale Veronixx Retail POS Platform featuring offline SQLite caching and sub-450ms checkout workflows.",
-        "Authored 26-page executive pitch decks and presentation design systems for corporate stakeholders.",
-        "Produced theatrical movie posters, packaging mockups, and cross-channel marketing suites."
+        "Designed and built the Veronixx storefront web experience and offline SQLite ESC/POS checkout console.",
+        "Authored 26-page executive portfolio & pitch presentations and commercial visual systems.",
+        "Produced theatrical movie posters, photo retouching, and cross-channel campaign collateral."
       ],
       skillsUsed: ["Offline-first UX", "POS Ergonomics", "Presentation Design", "Photoshop", "Illustrator", "Premiere Pro"],
-      deliverables: ["Veronixx Retail POS Platform Walkthrough", "Executive Master Deck (26 Slides)", "68-Deliverable Production Archive"]
+      deliverables: ["VS Veronixx Storefront & POS", "26-Slide Executive Deck", "112-Artwork Creative Archives"]
     },
-    highlight: "Delivered live production software and comprehensive 26-page master pitch decks."
+    highlight: "Delivered live client commerce and complete visual collateral packages."
   },
   {
     id: "ducat-mentor",
     period: "2022 – 2024",
-    title: "Design Mentor & Lead Instructor",
-    organization: "Ducat IT Institute (Vikaspuri) & Arena Animation",
+    title: "IT Consultant & Design Mentor",
+    organization: "Ducat Pvt. Ltd. (Vikaspuri, Delhi)",
     roleType: "teaching",
-    badge: "500+ STUDENTS TRAINED",
+    badge: "TEACHING · 500+ MENTORED",
     badgeColor: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
-    summary: "Led rigorous design cohorts teaching UI/UX heuristics, Figma auto-layout, Adobe Creative Cloud, and production web design.",
+    summary: "Instructed design and digital infrastructure cohorts on UI/UX workflows, Figma auto-layout, Adobe Creative Cloud, and portfolio execution.",
     details: {
       responsibilities: [
-        "Mentored over 500 students in practical UX research methods, wireframing, color theory, and typography hierarchies.",
-        "Conducted 1-on-1 portfolio reviews, critique sessions, and design system workshops.",
-        "Bridged student understanding from visual execution to industry-standard product thinking."
+        "Mentored 500+ design students across practical hands-on UX research, wireframing, color theory, and typography.",
+        "Conducted structured portfolio reviews, visual critiques, and responsive design system labs.",
+        "Guided learners transitioning from graphic design tools into product thinking and web execution."
       ],
       skillsUsed: ["Design Pedagogy", "Figma Auto-Layout", "Adobe CC", "UX Heuristics", "Portfolio Critique"],
-      deliverables: ["500+ Graduated Design Alumni", "Curated UI/UX Curriculum Modules", "Industry Masterclasses"]
+      deliverables: ["500+ Mentored Design Learners", "Structured Cohort Curriculum", "Hands-On Labs"]
     },
-    highlight: "500+ design students instructed across hands-on cohorts in Delhi NCR."
+    highlight: "Verified employment & teaching milestone (IT Consultant, Ducat Pvt. Ltd., Delhi)."
   },
   {
     id: "arena-web-cert",
     period: "2021 – 2022",
     title: "Professional Certification in Web Design & Digital Media",
     organization: "Arena Animation Institute",
-    roleType: "academic",
-    badge: "PROFESSIONAL CREDENTIAL",
+    roleType: "certifications",
+    badge: "TECHNICAL CERTIFICATION",
     badgeColor: "border-purple-500/40 text-purple-400 bg-purple-500/10",
-    summary: "Intensive training in modern responsive web architecture, motion design, digital matte painting, and post-production video editing.",
+    summary: "Intensive training in responsive web architecture, motion design, digital matte painting, and post-production video editing.",
     details: {
       responsibilities: [
-        "Mastered multi-layer photographic compositing, lighting match, and cinematic color science.",
-        "Developed responsive web templates using semantic HTML, CSS, JavaScript, and Bootstrap.",
-        "Completed production showreels and graphic identity packs."
+        "Trained in multi-layer photographic compositing, lighting match, and cinematic color workflows.",
+        "Built responsive layouts with semantic HTML, CSS, JavaScript, and Bootstrap.",
+        "Produced showreels and brand graphic identity packs."
       ],
       skillsUsed: ["Photoshop", "Illustrator", "After Effects", "Premiere Pro", "HTML/CSS", "JavaScript"],
-      deliverables: ["21-Artwork Photoshop Portfolio Edition", "4K Video Showreels", "Brand Identity Guidelines"]
+      deliverables: ["Graphic Production Archive", "4K Video Showreels", "Brand Identity Guidelines"]
     }
   },
   {
@@ -110,17 +110,17 @@ const MILESTONES: Milestone[] = [
     period: "2018 – 2019",
     title: "CCNA Routing & Switching Certification",
     organization: "Cisco Networking Academy",
-    roleType: "academic",
-    badge: "SYSTEMS INFRASTRUCTURE",
+    roleType: "certifications",
+    badge: "SYSTEMS CERTIFICATION",
     badgeColor: "border-cyan-500/40 text-cyan-400 bg-cyan-500/10",
-    summary: "Formal education in enterprise networking architecture, routing protocols, telemetry, and systemic reliability.",
+    summary: "Technical training in enterprise networking architecture, routing protocols, telemetry, and systemic reliability.",
     details: {
       responsibilities: [
         "Configured switches, routers, VLAN segmentation, and IP routing tables.",
-        "Studied packet transmission latency, fault-tolerant networks, and data integrity protocols."
+        "Studied packet transmission latency, fault-tolerant topologies, and data integrity."
       ],
       skillsUsed: ["Networking Topologies", "Packet Telemetry", "Systems Engineering", "TCP/IP"],
-      deliverables: ["Cisco Routing & Switching Certified Credential"]
+      deliverables: ["Cisco CCNA Credential"]
     }
   },
   {
@@ -128,36 +128,35 @@ const MILESTONES: Milestone[] = [
     period: "2010 – 2012",
     title: "Master of Technology (MTech) in Production Management",
     organization: "Visvesvaraya Technological University (VTU) · Gogte Institute of Technology",
-    roleType: "academic",
-    badge: "SILVER MEDALIST · 2ND RANK",
+    roleType: "education",
+    badge: "UNIVERSITY EDUCATION · SILVER MEDALIST",
     badgeColor: "border-[#FFD700]/50 text-[#FFD700] bg-[#FFD700]/10",
-    summary: "Graduated as University Silver Medalist and 2nd Rank in Department. Specialized in human factors ergonomics, optimization modeling, and quality systems.",
+    summary: "Graduated as University Silver Medalist and 2nd Rank in Department. Studied ergonomics, quantitative systems, and quality management.",
     details: {
       responsibilities: [
-        "Conducted deep research into quantitative ergonomics, statistical process control, and human-machine interfaces.",
-        "Ranked 2nd in Department at Gogte Institute of Technology; Silver Medalist across the VTU university network.",
-        "Applied operations research algorithms to reduce cycle friction in manufacturing processes."
+        "Researched quantitative ergonomics, statistical process control, and human-machine systems.",
+        "Ranked 2nd in Department at Gogte Institute of Technology; University Silver Medalist (VTU)."
       ],
-      skillsUsed: ["Ergonomic Modeling", "Quantitative Analysis", "Optimization Algorithms", "Human Factors UX"],
-      deliverables: ["VTU Silver Medalist Diploma", "Academic Research Thesis in Systems Management"]
+      skillsUsed: ["Ergonomic Modeling", "Quantitative Analysis", "Optimization Methods", "Human Factors"],
+      deliverables: ["VTU MTech Degree & Silver Medal"]
     },
-    highlight: "University Silver Medalist & 2nd Rank in Department — foundational root of structural UX discipline."
+    highlight: "Academic degree (kept explicitly separate from commercial design employment)."
   },
   {
     id: "be-mechanical",
     period: "2003 – 2007",
     title: "Bachelor of Engineering (BE) in Mechanical Engineering",
     organization: "Visvesvaraya Technological University (VTU)",
-    roleType: "academic",
-    badge: "ENGINEERING FOUNDATION",
+    roleType: "education",
+    badge: "UNIVERSITY EDUCATION · ENGINEERING",
     badgeColor: "border-slate-400/40 text-slate-300 bg-slate-400/10",
-    summary: "Four-year engineering degree establishing structural mathematics, CAD drafting, analytical problem breakdown, and engineering discipline.",
+    summary: "Four-year undergraduate engineering degree building structural mathematics, CAD drafting, and analytical problem decomposition.",
     details: {
       responsibilities: [
-        "Extensive coursework in engineering mathematics, computer-aided drafting (CAD), and materials physics.",
-        "Built methodical mindset for dissecting ambiguous multi-variable problems into structured components."
+        "Coursework in engineering mathematics, computer-aided drafting (CAD), and systems design.",
+        "Built analytical rigor for decomposing multi-variable problems."
       ],
-      skillsUsed: ["CAD Systems", "Mathematical Analysis", "Structural Discipline", "Problem Decomposition"],
+      skillsUsed: ["CAD Systems", "Mathematical Analysis", "Structural Thinking"],
       deliverables: ["Bachelor of Engineering (BE) Degree"]
     }
   }
@@ -168,7 +167,7 @@ interface CareerTimelineProps {
 }
 
 export default function CareerTimeline({ profile }: CareerTimelineProps) {
-  const [filter, setFilter] = useState<"all" | "product" | "teaching" | "academic">("all");
+  const [filter, setFilter] = useState<"all" | "employment" | "teaching" | "projects" | "certifications" | "education">("all");
   const [expandedId, setExpandedId] = useState<string | null>("lead-product-designer");
 
   const filteredMilestones = filter === "all" 
@@ -181,6 +180,7 @@ export default function CareerTimeline({ profile }: CareerTimelineProps) {
 
   return (
     <section id="career-timeline" className="relative py-24 sm:py-32 bg-[#FAFAF7] dark:bg-[#07090E] text-[#111318] dark:text-white transition-colors duration-300 overflow-hidden">
+      <span id="timeline" className="sr-only" aria-hidden="true" />
       {/* Background ambient glow */}
       <div className="absolute top-[20%] left-[-10%] w-[350px] h-[350px] bg-gold/5 blur-[140px] rounded-full pointer-events-none" />
       <div className="absolute bottom-[20%] right-[-10%] w-[350px] h-[350px] bg-[#00E5FF]/5 blur-[140px] rounded-full pointer-events-none" />
@@ -200,17 +200,19 @@ export default function CareerTimeline({ profile }: CareerTimelineProps) {
             From university Silver Medalist engineering roots to mentoring 500+ designers and architecting enterprise AI life platforms.
           </p>
 
-          {/* Filter Pills */}
+          {/* Filter Pills Separating Employment, Teaching, Projects, Certs & Education */}
           <div className="flex flex-wrap justify-center gap-2 mt-8">
             {[
               { id: "all", label: "All Milestones (7)" },
-              { id: "product", label: "Product & UX (2023–Present)" },
-              { id: "teaching", label: "Pedagogy & Mentorship" },
-              { id: "academic", label: "Academic & Systems Roots" },
+              { id: "employment", label: "Employment & Consulting" },
+              { id: "teaching", label: "Teaching (500+)" },
+              { id: "projects", label: "Product & UX Works" },
+              { id: "certifications", label: "Technical Certs" },
+              { id: "education", label: "University Education" },
             ].map((f) => (
               <button
                 key={f.id}
-                onClick={() => setFilter(f.id as any)}
+                onClick={() => setFilter(f.id as "all" | "employment" | "teaching" | "projects" | "certifications" | "education")}
                 className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                   filter === f.id
                     ? "bg-[#003882] text-white dark:bg-[#00E5FF] dark:text-[#06070A] font-extrabold shadow-md scale-105"

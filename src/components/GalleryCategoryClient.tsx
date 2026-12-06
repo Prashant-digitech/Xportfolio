@@ -16,12 +16,14 @@ import {
   Filter,
   Wrench,
   Calendar,
+  Bookmark,
 } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { GalleryCategory, GalleryItem } from "@/data/gallery/types";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CinematicCategoryGalleryModal from "@/components/CinematicCategoryGalleryModal";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
+import { usePortfolio } from "@/components/PortfolioContext";
 import { trackEvent } from "@/utils/telemetry";
 
 interface GalleryCategoryClientProps {
@@ -29,6 +31,7 @@ interface GalleryCategoryClientProps {
 }
 
 export default function GalleryCategoryClient({ slug }: GalleryCategoryClientProps) {
+  const { isInShortlist, toggleShortlist } = usePortfolio();
   const searchParams = useSearchParams();
   const initialItemSlug = searchParams.get("item");
 
@@ -269,6 +272,20 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                 <span>All 68 Archive Works</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
+
+              <button
+                type="button"
+                onClick={() => toggleShortlist(`gal-${category.id}`)}
+                aria-pressed={isInShortlist(`gal-${category.id}`)}
+                className={`px-4 py-3 rounded-xl border text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer ${
+                  isInShortlist(`gal-${category.id}`)
+                    ? "bg-[#00E5FF] text-[#06070A] border-[#00E5FF]"
+                    : "border-gray-200 dark:border-[#2A3441] bg-gray-50 dark:bg-[#131824] hover:border-[#00E5FF] text-gray-800 dark:text-gray-200"
+                }`}
+              >
+                <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isInShortlist(`gal-${category.id}`) ? "Saved to Shortlist" : "Save Room"}</span>
+              </button>
             </div>
           </div>
 

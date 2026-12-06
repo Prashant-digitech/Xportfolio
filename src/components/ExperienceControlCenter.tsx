@@ -27,6 +27,9 @@ export interface ExperiencePreferences {
   sound: boolean;
   visualFx: "full" | "optimized";
   accent: "gold" | "blue" | "violet";
+  readingDensity?: "comfortable" | "compact";
+  textScale?: "default" | "large";
+  contrast?: "standard" | "high";
 }
 
 interface ExperienceControlCenterProps {
@@ -174,7 +177,10 @@ export default function ExperienceControlCenter({
       cursor: true,
       sound: false,
       visualFx: "full",
-      accent: "gold"
+      accent: "gold",
+      readingDensity: "comfortable",
+      textScale: "default",
+      contrast: "standard",
     };
     setLocalPrefs(defaults);
     onUpdatePreferences(defaults);
@@ -401,6 +407,75 @@ export default function ExperienceControlCenter({
                       </div>
                       <p className="text-[10px] text-gray-400 mt-1">Lower GPU shader cycles and minimal background particle load.</p>
                     </button>
+                  </div>
+                </div>
+
+                {/* Experience Personalizer: Reading Density, Text Size & Contrast */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-gray-400 font-bold block mb-1.5">
+                      Reading Density
+                    </span>
+                    <div className="flex gap-1.5">
+                      {(["comfortable", "compact"] as const).map((d) => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => updateField("readingDensity", d)}
+                          className={`flex-1 py-1.5 rounded-lg text-[10px] font-mono uppercase font-bold border cursor-pointer ${
+                            (localPrefs.readingDensity || "comfortable") === d
+                              ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                              : "bg-white/5 border-white/10 text-gray-300"
+                          }`}
+                        >
+                          {d}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-gray-400 font-bold block mb-1.5">
+                      Text Size
+                    </span>
+                    <div className="flex gap-1.5">
+                      {(["default", "large"] as const).map((ts) => (
+                        <button
+                          key={ts}
+                          type="button"
+                          onClick={() => updateField("textScale", ts)}
+                          className={`flex-1 py-1.5 rounded-lg text-[10px] font-mono uppercase font-bold border cursor-pointer ${
+                            (localPrefs.textScale || "default") === ts
+                              ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                              : "bg-white/5 border-white/10 text-gray-300"
+                          }`}
+                        >
+                          {ts}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-gray-400 font-bold block mb-1.5">
+                      Contrast Mode
+                    </span>
+                    <div className="flex gap-1.5">
+                      {(["standard", "high"] as const).map((ct) => (
+                        <button
+                          key={ct}
+                          type="button"
+                          onClick={() => updateField("contrast", ct)}
+                          className={`flex-1 py-1.5 rounded-lg text-[10px] font-mono uppercase font-bold border cursor-pointer ${
+                            (localPrefs.contrast || "standard") === ct
+                              ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                              : "bg-white/5 border-white/10 text-gray-300"
+                          }`}
+                        >
+                          {ct}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

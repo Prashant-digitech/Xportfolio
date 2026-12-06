@@ -14,11 +14,21 @@ import {
   Compass,
   CheckCircle2,
   GraduationCap,
+  Bookmark,
 } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { uxProjectsList } from "@/data/uxProjects";
 import SmartProjectFinder from "@/components/SmartProjectFinder";
+import { usePortfolio } from "@/components/PortfolioContext";
 import { trackEvent } from "@/utils/telemetry";
+
+const PORTAL_SIGNATURES: Record<string, string> = {
+  deepastro: "hover:border-violet-400/70 dark:hover:border-violet-400 hover:shadow-[0_14px_40px_-10px_rgba(139,92,246,0.28)]",
+  tradex: "hover:border-amber-500/70 dark:hover:border-amber-400 hover:shadow-[0_14px_40px_-10px_rgba(245,158,11,0.25)]",
+  futuremind: "hover:border-cyan-500 dark:hover:border-[#00E5FF] hover:shadow-[0_14px_40px_-10px_rgba(0,229,255,0.25)]",
+  cosmosx: "hover:border-indigo-400 dark:hover:border-indigo-400 hover:shadow-[0_14px_40px_-10px_rgba(99,102,241,0.28)]",
+  veronixx: "hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-[0_14px_40px_-10px_rgba(16,185,129,0.25)]",
+};
 
 const FEATURED_UX_FLAGSHIPS = [
   {
@@ -74,6 +84,7 @@ const FEATURED_UX_FLAGSHIPS = [
 ];
 
 export default function HomeDirectoryHub() {
+  const { isInShortlist, toggleShortlist } = usePortfolio();
   const getCat = (id: string) => CREATIVE_CATEGORIES.find((c) => c.id === id);
 
   // 12 Explicit Creative Disciplines Directory (Section 5.C)
@@ -198,6 +209,8 @@ export default function HomeDirectoryHub() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {FEATURED_UX_FLAGSHIPS.map((proj, idx) => {
               const isLead = idx === 0;
+              const saved = isInShortlist(`ux-${proj.id}`);
+              const portalClass = PORTAL_SIGNATURES[proj.id] || "hover:border-[#003882] dark:hover:border-[#00E5FF]";
               return (
                 <motion.div
                   key={proj.id}
@@ -205,12 +218,27 @@ export default function HomeDirectoryHub() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  className={isLead ? "md:col-span-2" : ""}
+                  className={`relative ${isLead ? "md:col-span-2" : ""}`}
                 >
+                  <button
+                    type="button"
+                    onClick={() => toggleShortlist(`ux-${proj.id}`)}
+                    aria-pressed={saved}
+                    aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
+                    className={`absolute top-3 left-28 z-20 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
+                      saved
+                        ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                        : "bg-black/75 text-gray-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
+                    }`}
+                  >
+                    <Bookmark className="w-3 h-3" aria-hidden="true" />
+                    <span>{saved ? "Saved" : "Save"}</span>
+                  </button>
+
                   <Link
                     href={`/ux?project=${proj.id}`}
                     onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
-                    className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-md hover:shadow-xl transition-all duration-300 ${
+                    className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-md transition-all duration-300 ${portalClass} ${
                       isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
                     }`}
                   >

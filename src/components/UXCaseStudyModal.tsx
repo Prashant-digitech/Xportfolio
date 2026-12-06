@@ -12,6 +12,9 @@ import {
 } from "lucide-react";
 import { UXProject } from "@/data/uxProjects";
 import InAppCaseStudyViewer from "@/components/InAppCaseStudyViewer";
+import LivingCaseStudy from "@/components/LivingCaseStudy";
+import { usePortfolio } from "@/components/PortfolioContext";
+import { Bookmark } from "lucide-react";
 
 interface UXCaseStudyModalProps {
   project: UXProject | null;
@@ -20,7 +23,7 @@ interface UXCaseStudyModalProps {
   onNextProject?: () => void;
   prevProjectTitle?: string;
   nextProjectTitle?: string;
-  initialTab?: "overview" | "deck" | "htmlDeck" | "walkthrough" | "research" | "architecture" | "flows" | "system" | "gallery" | "decisions" | "impact";
+  initialTab?: "overview" | "deck" | "htmlDeck" | "walkthrough" | "research" | "architecture" | "flows" | "system" | "gallery" | "decisions" | "impact" | "living";
 }
 
 export default function UXCaseStudyModal({ 
@@ -32,6 +35,7 @@ export default function UXCaseStudyModal({
   nextProjectTitle,
   initialTab = "overview" 
 }: UXCaseStudyModalProps) {
+  const { isInShortlist, toggleShortlist } = usePortfolio();
   const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const [activeSlideIdx, setActiveSlideIdx] = useState<number>(0);
@@ -229,6 +233,7 @@ export default function UXCaseStudyModal({
     { id: "gallery", label: "Final Screens", icon: <Layers className="w-4 h-4" />, badge: `${gallery.length}` },
     ...(hasDecisions ? [{ id: "decisions", label: "Design Decisions", icon: <Lightbulb className="w-4 h-4" /> }] : []),
     { id: "impact", label: "Impact & Reflection", icon: <BarChart3 className="w-4 h-4" /> },
+    { id: "living", label: "Ask Project (Q&A)", icon: <Sparkles className="w-4 h-4 text-[#00E5FF]" /> },
   ];
 
   return (
@@ -274,6 +279,19 @@ export default function UXCaseStudyModal({
           </div>
 
           <div className="flex items-center space-x-2 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleShortlist(`ux-${project.id}`)}
+              aria-pressed={isInShortlist(`ux-${project.id}`)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase border transition-all cursor-pointer ${
+                isInShortlist(`ux-${project.id}`)
+                  ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                  : "bg-white/5 text-gray-300 border-white/15 hover:border-[#00E5FF]"
+              }`}
+            >
+              <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">{isInShortlist(`ux-${project.id}`) ? "Shortlisted" : "Shortlist"}</span>
+            </button>
             {project.htmlCaseStudyUrl && (
               <button
                 onClick={() => setInAppReaderOpen(true)}
@@ -1682,6 +1700,12 @@ export default function UXCaseStudyModal({
                 ))}
               </div>
             </motion.div>
+          )}
+
+          {activeTab === "living" && (
+            <div className="py-2">
+              <LivingCaseStudy project={project} />
+            </div>
           )}
 
         </div>

@@ -1,9 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { soundManager } from "@/utils/audioSystem";
 import type { VisitorJourneyId } from "@/components/VisitorJourneyNavigator";
 import type { ExperiencePreferences } from "@/components/ExperienceControlCenter";
+import {
+  type ExperienceLensId,
+  resolveShortlistProjects,
+} from "@/utils/universeCatalog";
 
 export interface ProfileData {
   name: string;
@@ -48,12 +52,25 @@ interface PortfolioContextValue {
   setControlCenterOpen: React.Dispatch<React.SetStateAction<boolean>>;
   visitorJourney: VisitorJourneyId;
   selectJourney: (j: VisitorJourneyId) => void;
+  experienceLens: ExperienceLensId;
+  setExperienceLens: (lens: ExperienceLensId) => void;
+  shortlistIds: string[];
+  shortlistDrawerOpen: boolean;
+  setShortlistDrawerOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  addToShortlist: (projectId: string) => void;
+  removeFromShortlist: (projectId: string) => void;
+  toggleShortlist: (projectId: string) => void;
+  clearShortlist: () => void;
+  isInShortlist: (projectId: string) => boolean;
   soundEnabled: boolean;
   toggleSound: () => void;
   preferences: ExperiencePreferences;
   updatePreferences: (next: ExperiencePreferences) => void;
   mounted: boolean;
 }
+
+const SHORTLIST_STORAGE_KEY = "xportfolio_session_shortlist_v1";
+const SHORTLIST_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7-day privacy expiry
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
@@ -64,6 +81,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [controlCenterOpen, setControlCenterOpen] = useState<boolean>(false);
   const [visitorJourney, setVisitorJourney] = useState<VisitorJourneyId>("all");
+  const [experienceLens, setExperienceLensState] = useState<ExperienceLensId>("complete");
+  const [shortlistIds, setShortlistIds] = useState<string[]>([]);
+  const [shortlistDrawerOpen, setShortlistDrawerOpen] = useState<boolean>(false);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
   const [preferences, setPreferences] = useState<ExperiencePreferences>({
     motion: "full",
@@ -71,8 +91,18 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     sound: false,
     visualFx: "full",
     accent: "gold",
+    readingDensity: "comfortable",
+    textScale: "default",
+    contrast: "standard",
   });
   const [mounted, setMounted] = useState<boolean>(false);
+
+  const applyPersonalizerDom = (prefs: ExperiencePreferences) => {
+    document.documentElement.setAttribute("data-motion", prefs.motion);
+    document.documentElement.setAttribute("data-density", prefs.readingDensity || "comfortable");
+    document.documentElement.setAttribute("data-text-scale", prefs.textScale || "default");
+    document.documentElement.setAttribute("data-contrast", prefs.contrast || "standard");
+  };
 
   useEffect(() => {
     setMounted(true);
@@ -90,33 +120,67 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
 
     const savedMode = localStorage.getItem("recruiterMode");
-    if (savedMode) {
-      setRecruiterMode(savedMode === "true");
-    }
+    if (savedMode) setRecruiterMode(savedMode === "true");
 
     const savedJourney = localStorage.getItem("visitor_journey") as VisitorJourneyId;
     if (savedJourney && ["recruiter", "client", "director", "student"].includes(savedJourney)) {
       setVisitorJourney(savedJourney);
     }
 
+    const savedLens = localStorage.getItem("xportfolio_lens") as ExperienceLensId;
+    if (savedLens && ["complete", "recruiter", "ux", "director", "client", "technical"].includes(savedLens)) {
+      setExperienceLensState(savedLens);
+    }
+
+    // Load session shortlist with URL share parameter validation & expiry check
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlShortlist = urlParams.get("shortlist");
+      if (urlShortlist) {
+        const validProjects = resolveShortlistProjects(urlShortlist.split(",").map((s) => s.trim()));
+        if (validProjects.length) {
+          setShortlistIds(validProjects.map((p) => p.id));
+        }
+      } else {
+        const rawShortlist = localStorage.getItem(SHORTLIST_STORAGE_KEY);
+        if (rawShortlist) {
+          const parsed = JSON.parse(rawShortlist) as { ids?: string[]; expiresAt?: number };
+          if (parsed.expiresAt && parsed.expiresAt > Date.now() && Array.isArray(parsed.ids)) {
+            const validProjects = resolveShortlistProjects(parsed.ids);
+            setShortlistIds(validProjects.map((p) => p.id));
+          } else {
+            localStorage.removeItem(SHORTLIST_STORAGE_KEY);
+          }
+        }
+      }
+    } catch {
+      // Ignore corrupt shortlist storage
+    }
+
     const isAudioOn = soundManager.getEnabled();
     setSoundEnabled(isAudioOn);
 
-    const savedMotion = localStorage.getItem("motion_mode") as "full" | "reduced" | "minimal";
-    const savedVisual = localStorage.getItem("visual_fx") as "full" | "optimized";
+    const osReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const savedMotion = localStorage.getItem("motion_mode") as "full" | "reduced" | "minimal" | null;
+    const savedVisual = localStorage.getItem("visual_fx") as "full" | "optimized" | null;
     const savedCursor = localStorage.getItem("cursor_fx");
+    const savedDensity = localStorage.getItem("reading_density") as "comfortable" | "compact" | null;
+    const savedTextScale = localStorage.getItem("text_scale") as "default" | "large" | null;
+    const savedContrast = localStorage.getItem("contrast_mode") as "standard" | "high" | null;
 
-    setPreferences({
-      motion: savedMotion || "full",
+    const resolvedPrefs: ExperiencePreferences = {
+      motion: savedMotion || (osReducedMotion ? "reduced" : "full"),
       visualFx: savedVisual || "full",
       cursor: savedCursor !== null ? savedCursor === "true" : true,
       sound: isAudioOn,
       accent: activeAccent,
-    });
+      readingDensity: savedDensity || "comfortable",
+      textScale: savedTextScale || "default",
+      contrast: savedContrast || "standard",
+    };
 
-    if (savedMotion) {
-      document.documentElement.setAttribute("data-motion", savedMotion);
-    }
+    setPreferences(resolvedPrefs);
+    applyPersonalizerDom(resolvedPrefs);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -146,6 +210,54 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
   }, [profile.accent, mounted]);
 
+  const persistShortlist = (ids: string[]) => {
+    try {
+      localStorage.setItem(
+        SHORTLIST_STORAGE_KEY,
+        JSON.stringify({ ids, expiresAt: Date.now() + SHORTLIST_TTL_MS })
+      );
+    } catch {
+      // Ignore quota errors
+    }
+  };
+
+  const addToShortlist = useCallback((projectId: string) => {
+    setShortlistIds((prev) => {
+      if (prev.includes(projectId)) return prev;
+      const valid = resolveShortlistProjects([...prev, projectId]).map((p) => p.id);
+      persistShortlist(valid);
+      return valid;
+    });
+  }, []);
+
+  const removeFromShortlist = useCallback((projectId: string) => {
+    setShortlistIds((prev) => {
+      const next = prev.filter((id) => id !== projectId);
+      persistShortlist(next);
+      return next;
+    });
+  }, []);
+
+  const toggleShortlist = useCallback((projectId: string) => {
+    setShortlistIds((prev) => {
+      const exists = prev.includes(projectId);
+      const nextRaw = exists ? prev.filter((id) => id !== projectId) : [...prev, projectId];
+      const next = resolveShortlistProjects(nextRaw).map((p) => p.id);
+      persistShortlist(next);
+      return next;
+    });
+  }, []);
+
+  const clearShortlist = useCallback(() => {
+    setShortlistIds([]);
+    if (typeof window !== "undefined") localStorage.removeItem(SHORTLIST_STORAGE_KEY);
+  }, []);
+
+  const isInShortlist = useCallback(
+    (projectId: string) => shortlistIds.includes(projectId),
+    [shortlistIds]
+  );
+
   const updateProfile = (newProfile: ProfileData) => {
     setProfile(newProfile);
     localStorage.setItem("profile", JSON.stringify(newProfile));
@@ -162,7 +274,10 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("motion_mode", newPrefs.motion);
     localStorage.setItem("visual_fx", newPrefs.visualFx);
     localStorage.setItem("cursor_fx", String(newPrefs.cursor));
-    document.documentElement.setAttribute("data-motion", newPrefs.motion);
+    localStorage.setItem("reading_density", newPrefs.readingDensity || "comfortable");
+    localStorage.setItem("text_scale", newPrefs.textScale || "default");
+    localStorage.setItem("contrast_mode", newPrefs.contrast || "standard");
+    applyPersonalizerDom(newPrefs);
     if (newPrefs.accent !== profile.accent) {
       updateProfile({ ...profile, accent: newPrefs.accent });
     }
@@ -181,6 +296,13 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const setExperienceLens = (lens: ExperienceLensId) => {
+    setExperienceLensState(lens);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("xportfolio_lens", lens);
+    }
+  };
+
   return (
     <PortfolioContext.Provider
       value={{
@@ -196,6 +318,16 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         setControlCenterOpen,
         visitorJourney,
         selectJourney,
+        experienceLens,
+        setExperienceLens,
+        shortlistIds,
+        shortlistDrawerOpen,
+        setShortlistDrawerOpen,
+        addToShortlist,
+        removeFromShortlist,
+        toggleShortlist,
+        clearShortlist,
+        isInShortlist,
         soundEnabled,
         toggleSound,
         preferences,

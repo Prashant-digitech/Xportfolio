@@ -80,9 +80,16 @@ export default function BackgroundParticles({ accent }: BackgroundParticlesProps
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    // Particle grid dimensions
-    const countX = 55;
-    const countZ = 55;
+    // Respect prefers-reduced-motion cleanly
+    const prefersReduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.getAttribute("data-motion") === "reduced" ||
+      document.documentElement.getAttribute("data-motion") === "minimal";
+
+    // Lightweight grid respects mobile GPU budgets
+    const isNarrow = width < 768;
+    const countX = isNarrow ? 26 : 36;
+    const countZ = isNarrow ? 26 : 36;
     const particleCount = countX * countZ;
 
     const positions = new Float32Array(particleCount * 3);
@@ -177,8 +184,25 @@ export default function BackgroundParticles({ accent }: BackgroundParticlesProps
     let animationFrameId: number;
     let time = 0;
 
+    if (prefersReduced) {
+      renderer.render(scene, camera);
+      return () => {
+        window.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("resize", handleResize);
+        geometry.dispose();
+        material.dispose();
+        particleTexture.dispose();
+        renderer.dispose();
+      };
+    }
+
     const animate = () => {
-      time += 0.009;
+      // Pause animation when tab hidden or user scrolled well past the hero ambient canvas
+      if (document.hidden || window.scrollY > window.innerHeight * 1.4) {
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
+      time += 0.008;
 
       const posAttr = geometry.getAttribute("position");
       const posArr = posAttr.array as Float32Array;
