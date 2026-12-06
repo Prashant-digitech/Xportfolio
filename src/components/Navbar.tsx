@@ -230,7 +230,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           scrolled ? "py-2.5" : "py-4"
         }`}
       >
-        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative">
+        <div className="max-w-[1840px] w-full mx-auto px-3 sm:px-5 lg:px-6 flex items-center justify-between gap-2 relative">
           {/* Left: Brand Logo & Title */}
           <Link
             href="/"
@@ -247,7 +247,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               PS
             </div>
             {/* Brand name */}
-            <div className="flex flex-col select-none text-[#111318] dark:text-white">
+            <div className="flex md:hidden xl:flex flex-col select-none text-[#111318] dark:text-white">
               <span className="font-extrabold text-sm tracking-[0.2em] group-hover:text-gold transition-colors duration-300">
                 {profile.name.split(" ")[0] || "PRASHANT"}
               </span>
@@ -258,7 +258,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           </Link>
 
           {/* Center: Desktop Navigation Pills (Multi-Page Routes) */}
-          <div className="hidden lg:flex items-center space-x-1.5 shrink-0">
+          <div className="hidden lg:flex items-center space-x-1 2xl:space-x-1.5 shrink-0">
             {[
               { label: "WORK", route: "/ux", extended: false },
               { label: "POSTERS", route: "/gallery/posters", extended: true },
@@ -267,6 +267,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               { label: "BRANDING", route: "/gallery/branding", extended: true },
               { label: "GALLERY", route: "/gallery", extended: false },
               { label: "MOTION", route: "/motion", extended: false },
+              { label: "MY JOURNEY", route: "/journey", extended: false },
               { label: "ABOUT", route: "/about", extended: false },
               { label: "RESUME", route: "/resume.pdf", external: true, extended: false },
               { label: "CONTACT", route: "/contact", extended: false },
@@ -280,7 +281,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent("resume_download", "Navbar Resume PDF", "/resume.pdf")}
-                    className="h-[38px] px-3.5 rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-[#003882]/40 dark:hover:border-[#00E5FF]/40 text-xs font-bold uppercase tracking-wider flex items-center transition-all duration-200 font-sans"
+                    className="h-[36px] px-2 xl:px-2.5 rounded-full border border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-[#003882]/40 dark:hover:border-[#00E5FF]/40 text-[10.5px] xl:text-[11px] font-bold uppercase tracking-normal xl:tracking-wider flex items-center whitespace-nowrap transition-all duration-200 font-sans"
                   >
                     {item.label}
                   </a>
@@ -293,7 +294,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                       trackEvent("nav_click", `Navbar: ${item.label}`, item.route);
                       navigateTo(item.route);
                     }}
-                    className={`h-[38px] px-3.5 rounded-full border text-xs uppercase tracking-wider flex items-center transition-all duration-200 cursor-pointer font-sans ${
+                    className={`h-[36px] px-2 xl:px-2.5 rounded-full border text-[10.5px] xl:text-[11px] uppercase tracking-normal xl:tracking-wider flex items-center whitespace-nowrap transition-all duration-200 cursor-pointer font-sans ${
                       isActive
                         ? "border-[#003882] dark:border-[#00E5FF] bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] font-extrabold shadow-[0_0_12px_rgba(0,229,255,0.2)]"
                         : "border-gray-200 dark:border-[#2A3441] text-[#0A0F1D] dark:text-[#E2E8F0] hover:text-[#003882] dark:hover:text-[#00E5FF] hover:border-gray-300 dark:hover:border-gray-500 font-semibold"
@@ -307,17 +308,16 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
           </div>
 
           {/* Far Right: Theme, Accent, Utilities (Sections 09, 13, 14) */}
-          <div className="hidden md:flex items-center space-x-1.5 lg:space-x-2 relative shrink-0">
+          <div className="hidden md:flex items-center space-x-1 relative shrink-0">
             {/* 0. Command Palette ⌘K Trigger */}
             <button
               onClick={onOpenCommandPalette}
-              className="h-[38px] px-3 rounded-full border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] text-xs font-bold flex items-center space-x-1.5 transition-all shadow-sm cursor-pointer"
+              className="h-[36px] px-2.5 rounded-full border border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] hover:border-[#003882] dark:hover:border-[#00E5FF] hover:text-[#003882] dark:hover:text-[#00E5FF] text-xs font-bold flex items-center space-x-1 transition-all shadow-sm cursor-pointer"
               title="Global Search & Command Palette (⌘K / Ctrl+K)"
               aria-label="Search and Command Palette"
             >
               <Search className="w-3.5 h-3.5 text-[#003882] dark:text-[#00E5FF]" />
-              <span className="hidden xl:inline">SEARCH</span>
-              <kbd className="hidden sm:inline px-1 py-0.2 rounded bg-gray-100 dark:bg-white/10 text-[9px] font-mono text-gray-500 dark:text-gray-400">⌘K</kbd>
+              <kbd className="hidden xl:inline px-1 py-0.2 rounded bg-gray-100 dark:bg-white/10 text-[9px] font-mono text-gray-500 dark:text-gray-400">⌘K</kbd>
             </button>
             {/* 1. Theme Control Pill with Dropdown (Sections 14 & test 2) */}
             <div className="relative" ref={themeDropdownRef}>
@@ -457,7 +457,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
             {/* 3. Recruiter Mode Toggle */}
             <button
               onClick={() => onToggleRecruiterMode(!recruiterMode)}
-              className={`h-[38px] px-3.5 rounded-full border transition-all duration-200 cursor-pointer flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider ${
+              className={`h-[36px] px-2.5 2xl:px-3 rounded-full border transition-all duration-200 cursor-pointer flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider ${
                 recruiterMode
                   ? "bg-[#78350F] text-white dark:bg-[#F5C84B] dark:text-black border-[#78350F] dark:border-[#F5C84B] shadow-md"
                   : "bg-white dark:bg-[#1A1F2B] text-[#0A0F1D] dark:text-[#F8FAFC] border-gray-300 dark:border-[#2A3441] hover:bg-gray-50 dark:hover:bg-[#111827] hover:border-[#003882] dark:hover:border-[#00E5FF]"
@@ -467,7 +467,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
               aria-pressed={recruiterMode}
             >
               <Briefcase className="w-3.5 h-3.5 text-[#003882] dark:text-[#00E5FF]" />
-              <span className="hidden xl:inline">{recruiterMode ? "Exit Recruiter" : "Recruiter View"}</span>
+              <span className="hidden 2xl:inline">{recruiterMode ? "Exit Recruiter" : "Recruiter"}</span>
             </button>
 
             {/* Shortlist Counter Button (XPortfolio 4.0) */}
@@ -724,6 +724,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     { label: "All 13 Creative Galleries", route: "/gallery", icon: "🏛️", badge: "Directory" },
                     { label: "68-Work Graphic & Print Vault", route: "/photoshop", icon: "🖨️", badge: "Archive" },
                     { label: "Motion & Film Lab", route: "/motion", icon: "🎞️", badge: "4K Video" },
+                    { label: "My Journey", route: "/journey", icon: "🧭", badge: "6 Chapters" },
                     { label: "About, Timeline & Skills", route: "/about", icon: "⏳", badge: "Credentials" },
                     { label: "AI Lab, Websites & Decks", route: "/experiments", icon: "🧪", badge: "R&D" },
                     { label: "Get In Touch", route: "/contact", icon: "✉️", badge: "Inquire" },

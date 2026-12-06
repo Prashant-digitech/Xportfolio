@@ -72,6 +72,7 @@ export default function MotionLab() {
   const [showreelCinemaOpen, setShowreelCinemaOpen] = useState<boolean>(false);
   const [cinemaReelId, setCinemaReelId] = useState<string>("portfolio-showreel");
   const [slowMo, setSlowMo] = useState<boolean>(false);
+  const slowMoRef = useRef<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const { isInShortlist, toggleShortlist } = usePortfolio();
@@ -294,14 +295,14 @@ export default function MotionLab() {
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.load();
-      videoRef.current.playbackRate = slowMo ? 0.5 : 1;
+      videoRef.current.playbackRate = slowMoRef.current ? 0.5 : 1;
       setIsPlaying(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeProjectIdx]);
 
   /* ─── Apply 0.5x frame-inspection speed without resetting playback ── */
   useEffect(() => {
+    slowMoRef.current = slowMo;
     if (videoRef.current) {
       videoRef.current.playbackRate = slowMo ? 0.5 : 1;
     }

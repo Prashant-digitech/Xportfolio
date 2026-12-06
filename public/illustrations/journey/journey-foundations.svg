@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="jf-title jf-desc">
+  <title id="jf-title">Chapter 01 — Foundations: Curiosity to Capability</title>
+  <desc id="jf-desc">The recurring explorer studying at an editorial desk beside books and notebooks while golden sunrise light and distant mountains glow through a tall window.</desc>
+  <defs>
+    <linearGradient id="jf-room-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06070A" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="jf-window-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324" />
+      <stop offset="65%" stop-color="#172A4A" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.45" />
+    </linearGradient>
+    <radialGradient id="jf-sun-glow" cx="68%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#F5BA42" stop-opacity="0.55" />
+      <stop offset="48%" stop-color="#00E5FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="jf-desk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A1F2B" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="jf-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  <g id="jf-bg">
+    <rect width="1200" height="675" fill="url(#jf-room-bg)" />
+    <rect width="1200" height="675" fill="url(#jf-sun-glow)" />
+  </g>
+
+  <g id="jf-window">
+    <rect x="520" y="65" width="560" height="360" rx="18" fill="url(#jf-window-sky)" stroke="#2A3441" stroke-width="3" />
+    <!-- Sunrise disc -->
+    <circle cx="880" cy="305" r="56" fill="#F5BA42" opacity="0.72" filter="url(#jf-glow)" />
+    <!-- Distant mountains through window -->
+    <path d="M 522 365 L 640 285 L 760 335 L 910 245 L 1078 340 L 1078 423 L 522 423 Z" fill="#0F172A" />
+    <path d="M 522 385 L 685 330 L 820 375 L 975 315 L 1078 370 L 1078 423 L 522 423 Z" fill="#06070A" />
+    <!-- Window mullions -->
+    <line x1="800" y1="65" x2="800" y2="425" stroke="#2A3441" stroke-width="3" />
+    <line x1="520" y1="265" x2="1080" y2="265" stroke="#2A3441" stroke-width="2" stroke-opacity="0.7" />
+    <!-- Soft morning light rays -->
+    <polygon points="540,425 1060,425 940,560 400,560" fill="#F5BA42" opacity="0.05" />
+  </g>
+
+  <g id="jf-bookshelf">
+    <rect x="95" y="135" width="290" height="290" rx="14" fill="#0E1420" stroke="#2A3441" stroke-width="2" />
+    <line x1="115" y1="230" x2="365" y2="230" stroke="#2A3441" stroke-width="3" />
+    <line x1="115" y1="325" x2="365" y2="325" stroke="#2A3441" stroke-width="3" />
+    <!-- Books on shelves -->
+    <rect x="130" y="165" width="22" height="62" rx="3" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.4" />
+    <rect x="156" y="172" width="18" height="55" rx="3" fill="#1A2639" />
+    <rect x="178" y="158" width="24" height="69" rx="3" fill="#23324D" stroke="#3B82F6" stroke-opacity="0.5" />
+    <rect x="208" y="178" width="20" height="49" rx="3" fill="#111827" stroke="#D4AF37" stroke-opacity="0.45" />
+    <rect x="265" y="258" width="24" height="64" rx="3" fill="#1A2639" stroke="#00E5FF" stroke-opacity="0.35" />
+    <rect x="294" y="268" width="18" height="54" rx="3" fill="#223047" />
+    <rect x="316" y="254" width="26" height="68" rx="3" fill="#162133" />
+    <!-- Glowing geometric sphere artifact -->
+    <circle cx="170" cy="296" r="22" fill="#0B1324" stroke="#00E5FF" stroke-width="1.5" />
+    <ellipse cx="170" cy="296" rx="22" ry="8" fill="none" stroke="#00E5FF" stroke-opacity="0.5" />
+  </g>
+
+  <g id="jf-desk-and-explorer">
+    <!-- Desk surface -->
+    <rect x="210" y="455" width="790" height="26" rx="8" fill="url(#jf-desk-grad)" stroke="#2A3441" stroke-width="2" />
+    <rect x="255" y="481" width="24" height="145" fill="#0D131F" />
+    <rect x="920" y="481" width="24" height="145" fill="#0D131F" />
+    <!-- Warm architectural desk lamp -->
+    <path d="M 885 455 L 885 370 L 820 340" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" />
+    <path d="M 800 336 L 840 330 L 832 355 L 792 352 Z" fill="#1A1F2B" stroke="#00E5FF" stroke-width="1.5" />
+    <polygon points="798,354 832,356 870,455 750,455" fill="#00E5FF" opacity="0.11" />
+    <!-- Open notebook and stacked books on desk -->
+    <path d="M 605 446 L 675 438 L 745 446 L 745 455 L 605 455 Z" fill="#F8FAFC" opacity="0.9" />
+    <line x1="675" y1="438" x2="675" y2="455" stroke="#3B82F6" stroke-width="2" />
+    <rect x="445" y="434" width="90" height="20" rx="3" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.5" />
+    <rect x="455" y="418" width="78" height="16" rx="3" fill="#111827" stroke="#00E5FF" stroke-opacity="0.5" />
+
+    <!-- Recurring explorer seated at desk -->
+    <g transform="translate(530, 290)">
+      <rect x="-12" y="88" width="26" height="58" rx="6" fill="#111827" stroke="#3B82F6" stroke-width="1.5" />
+      <line x1="-2" y1="98" x2="-2" y2="132" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Chair -->
+      <rect x="-18" y="135" width="78" height="16" rx="6" fill="#0B111C" stroke="#2A3441" />
+      <rect x="8" y="151" width="12" height="110" fill="#0B111C" />
+      <!-- Explorer torso -->
+      <path d="M 10 56 C 12 46, 56 48, 66 64 L 78 135 L 14 135 Z" fill="#1A1F2B" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.5" />
+      <path d="M 30 52 L 46 66 L 56 54" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" />
+      <!-- Arm reaching to open notebook -->
+      <path d="M 52 76 L 106 138 L 94 148 L 42 92 Z" fill="#1A1F2B" stroke="#94A3B8" stroke-opacity="0.35" />
+      <!-- Head -->
+      <circle cx="48" cy="30" r="17" fill="#E2E8F0" />
+      <path d="M 31 28 C 32 13, 64 13, 66 28 C 58 22, 40 22, 31 28 Z" fill="#0B1220" />
+    </g>
+  </g>
+</svg>

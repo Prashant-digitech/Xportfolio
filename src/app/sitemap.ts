@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/gallery`, priority: 0.9, changeFrequency: "weekly" as const },
     { url: `${baseUrl}/photoshop`, priority: 0.9, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/motion`, priority: 0.85, changeFrequency: "monthly" as const },
+    { url: `${baseUrl}/journey`, priority: 0.9, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/about`, priority: 0.85, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/recruiter`, priority: 0.85, changeFrequency: "monthly" as const },
     { url: `${baseUrl}/experiments`, priority: 0.8, changeFrequency: "monthly" as const },

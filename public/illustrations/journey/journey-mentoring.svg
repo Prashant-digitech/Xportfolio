@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="jm-title jm-desc">
+  <title id="jm-title">Chapter 04 — Teaching &amp; Mentoring: 500+ Learners</title>
+  <desc id="jm-desc">A modern creative studio classroom where the recurring explorer guides attentive students in front of illuminated design screens and a shared presentation wall.</desc>
+  <defs>
+    <linearGradient id="jm-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06070A" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <radialGradient id="jm-board-glow" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#06070A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g id="jm-bg-layer">
+    <rect width="1200" height="675" fill="url(#jm-bg)" />
+    <rect width="1200" height="675" fill="url(#jm-board-glow)" />
+  </g>
+
+  <g id="jm-presentation-wall">
+    <!-- Large studio display board -->
+    <rect x="275" y="72" width="650" height="250" rx="16" fill="#0B111E" stroke="#00E5FF" stroke-opacity="0.65" stroke-width="2.5" />
+    <!-- Abstract wireframes & design principles on board -->
+    <rect x="310" y="106" width="170" height="106" rx="10" fill="#131D31" stroke="#3B82F6" stroke-opacity="0.6" />
+    <rect x="328" y="124" width="60" height="10" rx="3" fill="#00E5FF" />
+    <rect x="328" y="146" width="132" height="48" rx="6" fill="#0A101C" stroke="#2A3441" />
+    <!-- Grid & Bezier curve diagram -->
+    <rect x="515" y="106" width="185" height="106" rx="10" fill="#131D31" stroke="#00E5FF" stroke-opacity="0.45" />
+    <path d="M 535 190 C 565 120, 635 195, 680 126" fill="none" stroke="#F5BA42" stroke-width="3" />
+    <circle cx="535" cy="190" r="4" fill="#00E5FF" />
+    <circle cx="680" cy="126" r="4" fill="#F5BA42" />
+    <!-- Collaboration nodes -->
+    <rect x="735" y="106" width="155" height="182" rx="10" fill="#131D31" stroke="#2A3441" />
+    <circle cx="812" cy="162" r="24" fill="none" stroke="#00E5FF" stroke-width="3" />
+    <circle cx="812" cy="162" r="9" fill="#F5BA42" />
+    <rect x="758" y="210" width="108" height="8" rx="3" fill="#94A3B8" opacity="0.5" />
+    <rect x="758" y="228" width="84" height="8" rx="3" fill="#94A3B8" opacity="0.35" />
+  </g>
+
+  <g id="jm-students">
+    <!-- Left learner workstation -->
+    <rect x="115" y="470" width="290" height="20" rx="6" fill="#1A1F2B" stroke="#2A3441" />
+    <rect x="175" y="382" width="135" height="84" rx="8" fill="#0D1422" stroke="#3B82F6" stroke-width="2" />
+    <rect x="192" y="400" width="98" height="48" rx="4" fill="#162238" />
+    <!-- Student 1 silhouette -->
+    <circle cx="325" cy="405" r="14" fill="#CBD5E1" />
+    <path d="M 308 402 C 310 388, 340 388, 342 402 Z" fill="#0B1220" />
+    <path d="M 298 424 C 304 414, 346 414, 352 424 L 358 490 L 292 490 Z" fill="#182236" stroke="#3B82F6" stroke-opacity="0.4" />
+
+    <!-- Right learner workstation -->
+    <rect x="795" y="470" width="290" height="20" rx="6" fill="#1A1F2B" stroke="#2A3441" />
+    <rect x="890" y="382" width="135" height="84" rx="8" fill="#0D1422" stroke="#00E5FF" stroke-opacity="0.65" stroke-width="2" />
+    <rect x="907" y="400" width="98" height="48" rx="4" fill="#162238" />
+    <!-- Student 2 silhouette -->
+    <circle cx="845" cy="405" r="14" fill="#CBD5E1" />
+    <path d="M 828 402 C 830 388, 860 388, 862 402 Z" fill="#0B1220" />
+    <path d="M 818 424 C 824 414, 866 414, 872 424 L 878 490 L 812 490 Z" fill="#182236" stroke="#00E5FF" stroke-opacity="0.4" />
+  </g>
+
+  <g id="jm-explorer-mentor" transform="translate(536, 305)">
+    <ellipse cx="44" cy="235" rx="38" ry="8" fill="#06070A" opacity="0.7" />
+    <rect x="10" y="56" width="20" height="44" rx="5" fill="#111827" stroke="#3B82F6" stroke-width="1.5" />
+    <line x1="17" y1="66" x2="17" y2="90" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Legs -->
+    <path d="M 30 118 L 24 232 L 35 232 L 42 124 Z" fill="#111827" />
+    <path d="M 46 118 L 56 232 L 67 232 L 56 118 Z" fill="#182336" />
+    <!-- Coat -->
+    <path d="M 22 48 C 24 38, 58 38, 62 48 L 66 122 L 20 122 Z" fill="#1A1F2B" stroke="#00E5FF" stroke-opacity="0.7" stroke-width="1.6" />
+    <path d="M 32 45 L 44 56 L 56 45" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" />
+    <!-- Gesturing arm guiding toward board -->
+    <path d="M 56 56 L 98 22 L 106 32 L 62 72 Z" fill="#1A1F2B" stroke="#94A3B8" stroke-opacity="0.35" />
+    <circle cx="104" cy="24" r="5" fill="#F5BA42" />
+    <!-- Head -->
+    <circle cx="43" cy="24" r="15" fill="#E2E8F0" />
+    <path d="M 28 22 C 29 9, 57 9, 58 22 C 51 16, 35 16, 28 22 Z" fill="#0B1220" />
+  </g>
+</svg>
