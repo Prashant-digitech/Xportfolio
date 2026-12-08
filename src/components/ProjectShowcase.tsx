@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ProfileData } from "@/app/page";
 import { 
@@ -14,6 +15,9 @@ import { uxProjectsList, UXProject } from "@/data/uxProjects";
 import UXCaseStudyModal from "@/components/UXCaseStudyModal";
 import InAppCaseStudyViewer from "@/components/InAppCaseStudyViewer";
 import ShowreelModal from "@/components/ShowreelModal";
+import FlyInCard from "@/components/motion/FlyInCard";
+import StarLightningCard from "@/components/motion/StarLightningCard";
+import CinematicSwiper from "@/components/motion/CinematicSwiper";
 
 interface ShowcaseProject {
   title: string;
@@ -37,6 +41,7 @@ interface ProjectShowcaseProps {
 }
 
 export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
+  const router = useRouter();
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortOption, setSortOption] = useState<"curated" | "recent" | "complexity">("curated");
@@ -721,8 +726,184 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
     });
 
 
+  const getShowcaseMeta = (p: ShowcaseProject) => {
+    const isPortraitOrContain = p.img.includes("witch.png") || p.img.includes("page1.png");
+    const categoryLabel =
+      p.category === "graphics" ? "VISUAL & BRAND" :
+      p.category === "video" ? "MOTION & FILM" :
+      p.category === "ppt" ? "EXECUTIVE DECK" :
+      p.category === "mobile" ? "MOBILE APP" : "PRODUCT & UX";
+
+    const lowerTitle = p.title.toLowerCase();
+    const cinemaBadge =
+      lowerTitle.includes("witch") ? "4K TEASER" :
+      lowerTitle.includes("vfx") ? "4K VFX REEL" :
+      lowerTitle.includes("commercial") ? "COMMERCIAL REEL" :
+      lowerTitle.includes("graphics") ? "MOTION GRAPHICS" :
+      lowerTitle.includes("brand") ? "4K BRAND FILM" :
+      lowerTitle.includes("travel") ? "4K CINEMA" :
+      lowerTitle.includes("veronixx") ? "PRODUCTION APP" : "4K MASTER";
+
+    const videoCta =
+      lowerTitle.includes("witch") || lowerTitle.includes("trailer") ? "PLAY 4K TRAILER →" :
+      lowerTitle.includes("vfx") ? "PLAY VFX REEL →" :
+      lowerTitle.includes("commercial") ? "PLAY COMMERCIAL REEL →" :
+      lowerTitle.includes("graphics") ? "PLAY MOTION REEL →" :
+      lowerTitle.includes("brand") ? "PLAY BRAND FILM →" :
+      lowerTitle.includes("travel") ? "PLAY TRAVEL FILM →" :
+      lowerTitle.includes("veronixx") ? "WATCH APP WALKTHROUGH →" :
+      lowerTitle.includes("showreel") ? "PLAY MASTER SHOWREEL →" : "WATCH VIDEO →";
+
+    return { isPortraitOrContain, categoryLabel, cinemaBadge, videoCta };
+  };
+
+  const openShowcaseVideo = (p: ShowcaseProject) => {
+    const lowerTitle = p.title.toLowerCase();
+    if (lowerTitle.includes("witch") || lowerTitle.includes("trailer")) {
+      setSelectedShowreelId("witch-trailer");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("vfx")) {
+      setSelectedShowreelId("vfx-showreel");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("commercial") || (lowerTitle.includes("video") && lowerTitle.includes("showreel"))) {
+      setSelectedShowreelId("video-showreel");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("graphics")) {
+      setSelectedShowreelId("graphics-showreel");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("brand")) {
+      setSelectedShowreelId("brand-showreel");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("travel")) {
+      setSelectedShowreelId("travel-showreel");
+      setShowreelModalOpen(true);
+    } else if (lowerTitle.includes("portfolio")) {
+      setSelectedShowreelId("portfolio-showreel");
+      setShowreelModalOpen(true);
+    } else if (p.videoUrl) {
+      setSelectedVideoProject(p);
+    }
+  };
+
+  const handleOpenShowcaseProject = (p: ShowcaseProject) => {
+    if (p.category === "video") {
+      openShowcaseVideo(p);
+    } else if (p.uxProjectId) {
+      handleOpenCaseStudy(p.uxProjectId);
+    } else if (p.figmaUrl.startsWith("#")) {
+      const targetId = p.figmaUrl.replace("#", "");
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.history.pushState(null, "", p.figmaUrl);
+      }
+    } else if (p.figmaUrl.startsWith("/")) {
+      if (p.figmaUrl.endsWith(".html")) {
+        window.location.assign(p.figmaUrl);
+      } else {
+        router.push(p.figmaUrl);
+      }
+    }
+  };
+
+  const renderShowcaseSlideCard = (p: ShowcaseProject, isActive: boolean) => {
+    const { isPortraitOrContain, categoryLabel, cinemaBadge, videoCta } = getShowcaseMeta(p);
+    const ctaText =
+      p.category === "video"
+        ? videoCta
+        : p.uxProjectId
+          ? "VIEW CASE STUDY →"
+          : p.category === "graphics"
+            ? "VIEW GALLERY →"
+            : p.category === "ppt"
+              ? "EXPLORE DECK →"
+              : "EXPLORE PROJECT →";
+
+    return (
+      <StarLightningCard
+        accent="cyan"
+        activeFlash={isActive}
+        className="h-full rounded-2xl"
+      >
+        <article className="group relative h-full rounded-2xl overflow-hidden bg-white dark:bg-[#0D111A] border border-gray-200/90 dark:border-[#222A38] hover:border-[#003882]/70 dark:hover:border-[#00E5FF]/60 shadow-lg flex flex-col focus-within:ring-2 focus-within:ring-[#00E5FF]">
+          <div className="relative aspect-[16/10] w-full bg-[#070B14] overflow-hidden">
+            {isPortraitOrContain ? (
+              <>
+                <div
+                  className="absolute inset-0 bg-cover bg-center blur-md opacity-25 scale-110 pointer-events-none"
+                  style={{ backgroundImage: `url(${p.img})` }}
+                />
+                <Image
+                  src={p.img}
+                  alt={p.title}
+                  fill
+                  className="object-contain z-10 p-1.5 transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 85vw, 480px"
+                />
+              </>
+            ) : (
+              <Image
+                src={p.img}
+                alt={p.title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 768px) 85vw, 480px"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent z-10 pointer-events-none" />
+
+            <div className="absolute top-3 inset-x-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+              <span className="shrink-0 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
+                {p.num ? `${p.num} • ` : ""}{categoryLabel}
+              </span>
+              {p.statsBadge && (
+                <span className="min-w-0 truncate px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-semibold text-[#F5BA42] uppercase">
+                  {p.category === "video" ? cinemaBadge : p.statsBadge}
+                </span>
+              )}
+            </div>
+
+            {p.category === "video" && (
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+                <div className="w-12 h-12 rounded-full bg-black/65 border border-white/25 text-[#F5BA42] backdrop-blur-md flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.8)] group-hover:scale-110 group-hover:border-[#00E5FF] group-hover:text-[#00E5FF] transition-all duration-300">
+                  <Play className="w-5 h-5 fill-current ml-0.5" />
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+            <div>
+              <h4 className="font-bold text-lg text-[#111318] dark:text-white tracking-tight mb-1.5 group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors leading-snug line-clamp-1">
+                <button
+                  type="button"
+                  onClick={() => handleOpenShowcaseProject(p)}
+                  aria-label={`Open ${p.title}`}
+                  className="text-left after:absolute after:inset-0 after:z-10 cursor-pointer focus:outline-none"
+                >
+                  {p.title}
+                </button>
+              </h4>
+              <p className="text-xs text-[#4B5563] dark:text-[#94A3B8] leading-relaxed line-clamp-2">
+                {p.valueProposition || p.description}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
+              <span className="truncate pr-2 text-[#667085] dark:text-gray-400 font-normal">
+                {p.year || "2026"}
+              </span>
+              <span className="shrink-0">{ctaText}</span>
+            </div>
+          </div>
+        </article>
+      </StarLightningCard>
+    );
+  };
+
   return (
-    <section id="work" className="relative py-24 bg-[#FAFAF7] dark:bg-[#090A0E] text-[#111318] dark:text-white transition-colors duration-250">
+    <section id="work" className="relative py-24 bg-[#FAFAF7] dark:bg-[#090A0E] text-[#111318] dark:text-white transition-colors duration-250 overflow-x-clip">
       <div className="absolute top-[10%] left-[-10%] w-[350px] h-[350px] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
@@ -995,293 +1176,219 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
             </div>
           </div>
 
+          {/* Featured Case Studies 3D Coverflow Swiper */}
+          {filteredProjects.length > 0 && (
+            <div className="mb-12">
+              <div className="flex items-center justify-between gap-2 mb-4 px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#003882] dark:text-[#00E5FF]">
+                  Featured Case Studies • 3D Coverflow
+                </span>
+                <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400">
+                  Showing {Math.min(filteredProjects.length, 12)} of {filteredProjects.length}
+                </span>
+              </div>
+              <CinematicSwiper
+                key={`${activeFilter}-${sortOption}-${filteredProjects.length}-${filteredProjects[0]?.title ?? "empty"}`}
+                items={filteredProjects.slice(0, 12)}
+                keyExtractor={(p) => p.title}
+                variant="coverflow"
+                ariaLabel="UI/UX Case Studies 3D Carousel"
+                renderSlide={(p, _idx, isActive) => renderShowcaseSlideCard(p, isActive)}
+              />
+            </div>
+          )}
+
           {/* Filtered Grid Display (Master Prompt 13 Card System) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 overflow-visible py-4">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((p) => {
-                const isPortraitOrContain = p.img.includes("witch.png") || p.img.includes("page1.png");
-                const categoryLabel = 
-                  p.category === "graphics" ? "VISUAL & BRAND" :
-                  p.category === "video" ? "MOTION & FILM" :
-                  p.category === "ppt" ? "EXECUTIVE DECK" :
-                  p.category === "mobile" ? "MOBILE APP" : "PRODUCT & UX";
-                
-                const cinemaBadge = 
-                  p.title.toLowerCase().includes("witch") ? "4K TEASER" :
-                  p.title.toLowerCase().includes("vfx") ? "4K VFX REEL" :
-                  p.title.toLowerCase().includes("commercial") ? "COMMERCIAL REEL" :
-                  p.title.toLowerCase().includes("graphics") ? "MOTION GRAPHICS" :
-                  p.title.toLowerCase().includes("brand") ? "4K BRAND FILM" :
-                  p.title.toLowerCase().includes("travel") ? "4K CINEMA" :
-                  p.title.toLowerCase().includes("veronixx") ? "PRODUCTION APP" : "4K MASTER";
+            {filteredProjects.map((p, idx) => {
+              const { isPortraitOrContain, categoryLabel, cinemaBadge, videoCta } = getShowcaseMeta(p);
 
-                const videoCta = 
-                  p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer") ? "PLAY 4K TRAILER →" :
-                  p.title.toLowerCase().includes("vfx") ? "PLAY VFX REEL →" :
-                  p.title.toLowerCase().includes("commercial") ? "PLAY COMMERCIAL REEL →" :
-                  p.title.toLowerCase().includes("graphics") ? "PLAY MOTION REEL →" :
-                  p.title.toLowerCase().includes("brand") ? "PLAY BRAND FILM →" :
-                  p.title.toLowerCase().includes("travel") ? "PLAY TRAVEL FILM →" :
-                  p.title.toLowerCase().includes("veronixx") ? "WATCH APP WALKTHROUGH →" :
-                  p.title.toLowerCase().includes("showreel") ? "PLAY MASTER SHOWREEL →" : "WATCH VIDEO →";
+              return (
+                <FlyInCard key={p.title} index={idx} className="h-full">
+                  <StarLightningCard accent="cyan" className="h-full rounded-2xl">
+                    <div className="group relative h-full p-6 rounded-2xl transition-all duration-300 ease-out flex flex-col justify-between bg-white dark:bg-[#0D111A] border border-gray-200/90 dark:border-[#222A38] hover:border-[#003882]/70 dark:hover:border-[#00E5FF]/60 shadow-sm hover:shadow-xl dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_12px_36px_rgba(0,229,255,0.08)] overflow-hidden">
+                      {/* Top delicate gradient highlight on hover */}
+                      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#003882]/40 dark:via-[#00E5FF]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-                return (
-                  <motion.div
-                    key={p.title}
-                    layout
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3 }}
-                    className="group relative p-6 rounded-2xl transition-all duration-300 ease-out hover:scale-[1.015] hover:-translate-y-1.5 flex flex-col justify-between bg-white dark:bg-[#0D111A] border border-gray-200/90 dark:border-[#222A38] hover:border-[#003882]/70 dark:hover:border-[#00E5FF]/60 shadow-sm hover:shadow-xl dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_12px_36px_rgba(0,229,255,0.08)] overflow-hidden will-change-transform"
-                  >
-                    {/* Top delicate gradient highlight on hover */}
-                    <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#003882]/40 dark:via-[#00E5FF]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-                    <div>
-                      {/* Top Metadata Row: Number & Category & Badge */}
-                      <div className="flex items-center justify-between mb-3 text-[10px] font-mono">
-                        <div className="flex items-center space-x-2">
-                          {p.num && (
-                            <span className="w-6 h-6 rounded-md bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/30 dark:border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] font-black flex items-center justify-center">
-                              {p.num}
+                      <div>
+                        {/* Top Metadata Row: Number & Category & Badge */}
+                        <div className="flex items-center justify-between mb-3 text-[10px] font-mono">
+                          <div className="flex items-center space-x-2">
+                            {p.num && (
+                              <span className="w-6 h-6 rounded-md bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/30 dark:border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] font-black flex items-center justify-center">
+                                {p.num}
+                              </span>
+                            )}
+                            <span className="text-[#003882] dark:text-[#00E5FF] uppercase tracking-wider font-bold">
+                              {categoryLabel}
+                            </span>
+                          </div>
+                          {p.statsBadge && (
+                            <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[9px] font-mono text-[#667085] dark:text-[#CBD5E1] font-semibold whitespace-nowrap">
+                              {p.statsBadge}
                             </span>
                           )}
-                          <span className="text-[#003882] dark:text-[#00E5FF] uppercase tracking-wider font-bold">
-                            {categoryLabel}
-                          </span>
                         </div>
-                        {p.statsBadge && (
-                          <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[9px] font-mono text-[#667085] dark:text-[#CBD5E1] font-semibold whitespace-nowrap">
-                            {p.statsBadge}
-                          </span>
-                        )}
-                      </div>
 
-                      {/* Project Name */}
-                      <h4 className="font-bold text-lg text-[#111318] dark:text-white tracking-tight mb-2 group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors leading-snug line-clamp-1">
-                        {p.title}
-                      </h4>
+                        {/* Project Name */}
+                        <h4 className="font-bold text-lg text-[#111318] dark:text-white tracking-tight mb-2 group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors leading-snug line-clamp-1">
+                          {p.title}
+                        </h4>
 
-                      {/* One-Line Problem / Value */}
-                      <p className="text-xs text-[#4B5563] dark:text-[#94A3B8] leading-relaxed mb-4 line-clamp-2 min-h-[2.5rem]">
-                        {p.valueProposition || p.description}
-                      </p>
+                        {/* One-Line Problem / Value */}
+                        <p className="text-xs text-[#4B5563] dark:text-[#94A3B8] leading-relaxed mb-4 line-clamp-2 min-h-[2.5rem]">
+                          {p.valueProposition || p.description}
+                        </p>
 
-                      {/* Visual Image Box (16:10 preview ratio with smart containment) */}
-                      <div 
-                        onClick={() => {
-                          if (p.category === "video") {
-                            if (p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer")) {
-                              setSelectedShowreelId("witch-trailer");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("vfx")) {
-                              setSelectedShowreelId("vfx-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("commercial") || (p.title.toLowerCase().includes("video") && p.title.toLowerCase().includes("showreel"))) {
-                              setSelectedShowreelId("video-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("graphics")) {
-                              setSelectedShowreelId("graphics-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("brand")) {
-                              setSelectedShowreelId("brand-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("travel")) {
-                              setSelectedShowreelId("travel-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("portfolio")) {
-                              setSelectedShowreelId("portfolio-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.videoUrl) {
-                              setSelectedVideoProject(p);
-                            }
-                          } else if (p.uxProjectId) {
-                            handleOpenCaseStudy(p.uxProjectId);
-                          } else if (p.figmaUrl.startsWith("#")) {
-                            const targetId = p.figmaUrl.replace("#", "");
-                            const el = document.getElementById(targetId);
-                            if (el) {
-                              el.scrollIntoView({ behavior: "smooth" });
-                            } else {
-                              window.location.hash = p.figmaUrl;
-                            }
-                          } else if (p.figmaUrl.startsWith("/")) {
-                            window.location.href = p.figmaUrl;
-                          }
-                        }}
-                        className="w-full aspect-[16/10] rounded-xl bg-[#070B14] border border-gray-200/80 dark:border-white/10 flex items-center justify-center mb-4 relative overflow-hidden group cursor-pointer shadow-inner"
-                      >
-                        {isPortraitOrContain ? (
-                          <>
-                            <div 
-                              className="absolute inset-0 bg-cover bg-center blur-md opacity-25 scale-110 pointer-events-none" 
-                              style={{ backgroundImage: `url(${p.img})` }} 
-                            />
+                        {/* Visual Image Box (16:10 preview ratio with smart containment) */}
+                        <button
+                          type="button"
+                          onClick={() => handleOpenShowcaseProject(p)}
+                          aria-label={`Open ${p.title}`}
+                          className="w-full aspect-[16/10] rounded-xl bg-[#070B14] border border-gray-200/80 dark:border-white/10 flex items-center justify-center mb-4 relative z-30 overflow-hidden group cursor-pointer shadow-inner text-left"
+                        >
+                          {isPortraitOrContain ? (
+                            <>
+                              <div
+                                className="absolute inset-0 bg-cover bg-center blur-md opacity-25 scale-110 pointer-events-none"
+                                style={{ backgroundImage: `url(${p.img})` }}
+                              />
+                              <Image
+                                src={p.img}
+                                alt={p.title}
+                                fill
+                                className="object-contain z-10 p-1.5 transition-transform duration-500 group-hover:scale-105"
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                              />
+                            </>
+                          ) : (
                             <Image
                               src={p.img}
                               alt={p.title}
                               fill
-                              className="object-contain z-10 p-1.5 transition-transform duration-500 group-hover:scale-105"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
                               sizes="(max-width: 768px) 100vw, 33vw"
                             />
-                          </>
-                        ) : (
-                          <Image
-                            src={p.img}
-                            alt={p.title}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                          />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity z-10" />
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity z-10 pointer-events-none" />
 
-                        {/* Cinema Badge Overlay for Video Items */}
-                        {p.category === "video" && (
-                          <>
-                            <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[9px] font-mono font-bold text-[#F5BA42] shadow-sm pointer-events-none">
-                              <Film className="w-2.5 h-2.5 text-[#F5BA42]" />
-                              <span>{cinemaBadge}</span>
-                            </div>
-                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-                              <div className="w-12 h-12 rounded-full bg-black/65 border border-white/25 text-[#F5BA42] backdrop-blur-md flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.8)] group-hover:scale-110 group-hover:border-[#00E5FF] group-hover:text-[#00E5FF] group-hover:shadow-[0_0_25px_rgba(0,229,255,0.4)] transition-all duration-300">
-                                <Play className="w-5 h-5 fill-current ml-0.5" />
+                          {/* Cinema Badge Overlay for Video Items */}
+                          {p.category === "video" && (
+                            <>
+                              <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[9px] font-mono font-bold text-[#F5BA42] shadow-sm pointer-events-none">
+                                <Film className="w-2.5 h-2.5 text-[#F5BA42]" />
+                                <span>{cinemaBadge}</span>
                               </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
-
-                      {/* Role & Year Specification */}
-                      <div className="text-[10px] font-mono text-[#667085] dark:text-gray-400 mb-3 flex items-center justify-between border-t border-black/5 dark:border-white/5 pt-2.5">
-                        <span className="truncate pr-2">{p.role || (p.category === "graphics" ? "Visual Design · Art Direction" : p.category === "video" ? "Motion Design · Video Editing" : p.category === "ppt" ? "Presentation Design · Decks" : "Product Design · UX · UI")}</span>
-                        <span className="shrink-0 font-bold text-[#003882] dark:text-[#00E5FF]">{p.year || "2026"}</span>
-                      </div>
-                    </div>
-
-                    {/* CTA Button */}
-                    <div className="border-t border-black/10 dark:border-white/10 pt-4">
-                      {p.category === "video" ? (
-                        <button
-                          onClick={() => {
-                            if (p.title.toLowerCase().includes("witch") || p.title.toLowerCase().includes("trailer")) {
-                              setSelectedShowreelId("witch-trailer");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("vfx")) {
-                              setSelectedShowreelId("vfx-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("commercial") || (p.title.toLowerCase().includes("video") && p.title.toLowerCase().includes("showreel"))) {
-                              setSelectedShowreelId("video-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("graphics")) {
-                              setSelectedShowreelId("graphics-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("brand")) {
-                              setSelectedShowreelId("brand-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("travel")) {
-                              setSelectedShowreelId("travel-showreel");
-                              setShowreelModalOpen(true);
-                            } else if (p.title.toLowerCase().includes("portfolio")) {
-                              setSelectedShowreelId("portfolio-showreel");
-                              setShowreelModalOpen(true);
-                            } else {
-                              setSelectedVideoProject(p);
-                            }
-                          }}
-                          className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
-                        >
-                          <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>{videoCta}</span>
+                              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+                                <div className="w-12 h-12 rounded-full bg-black/65 border border-white/25 text-[#F5BA42] backdrop-blur-md flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.8)] group-hover:scale-110 group-hover:border-[#00E5FF] group-hover:text-[#00E5FF] group-hover:shadow-[0_0_25px_rgba(0,229,255,0.4)] transition-all duration-300">
+                                  <Play className="w-5 h-5 fill-current ml-0.5" />
+                                </div>
+                              </div>
+                            </>
+                          )}
                         </button>
-                      ) : p.uxProjectId ? (
-                        <div className="space-y-1.5">
+
+                        {/* Role & Year Specification */}
+                        <div className="text-[10px] font-mono text-[#667085] dark:text-gray-400 mb-3 flex items-center justify-between border-t border-black/5 dark:border-white/5 pt-2.5">
+                          <span className="truncate pr-2">{p.role || (p.category === "graphics" ? "Visual Design · Art Direction" : p.category === "video" ? "Motion Design · Video Editing" : p.category === "ppt" ? "Presentation Design · Decks" : "Product Design · UX · UI")}</span>
+                          <span className="shrink-0 font-bold text-[#003882] dark:text-[#00E5FF]">{p.year || "2026"}</span>
+                        </div>
+                      </div>
+
+                      {/* CTA Button */}
+                      <div className="relative z-30 border-t border-black/10 dark:border-white/10 pt-4">
+                        {p.category === "video" ? (
                           <button
-                            onClick={() => handleOpenCaseStudy(p.uxProjectId)}
+                            type="button"
+                            onClick={() => openShowcaseVideo(p)}
                             className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
                           >
-                            <BookOpen className="w-3.5 h-3.5" />
-                            <span>VIEW CASE STUDY →</span>
+                            <Play className="w-3.5 h-3.5 fill-current" />
+                            <span>{videoCta}</span>
                           </button>
-                          {(() => {
-                            const uxProj = uxProjectsList.find(u => u.id === p.uxProjectId);
-                            if (!uxProj) return null;
-                            if (!uxProj.htmlCaseStudyUrl && !uxProj.pdfUrl) return null;
-                            return (
-                              <div className="flex gap-1.5 pt-0.5">
-                                {uxProj.htmlCaseStudyUrl && (
-                                  <button
-                                    onClick={() => {
-                                      setInAppViewerState({
-                                        isOpen: true,
-                                        url: uxProj.htmlCaseStudyUrl!,
-                                        title: uxProj.title,
-                                        subtitle: uxProj.subtitle
-                                      });
-                                    }}
-                                    className="flex-1 py-1 px-1.5 rounded-md border border-cyan-500/40 bg-cyan-50 dark:bg-cyan-950/40 hover:bg-cyan-600 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 hover:text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer"
-                                    title="Open interactive HTML deck directly inside app"
-                                  >
-                                    <Sparkles className="w-2.5 h-2.5 text-cyan-500 dark:text-cyan-400" />
-                                    <span>HTML Deck</span>
-                                  </button>
-                                )}
-                                {uxProj.pdfUrl && (
-                                  <a
-                                    href={uxProj.pdfUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex-1 py-1 px-1.5 rounded-md border border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-600 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 hover:text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all"
-                                    title="Open verified PDF case study"
-                                  >
-                                    <FileText className="w-2.5 h-2.5 text-amber-500 dark:text-amber-400" />
-                                    <span>PDF Spec</span>
-                                    <ExternalLink className="w-2.5 h-2.5 opacity-70" />
-                                  </a>
-                                )}
-                              </div>
-                            );
-                          })()}
-                        </div>
-                      ) : p.figmaUrl.startsWith("#") ? (
-                        <button 
-                          onClick={() => {
-                            const targetId = p.figmaUrl.replace("#", "");
-                            const el = document.getElementById(targetId);
-                            if (el) {
-                              el.scrollIntoView({ behavior: "smooth" });
-                            } else {
-                              window.location.hash = p.figmaUrl;
-                            }
-                          }}
-                          className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
-                        >
-                          <span>{p.category === "graphics" ? "EXPLORE SECTION & GALLERY →" : "EXPLORE PROJECT →"}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      ) : p.figmaUrl.startsWith("/") ? (
-                        <a 
-                          href={p.figmaUrl} 
-                          className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
-                        >
-                          <span>{p.category === "graphics" ? "VIEW GALLERY →" : p.category === "ppt" ? "EXPLORE DECK →" : "EXPLORE PROJECT →"}</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      ) : (
-                        <a 
-                          href={p.figmaUrl} 
-                          className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
-                        >
-                          <span>{p.category === "graphics" ? "VIEW GALLERY →" : p.category === "ppt" ? "EXPLORE DECK →" : "EXPLORE PROJECT →"}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </a>
-                      )}
+                        ) : p.uxProjectId ? (
+                          <div className="space-y-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenCaseStudy(p.uxProjectId)}
+                              className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
+                            >
+                              <BookOpen className="w-3.5 h-3.5" />
+                              <span>VIEW CASE STUDY →</span>
+                            </button>
+                            {(() => {
+                              const uxProj = uxProjectsList.find(u => u.id === p.uxProjectId);
+                              if (!uxProj) return null;
+                              if (!uxProj.htmlCaseStudyUrl && !uxProj.pdfUrl) return null;
+                              return (
+                                <div className="flex gap-1.5 pt-0.5">
+                                  {uxProj.htmlCaseStudyUrl && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setInAppViewerState({
+                                          isOpen: true,
+                                          url: uxProj.htmlCaseStudyUrl!,
+                                          title: uxProj.title,
+                                          subtitle: uxProj.subtitle
+                                        });
+                                      }}
+                                      className="flex-1 py-1 px-1.5 rounded-md border border-cyan-500/40 bg-cyan-50 dark:bg-cyan-950/40 hover:bg-cyan-600 dark:hover:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 hover:text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all cursor-pointer"
+                                      title="Open interactive HTML deck directly inside app"
+                                    >
+                                      <Sparkles className="w-2.5 h-2.5 text-cyan-500 dark:text-cyan-400" />
+                                      <span>HTML Deck</span>
+                                    </button>
+                                  )}
+                                  {uxProj.pdfUrl && (
+                                    <a
+                                      href={uxProj.pdfUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="flex-1 py-1 px-1.5 rounded-md border border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-600 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 hover:text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all"
+                                      title="Open verified PDF case study"
+                                    >
+                                      <FileText className="w-2.5 h-2.5 text-amber-500 dark:text-amber-400" />
+                                      <span>PDF Spec</span>
+                                      <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                                    </a>
+                                  )}
+                                </div>
+                              );
+                            })()}
+                          </div>
+                        ) : p.figmaUrl.startsWith("#") ? (
+                          <button
+                            type="button"
+                            onClick={() => handleOpenShowcaseProject(p)}
+                            className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
+                          >
+                            <span>{p.category === "graphics" ? "EXPLORE SECTION & GALLERY →" : "EXPLORE PROJECT →"}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        ) : p.figmaUrl.startsWith("/") ? (
+                          <a
+                            href={p.figmaUrl}
+                            className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
+                          >
+                            <span>{p.category === "graphics" ? "VIEW GALLERY →" : p.category === "ppt" ? "EXPLORE DECK →" : "EXPLORE PROJECT →"}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ) : (
+                          <a
+                            href={p.figmaUrl}
+                            className="w-full py-2.5 rounded-lg border border-[#003882]/30 dark:border-[#00E5FF]/30 bg-[#003882]/5 dark:bg-[#00E5FF]/10 hover:bg-[#003882] dark:hover:bg-[#00E5FF] text-[#003882] dark:text-[#00E5FF] hover:text-white dark:hover:text-black flex items-center justify-center space-x-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer"
+                          >
+                            <span>{p.category === "graphics" ? "VIEW GALLERY →" : p.category === "ppt" ? "EXPLORE DECK →" : "EXPLORE PROJECT →"}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
+                  </StarLightningCard>
+                </FlyInCard>
+              );
+            })}
 
             {/* Empty State Fallback */}
             {filteredProjects.length === 0 && (

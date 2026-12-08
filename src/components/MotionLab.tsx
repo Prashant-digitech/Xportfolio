@@ -8,6 +8,9 @@ import {
   CheckCircle2, ArrowRight, X, Bookmark,
 } from "lucide-react";
 import ShowreelModal from "@/components/ShowreelModal";
+import FlyInCard from "@/components/motion/FlyInCard";
+import StarLightningCard from "@/components/motion/StarLightningCard";
+import CinematicSwiper from "@/components/motion/CinematicSwiper";
 import { usePortfolio } from "./PortfolioContext";
 
 interface MotionProject {
@@ -80,11 +83,9 @@ export default function MotionLab() {
   /* ─── Scroll-trigger refs ─────────────────────────────── */
   const sectionRef = useRef<HTMLElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
 
   const sectionInView = useInView(sectionRef, { once: true, margin: "-80px" });
   const playerInView = useInView(playerRef, { once: true, margin: "-60px" });
-  const gridInView = useInView(gridRef, { once: true, margin: "-60px" });
 
   const motionProjects: MotionProject[] = [
     {
@@ -327,12 +328,116 @@ export default function MotionLab() {
 
   useFocusTrap(!!activeModalProject, modalRef);
 
+  const renderMotionCard = (
+    proj: MotionProject,
+    idx: number,
+    options?: { isActive?: boolean; inSwiper?: boolean }
+  ) => {
+    const resolvedIdx = allProjects.findIndex((p) => p.id === proj.id);
+    const targetIdx = resolvedIdx >= 0 ? resolvedIdx : idx;
+    const saved = isInShortlist(`motion-${proj.id}`);
+    const isActive = options?.isActive ?? false;
+    const inSwiper = options?.inSwiper ?? false;
+
+    return (
+      <StarLightningCard
+        accent="pink"
+        activeFlash={isActive}
+        className="h-full rounded-2xl"
+      >
+        <article className="group relative h-full p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0F1118] hover:border-[#EC4899]/60 dark:hover:border-[#EC4899]/70 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div>
+            {/* Poster Thumbnail */}
+            <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-black border border-black/10 dark:border-white/10 mb-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveProjectIdx(targetIdx);
+                  handleOpenProjectModal(proj);
+                }}
+                aria-label={`Watch ${proj.title}`}
+                className="relative block w-full h-full cursor-pointer group/vid focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
+              >
+                <Image
+                  src={proj.poster}
+                  alt={`${proj.title} preview poster`}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover/vid:scale-105 will-change-transform"
+                  sizes={inSwiper ? "(max-width: 768px) 85vw, 480px" : "(max-width: 768px) 100vw, 33vw"}
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover/vid:opacity-30 transition-opacity" />
+
+                {/* Play Overlay */}
+                <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-black/70 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center shadow-lg group-hover/vid:scale-110 transition-transform will-change-transform">
+                    <Play className="w-5 h-5 fill-current ml-0.5" />
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => toggleShortlist(`motion-${proj.id}`)}
+                aria-pressed={saved}
+                aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
+                className={`absolute top-2.5 left-2.5 z-30 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
+                  saved
+                    ? "bg-[#EC4899] text-white border-[#EC4899]"
+                    : "bg-black/80 text-gray-200 border-white/20 hover:border-[#EC4899] hover:text-[#EC4899]"
+                }`}
+              >
+                <Bookmark className="w-3 h-3" aria-hidden="true" />
+                <span>{saved ? "Saved" : "Save"}</span>
+              </button>
+
+              <div aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-[#D4AF37]/40 text-[9px] font-mono text-[#F5BA42] font-bold">
+                {proj.duration}
+              </div>
+            </div>
+
+            <span className="text-[10px] font-mono text-[#B8941F] dark:text-[#F5BA42] uppercase tracking-wider block mb-1 font-bold">
+              {proj.category.toUpperCase()} • {proj.statsBadge}
+            </span>
+            <h4 className="font-extrabold text-base text-[#111318] dark:text-white uppercase tracking-wider mb-2 group-hover:text-[#B8941F] dark:group-hover:text-[#F5BA42] transition-colors">
+              {proj.title}
+            </h4>
+            <p className={`text-xs text-[#4B5563] dark:text-gray-300 leading-relaxed mb-4 ${inSwiper ? "line-clamp-2" : ""}`}>
+              {proj.description}
+            </p>
+          </div>
+
+          <div className="relative z-30 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs">
+            <div className="flex flex-wrap gap-1">
+              {proj.tools.slice(0, 2).map((t, tidx) => (
+                <span key={tidx} className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[9px] font-mono text-[#667085] dark:text-gray-400">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveProjectIdx(targetIdx);
+                handleOpenProjectModal(proj);
+              }}
+              aria-label={`Watch ${proj.title}`}
+              className="text-[#B8941F] dark:text-[#D4AF37] hover:underline font-bold text-xs uppercase flex items-center space-x-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded"
+            >
+              <span>Watch</span>
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </button>
+          </div>
+        </article>
+      </StarLightningCard>
+    );
+  };
+
   return (
     <section
       id="motion"
       ref={sectionRef}
       aria-label="Motion and Film Lab"
-      className="relative py-24 bg-[#FAFAF7] dark:bg-[#090A0E] text-[#111318] dark:text-white transition-colors duration-250 overflow-hidden"
+      className="relative py-24 bg-[#FAFAF7] dark:bg-[#090A0E] text-[#111318] dark:text-white transition-colors duration-250 overflow-x-clip"
     >
       {/* Background Ambience */}
       <div aria-hidden="true" className="absolute top-[20%] left-[-5%] w-[400px] h-[400px] rounded-full bg-[#9D4EDD]/5 blur-[130px] pointer-events-none will-change-transform" />
@@ -528,7 +633,7 @@ export default function MotionLab() {
           </div>
         </motion.div>
 
-        {/* ── Motion Portfolio Grid ────────────────────────── */}
+        {/* ── 4K Showreel 3D Swiper & Motion Portfolio Grid ───── */}
         <div>
           <div className="border-b border-black/10 dark:border-white/10 pb-4 mb-8 flex items-center justify-between">
             <h3 className="text-xl sm:text-2xl font-black text-[#111318] dark:text-white uppercase tracking-wider">
@@ -539,76 +644,30 @@ export default function MotionLab() {
             </span>
           </div>
 
-          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="mb-12">
+            <CinematicSwiper
+              items={motionProjects}
+              keyExtractor={(proj) => `swiper-${proj.id}`}
+              variant="coverflow"
+              ariaLabel="Motion & 4K Film Lab 3D Carousel"
+              onSlideChange={(slideIdx) => {
+                const proj = motionProjects[slideIdx];
+                if (proj) {
+                  const matchedIdx = allProjects.findIndex((p) => p.id === proj.id);
+                  setActiveProjectIdx(matchedIdx >= 0 ? matchedIdx : slideIdx);
+                }
+              }}
+              renderSlide={(proj, idx, isActive) =>
+                renderMotionCard(proj, idx, { isActive, inSwiper: true })
+              }
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {allProjects.map((proj, idx) => (
-              <motion.article
-                key={proj.id}
-                initial="hidden"
-                animate={gridInView ? "show" : "hidden"}
-                variants={fadeUp}
-                custom={idx}
-                className="group p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0F1118] hover:border-[#D4AF37] hover:shadow-xl transition-all duration-300 flex flex-col justify-between will-change-transform"
-              >
-                <div>
-                  {/* Poster Thumbnail */}
-                  <div
-                    onClick={() => { setActiveProjectIdx(idx); handleOpenProjectModal(proj); }}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Watch ${proj.title}`}
-                    onKeyDown={(e) => { if (e.key === "Enter") { setActiveProjectIdx(idx); handleOpenProjectModal(proj); } }}
-                    className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-black border border-black/10 dark:border-white/10 mb-4 cursor-pointer group/vid focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
-                  >
-                    <Image
-                      src={proj.poster}
-                      alt={`${proj.title} preview poster`}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover/vid:scale-105 will-change-transform"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover/vid:opacity-30 transition-opacity" />
-
-                    {/* Play Overlay */}
-                    <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-black/70 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center shadow-lg group-hover/vid:scale-110 transition-transform will-change-transform">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      </div>
-                    </div>
-
-                    <div aria-hidden="true" className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-md border border-[#D4AF37]/40 text-[9px] font-mono text-[#F5BA42] font-bold">
-                      {proj.duration}
-                    </div>
-                  </div>
-
-                  <span className="text-[10px] font-mono text-[#B8941F] dark:text-[#F5BA42] uppercase tracking-wider block mb-1 font-bold">
-                    {proj.category.toUpperCase()} • {proj.statsBadge}
-                  </span>
-                  <h4 className="font-extrabold text-base text-[#111318] dark:text-white uppercase tracking-wider mb-2 group-hover:text-[#B8941F] dark:group-hover:text-[#F5BA42] transition-colors">
-                    {proj.title}
-                  </h4>
-                  <p className="text-xs text-[#4B5563] dark:text-gray-300 leading-relaxed mb-4">
-                    {proj.description}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs">
-                  <div className="flex flex-wrap gap-1">
-                    {proj.tools.slice(0, 2).map((t, tidx) => (
-                      <span key={tidx} className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 text-[9px] font-mono text-[#667085] dark:text-gray-400">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    onClick={() => { setActiveProjectIdx(idx); handleOpenProjectModal(proj); }}
-                    aria-label={`Watch ${proj.title}`}
-                    className="text-[#B8941F] dark:text-[#D4AF37] hover:underline font-bold text-xs uppercase flex items-center space-x-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded"
-                  >
-                    <span>Watch</span>
-                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                  </button>
-                </div>
-              </motion.article>
+              <FlyInCard key={proj.id} index={idx} className="h-full">
+                {renderMotionCard(proj, idx)}
+              </FlyInCard>
             ))}
           </div>
         </div>

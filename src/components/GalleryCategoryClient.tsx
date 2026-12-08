@@ -4,7 +4,6 @@ import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import {
   Search,
   RotateCcw,
@@ -23,6 +22,9 @@ import { GalleryCategory, GalleryItem } from "@/data/gallery/types";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CinematicCategoryGalleryModal from "@/components/CinematicCategoryGalleryModal";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
+import FlyInCard from "@/components/motion/FlyInCard";
+import StarLightningCard from "@/components/motion/StarLightningCard";
+import CinematicSwiper from "@/components/motion/CinematicSwiper";
 import { usePortfolio } from "@/components/PortfolioContext";
 import { trackEvent } from "@/utils/telemetry";
 
@@ -192,8 +194,99 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
     }
   })();
 
+  const renderArtworkCard = (
+    item: GalleryItem,
+    idx: number,
+    options?: { isActive?: boolean; compact?: boolean }
+  ) => {
+    const isCompact = options?.compact ?? false;
+    const isActive = options?.isActive ?? false;
+
+    return (
+      <StarLightningCard
+        accent="violet"
+        activeFlash={isActive}
+        className="h-full rounded-2xl"
+      >
+        <article className="group relative h-full rounded-2xl overflow-hidden bg-white dark:bg-[#111622] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col focus-within:ring-2 focus-within:ring-[#00E5FF]">
+          <div
+            className={`relative w-full bg-[#090B10] overflow-hidden ${
+              isCompact ? "aspect-[16/10]" : disciplinePersonality.aspectClass
+            }`}
+          >
+            <Image
+              src={item.image}
+              alt={item.title}
+              fill
+              sizes={
+                isCompact
+                  ? "(max-width: 640px) 85vw, 480px"
+                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              }
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+
+            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-white flex items-center gap-1 pointer-events-none">
+              <Calendar className="w-3 h-3 text-[#00E5FF]" />
+              <span>{item.year}</span>
+            </div>
+
+            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] pointer-events-none">
+              #{(idx + 1).toString().padStart(2, "0")}
+            </div>
+
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+              <div className="px-4 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-[#00E5FF] text-[#00E5FF] font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-2xl">
+                <Eye className="w-3.5 h-3.5" />
+                <span>{category.id === "flyers" ? "Open Flyer Viewer" : "Inspect Fullscreen"}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block mb-1">
+                {item.role}
+              </span>
+              <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-[#0A0F1D] dark:text-white group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-2">
+                <button
+                  type="button"
+                  onClick={() => handleOpenItem(item)}
+                  aria-label={`Inspect ${item.title}`}
+                  className="text-left after:absolute after:inset-0 after:z-10 cursor-pointer focus:outline-none"
+                >
+                  {item.title}
+                </button>
+              </h3>
+              {item.specs && !isCompact && (
+                <span className="inline-block mt-1.5 px-2 py-0.5 rounded bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-600 dark:text-[#94A3B8]">
+                  {item.specs}
+                </span>
+              )}
+              <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 mt-1.5 leading-relaxed">
+                {item.description}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-gray-100 dark:border-white/10 flex flex-wrap gap-1.5">
+              {(item.tools || []).slice(0, 3).map((tool) => (
+                <span
+                  key={tool}
+                  className="px-2 py-0.5 rounded bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-[10px] font-mono text-gray-700 dark:text-gray-300"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      </StarLightningCard>
+    );
+  };
+
   return (
-    <div className="min-h-screen pt-20 pb-24 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white font-sans">
+    <div className="min-h-screen pt-20 pb-24 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white font-sans overflow-x-clip">
       <Breadcrumbs
         items={[
           { label: "Creative Galleries", href: "/gallery" },
@@ -407,7 +500,7 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
           )}
         </section>
 
-        {/* ── Artworks Grid OR Clear Empty-State Guidance (Heuristic #5 & #9) ── */}
+        {/* ── Curated Room Highlights 3D Swiper + Artworks Grid OR Empty-State ── */}
         {filteredItems.length === 0 ? (
           <div className="py-16 px-6 rounded-3xl bg-white dark:bg-[#0D111A] border border-gray-200 dark:border-[#2A3441] text-center space-y-4">
             <Layers className="w-10 h-10 text-gray-400 mx-auto" />
@@ -426,85 +519,35 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {filteredItems.map((item, idx) => (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
-                onClick={() => handleOpenItem(item)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleOpenItem(item);
-                  }
-                }}
-                aria-label={`Inspect ${item.title}`}
-                className="group rounded-3xl overflow-hidden bg-white dark:bg-[#111622] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
-              >
-                <div
-                  className={`relative w-full bg-[#090B10] overflow-hidden ${disciplinePersonality.aspectClass}`}
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
+          <div className="space-y-10">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#003882] dark:text-[#00E5FF]">
+                  Curated Room Highlights • 3D Coverflow
+                </span>
+                <span className="text-[11px] font-mono text-gray-500 dark:text-gray-400">
+                  {Math.min(filteredItems.length, 10)} of {filteredItems.length} works
+                </span>
+              </div>
+              <CinematicSwiper
+                key={`${category.id}-${selectedTool}-${sortBy}-${filteredItems.length}-${filteredItems[0]?.id ?? "empty"}`}
+                items={filteredItems.slice(0, 10)}
+                keyExtractor={(item) => item.id}
+                variant="coverflow"
+                ariaLabel={`${category.title} Highlights Carousel`}
+                renderSlide={(item, idx, isActive) =>
+                  renderArtworkCard(item, idx, { isActive, compact: true })
+                }
+              />
+            </div>
 
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-white flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-[#00E5FF]" />
-                    <span>{item.year}</span>
-                  </div>
-
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42]">
-                    #{(idx + 1).toString().padStart(2, "0")}
-                  </div>
-
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                    <div className="px-4 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-[#00E5FF] text-[#00E5FF] font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-2xl">
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Inspect Fullscreen</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block mb-1">
-                      {item.role}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-black uppercase tracking-tight text-[#0A0F1D] dark:text-white group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-2">
-                      {item.title}
-                    </h3>
-                    {item.specs && (
-                      <span className="inline-block mt-1.5 px-2 py-0.5 rounded bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-600 dark:text-[#94A3B8]">
-                        {item.specs}
-                      </span>
-                    )}
-                    <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 mt-1.5 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-gray-100 dark:border-white/10 flex flex-wrap gap-1.5">
-                    {(item.tools || []).slice(0, 3).map((tool) => (
-                      <span
-                        key={tool}
-                        className="px-2 py-0.5 rounded bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-[10px] font-mono text-gray-700 dark:text-gray-300"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              {filteredItems.map((item, idx) => (
+                <FlyInCard key={item.id} index={idx} className="h-full">
+                  {renderArtworkCard(item, idx)}
+                </FlyInCard>
+              ))}
+            </div>
           </div>
         )}
 
