@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { usePortfolio } from "@/components/PortfolioContext";
+import { useFlyInFlash } from "@/components/motion/FlyInCard";
 
 export type LightningAccent = "cyan" | "gold" | "violet" | "pink" | "emerald";
 
@@ -67,7 +68,8 @@ export default function StarLightningCard({
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const showTrail = !fxDisabled && (hovered || activeFlash);
+  const arrivalFlash = useFlyInFlash();
+  const showTrail = !fxDisabled && (hovered || activeFlash || arrivalFlash);
 
   return (
     <motion.div
@@ -86,7 +88,7 @@ export default function StarLightningCard({
       {!fxDisabled && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 group-hover/sl:opacity-100 transition-opacity duration-300 z-10"
+          className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 group-hover/sl:opacity-100 group-focus-within/sl:opacity-100 transition-opacity duration-300 z-10"
           style={{
             background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, ${palette.soft}, transparent 68%)`,
           }}
@@ -100,7 +102,7 @@ export default function StarLightningCard({
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           className={`pointer-events-none absolute inset-0 w-full h-full z-20 transition-opacity duration-300 ${
-            showTrail ? "opacity-100" : "opacity-0 group-hover/sl:opacity-100"
+            showTrail ? "opacity-100" : "opacity-0 group-hover/sl:opacity-100 group-focus-within/sl:opacity-100"
           }`}
         >
           <path
@@ -129,7 +131,7 @@ export default function StarLightningCard({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 overflow-visible z-20 transition-opacity duration-300 ${
-            showTrail ? "opacity-100" : "opacity-0 group-hover/sl:opacity-100"
+            showTrail ? "opacity-100" : "opacity-0 group-hover/sl:opacity-100 group-focus-within/sl:opacity-100"
           }`}
         >
           {SPARKS.map((s, i) => (

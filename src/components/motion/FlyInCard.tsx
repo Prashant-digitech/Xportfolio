@@ -1,8 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { usePortfolio } from "@/components/PortfolioContext";
+
+const FlyInFlashContext = createContext<boolean>(false);
+
+export function useFlyInFlash(): boolean {
+  return useContext(FlyInFlashContext);
+}
 
 export type FlyInDirection =
   | "left"
@@ -55,6 +61,17 @@ export default function FlyInCard({
   const prefersReduced = useReducedMotion();
   const { preferences } = usePortfolio();
   const [arrived, setArrived] = useState(false);
+  const [flashActive, setFlashActive] = useState(false);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (flashTimerRef.current) {
+        clearTimeout(flashTimerRef.current);
+        flashTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const motionDisabled = prefersReduced || preferences.motion === "minimal";
   const resolvedDir: Exclude<FlyInDirection, "auto"> =
@@ -62,9 +79,11 @@ export default function FlyInCard({
 
   if (motionDisabled) {
     return (
-      <div data-fly-in="static" className={className}>
-        {children}
-      </div>
+      <FlyInFlashContext.Provider value={false}>
+        <div data-fly-in="static" className={className}>
+          {children}
+        </div>
+      </FlyInFlashContext.Provider>
     );
   }
 
@@ -75,29 +94,39 @@ export default function FlyInCard({
   const staggerDelay = delay ?? Math.min((index % 6) * 0.07, 0.35);
 
   return (
-    <motion.div
-      data-fly-in={resolvedDir}
-      data-arrived={arrived ? "true" : "false"}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0, rotateZ: 0, rotateY: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        type: "spring",
-        stiffness: subtle ? 180 : 135,
-        damping: subtle ? 26 : 19,
-        mass: 0.9,
-        delay: staggerDelay,
-      }}
-      onAnimationComplete={() => {
-        if (!arrived) {
-          setArrived(true);
-          onArrive?.();
-        }
-      }}
-      style={{ transformPerspective: 1000 }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <FlyInFlashContext.Provider value={flashActive}>
+      <motion.div
+        data-fly-in={resolvedDir}
+        data-arrived={arrived ? "true" : "false"}
+        initial={{ opacity: 0, ...offset }}
+        whileInView={{ opacity: 1, x: 0, y: 0, rotateZ: 0, rotateY: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{
+          type: "spring",
+          stiffness: subtle ? 180 : 135,
+          damping: subtle ? 26 : 19,
+          mass: 0.9,
+          delay: staggerDelay,
+        }}
+        onAnimationComplete={() => {
+          if (!arrived && !motionDisabled) {
+            setArrived(true);
+            setFlashActive(true);
+            if (flashTimerRef.current) {
+              clearTimeout(flashTimerRef.current);
+            }
+            flashTimerRef.current = setTimeout(() => {
+              setFlashActive(false);
+              flashTimerRef.current = null;
+            }, 1050);
+            onArrive?.();
+          }
+        }}
+        style={{ transformPerspective: 1000 }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </FlyInFlashContext.Provider>
   );
 }

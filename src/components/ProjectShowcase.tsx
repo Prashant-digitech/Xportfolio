@@ -854,7 +854,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent z-10 pointer-events-none" />
 
             <div className="absolute top-3 inset-x-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-              <span className="shrink-0 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
+              <span className="shrink-0 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-cyan-300 uppercase">
                 {p.num ? `${p.num} • ` : ""}{categoryLabel}
               </span>
               {p.statsBadge && (

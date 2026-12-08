@@ -228,7 +228,7 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
 
             <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-white flex items-center gap-1 pointer-events-none">
-              <Calendar className="w-3 h-3 text-[#00E5FF]" />
+              <Calendar className="w-3 h-3 text-cyan-300" />
               <span>{item.year}</span>
             </div>
 
@@ -237,7 +237,7 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
             </div>
 
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-              <div className="px-4 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-[#00E5FF] text-[#00E5FF] font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-2xl">
+              <div className="px-4 py-2 rounded-xl bg-black/85 backdrop-blur-md border border-[#00E5FF] text-cyan-300 font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-2xl">
                 <Eye className="w-3.5 h-3.5" />
                 <span>{category.id === "flyers" ? "Open Flyer Viewer" : "Inspect Fullscreen"}</span>
               </div>

@@ -772,15 +772,19 @@ html.dark .spatial-surface-3 {
 }
 
 .swiper-cinematic .swiper-pagination-bullet {
-  background: rgba(148, 163, 184, 0.55);
+  background: rgba(51, 65, 85, 0.6);
   opacity: 1;
   transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.swiper-cinematic .swiper-pagination-bullet-active {
-  background: #00e5ff;
+html.dark .swiper-cinematic .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+.swiper-cinematic .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: var(--primary);
   transform: scale(1.35);
-  box-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+  box-shadow: 0 0 10px var(--glow);
 }
 
 
