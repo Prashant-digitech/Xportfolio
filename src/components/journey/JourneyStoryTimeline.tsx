@@ -22,17 +22,17 @@ export default function JourneyStoryTimeline({
     <section
       id="journey-chapters"
       aria-label="Six Illustrated Career Chapters"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 relative"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 relative overflow-x-clip"
     >
       <div className="max-w-3xl space-y-2">
         <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#003882] dark:text-[#00E5FF]">
-          Six Illustrated Chapters
+          Five Documentary Chapters
         </span>
         <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC]">
-          From Curiosity to Multidisciplinary Craft
+          Every Chapter Built the Designer
         </h2>
         <p className="text-sm text-[#4B5563] dark:text-[#94A3B8]">
-          Each chapter pairs original vector storytelling with verified academic, engineering, mentoring, and design records.
+          Scroll naturally as particles assemble each chapter illustration—connecting verified academic roots, classroom mentorship, visual artistry, UX systems, and live digital products.
         </p>
       </div>
 

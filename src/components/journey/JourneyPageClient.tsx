@@ -2,14 +2,17 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import { X, ExternalLink, ShieldCheck } from "lucide-react";
+import { X, ExternalLink, ShieldCheck, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { usePortfolio } from "@/components/PortfolioContext";
 import {
   JOURNEY_CHAPTERS,
   type JourneyTimelineRecord,
 } from "@/data/journey/journeyData";
 import JourneyHero from "./JourneyHero";
 import JourneyChapterNavigation from "./JourneyChapterNavigation";
+import JourneyTimelineNavigator from "./JourneyTimelineNavigator";
 import JourneyStoryTimeline from "./JourneyStoryTimeline";
 import JourneyEducationSection from "./JourneyEducationSection";
 import JourneyCredentialArchive from "./JourneyCredentialArchive";
@@ -17,6 +20,7 @@ import JourneyProfessionalExperience from "./JourneyProfessionalExperience";
 import JourneyTeachingSection from "./JourneyTeachingSection";
 import JourneyCreativeMilestones from "./JourneyCreativeMilestones";
 import JourneyRoadmap from "./JourneyRoadmap";
+import FinalConvergence from "./FinalConvergence";
 import JourneyFinalCTA from "./JourneyFinalCTA";
 
 export default function JourneyPageClient() {
@@ -25,9 +29,13 @@ export default function JourneyPageClient() {
   );
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [previewRecord, setPreviewRecord] = useState<JourneyTimelineRecord | null>(null);
+  const [modalZoom, setModalZoom] = useState<number>(1);
   const closeModalRef = useRef<HTMLButtonElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const manualScrollUntilRef = useRef<number>(0);
+  const prefersReduced = useReducedMotion();
+  const { preferences } = usePortfolio();
+  const instantScroll = Boolean(prefersReduced) || preferences.motion !== "full";
 
   // Native scroll progress tracking without hijacking wheel events
   useEffect(() => {
@@ -72,6 +80,7 @@ export default function JourneyPageClient() {
   // Accessible preview modal focus management & Escape handling
   useEffect(() => {
     if (previewRecord) {
+      setModalZoom(1);
       prevFocusRef.current = document.activeElement as HTMLElement | null;
       document.body.style.overflow = "hidden";
       const timer = window.setTimeout(() => closeModalRef.current?.focus(), 0);
@@ -97,32 +106,37 @@ export default function JourneyPageClient() {
         manualScrollUntilRef.current = Date.now() + 900;
         setActiveChapterId(id);
       }
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: instantScroll ? "auto" : "smooth", block: "start" });
     }
-  }, []);
+  }, [instantScroll]);
 
   const handleBackToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, []);
+    window.scrollTo({ top: 0, behavior: instantScroll ? "auto" : "smooth" });
+  }, [instantScroll]);
 
   return (
-    <div className="min-h-screen pt-20 pb-16 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-[#F8FAFC]">
+    <div className="min-h-screen pt-20 pb-16 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-[#F8FAFC] overflow-x-clip">
       <Breadcrumbs items={[{ label: "My Journey" }]} backHref="/" backLabel="Home" />
 
-      {/* 1 & 2: Cinematic Hero + Journey at a Glance */}
+      {/* 1 & 2: Chapter 00 Cinematic P-Monogram Opening + Achievement Counters */}
       <JourneyHero
         onStartJourney={() => scrollToElement(JOURNEY_CHAPTERS[0].id)}
         onViewRoadmap={() => scrollToElement("journey-roadmap")}
       />
 
-      {/* 3: Sticky Progress & Interactive Chapter Navigation */}
+      {/* 3: Sticky Progress & Interactive Chapter Navigation + Floating Desktop Spine */}
       <JourneyChapterNavigation
         activeChapterId={activeChapterId}
         scrollProgress={scrollProgress}
         onSelectChapter={scrollToElement}
       />
+      <JourneyTimelineNavigator
+        activeChapterId={activeChapterId}
+        scrollProgress={scrollProgress}
+        onSelectChapter={scrollToElement}
+      />
 
-      {/* 4: Six Illustrated Career Chapters */}
+      {/* 4: Five Documentary Chapters with Scroll-Driven ParticleReveal */}
       <JourneyStoryTimeline
         activeChapterId={activeChapterId}
         onNavigateChapter={scrollToElement}
@@ -147,10 +161,13 @@ export default function JourneyPageClient() {
       {/* 10: Journey Roadmap */}
       <JourneyRoadmap onSelectChapter={scrollToElement} />
 
-      {/* 11 & 12: Continuing the Journey + Contact CTA */}
+      {/* 11: Final Particle Convergence -> Unified P Monogram */}
+      <FinalConvergence />
+
+      {/* 12: Continuing Horizons + Summit Contact CTA */}
       <JourneyFinalCTA onBackToTop={handleBackToTop} />
 
-      {/* Accessible Certificate / Record Preview Modal */}
+      {/* Accessible Certificate / Record Preview Modal with Zoom */}
       {previewRecord && (
         <div
           role="dialog"
@@ -161,7 +178,7 @@ export default function JourneyPageClient() {
           }}
           className="fixed inset-0 z-[1350] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
         >
-          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] p-5 sm:p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] p-5 sm:p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-gray-200 dark:border-[#2A3441] pb-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#003882] dark:text-[#00E5FF] flex items-center gap-1.5">
@@ -177,26 +194,64 @@ export default function JourneyPageClient() {
                 </p>
               </div>
 
-              <button
-                ref={closeModalRef}
-                type="button"
-                onClick={() => setPreviewRecord(null)}
-                aria-label="Close credential preview"
-                className="min-w-[40px] min-h-[40px] rounded-xl bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] flex items-center justify-center cursor-pointer shrink-0"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {previewRecord.image && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setModalZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
+                      aria-label="Zoom out certificate"
+                      className="min-w-[36px] min-h-[36px] rounded-xl bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] flex items-center justify-center cursor-pointer"
+                    >
+                      <ZoomOut className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setModalZoom((z) => Math.min(2.25, Number((z + 0.25).toFixed(2))))}
+                      aria-label="Zoom in certificate"
+                      className="min-w-[36px] min-h-[36px] rounded-xl bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] flex items-center justify-center cursor-pointer"
+                    >
+                      <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    {modalZoom > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setModalZoom(1)}
+                        aria-label="Reset certificate zoom"
+                        className="min-w-[36px] min-h-[36px] rounded-xl bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] flex items-center justify-center cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </>
+                )}
+
+                <button
+                  ref={closeModalRef}
+                  type="button"
+                  onClick={() => setPreviewRecord(null)}
+                  aria-label="Close credential preview"
+                  className="min-w-[40px] min-h-[40px] rounded-xl bg-gray-100 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#00E5FF] flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             {previewRecord.image ? (
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#06070A] border border-gray-200 dark:border-[#2A3441]">
-                <Image
-                  src={previewRecord.image}
-                  alt={`Certificate document for ${previewRecord.title}`}
-                  fill
-                  sizes="(max-width: 768px) 95vw, 720px"
-                  className="object-contain p-2"
-                />
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-auto bg-[#06070A] border border-gray-200 dark:border-[#2A3441]">
+                <div
+                  className="relative w-full h-full transition-transform duration-200 origin-center"
+                  style={{ transform: `scale(${modalZoom})` }}
+                >
+                  <Image
+                    src={previewRecord.image}
+                    alt={`Certificate document for ${previewRecord.title}`}
+                    fill
+                    sizes="(max-width: 768px) 95vw, 820px"
+                    className="object-contain p-2"
+                  />
+                </div>
               </div>
             ) : previewRecord.pdfUrl ? (
               <div className="p-6 rounded-2xl bg-gray-50 dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] text-center space-y-3">

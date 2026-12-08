@@ -724,7 +724,7 @@ export default function Navbar({ profile, onUpdateProfile, recruiterMode, onTogg
                     { label: "All 13 Creative Galleries", route: "/gallery", icon: "🏛️", badge: "Directory" },
                     { label: "68-Work Graphic & Print Vault", route: "/photoshop", icon: "🖨️", badge: "Archive" },
                     { label: "Motion & Film Lab", route: "/motion", icon: "🎞️", badge: "4K Video" },
-                    { label: "My Journey", route: "/journey", icon: "🧭", badge: "6 Chapters" },
+                    { label: "My Journey", route: "/journey", icon: "🧭", badge: "5 Chapters" },
                     { label: "About, Timeline & Skills", route: "/about", icon: "⏳", badge: "Credentials" },
                     { label: "AI Lab, Websites & Decks", route: "/experiments", icon: "🧪", badge: "R&D" },
                     { label: "Get In Touch", route: "/contact", icon: "✉️", badge: "Inquire" },

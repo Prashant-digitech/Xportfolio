@@ -43,12 +43,12 @@ export default function StarLightningCard({
 }: StarLightningCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-  const { preferences } = usePortfolio();
+  const { preferences, mounted } = usePortfolio();
   const [hovered, setHovered] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [spot, setSpot] = useState({ x: 50, y: 50 });
 
-  const fxDisabled = prefersReduced || preferences.motion === "minimal";
+  const fxDisabled = mounted && (Boolean(prefersReduced) || preferences.motion === "minimal");
   const palette = ACCENT_MAP[accent];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {

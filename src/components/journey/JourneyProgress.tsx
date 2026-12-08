@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "framer-motion";
 import { JOURNEY_CHAPTERS } from "@/data/journey/journeyData";
+import { usePortfolio } from "@/components/PortfolioContext";
 
 interface JourneyProgressProps {
   activeChapterId: string;
@@ -15,6 +16,8 @@ export default function JourneyProgress({
   onSelectChapter,
 }: JourneyProgressProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { preferences, mounted } = usePortfolio();
+  const instant = mounted && (Boolean(prefersReducedMotion) || preferences.motion !== "full");
   const activeIdx = Math.max(
     0,
     JOURNEY_CHAPTERS.findIndex((c) => c.id === activeChapterId)
@@ -22,7 +25,7 @@ export default function JourneyProgress({
 
   // Path length normalized to 1000 for crisp stroke-dashoffset control
   const totalLen = 1000;
-  const dashOffset = prefersReducedMotion
+  const dashOffset = instant
     ? 0
     : Math.max(0, totalLen - (scrollProgress / 100) * totalLen);
 
@@ -35,7 +38,7 @@ export default function JourneyProgress({
         <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] shrink-0">
           <span>Path Progress</span>
           <span className="text-[#4B5563] dark:text-[#94A3B8]">
-            {String(activeIdx + 1).padStart(2, "0")} / 06
+            {String(activeIdx + 1).padStart(2, "0")} / {String(JOURNEY_CHAPTERS.length).padStart(2, "0")}
           </span>
         </div>
 
@@ -71,7 +74,7 @@ export default function JourneyProgress({
               strokeDasharray={totalLen}
               strokeDashoffset={dashOffset}
               style={{
-                transition: prefersReducedMotion ? "none" : "stroke-dashoffset 140ms linear",
+                transition: instant ? "none" : "stroke-dashoffset 140ms linear",
               }}
             />
             {JOURNEY_CHAPTERS.map((chap, idx) => {

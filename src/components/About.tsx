@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { 
   Phone, Mail, MapPin, Calendar, Download, Layers, Film, PenTool,
   Award, BookOpen, Cpu, Lightbulb, Target, Users, RefreshCw, Handshake,
   CheckCircle, ArrowUpRight, Sparkles, FileText, ExternalLink, Code2, Palette,
-  Eye, Maximize2, X
+  Eye, Maximize2, X, Compass
 } from "lucide-react";
 
 import { ProfileData } from "@/app/page";
@@ -463,6 +464,14 @@ export default function About({ profile }: AboutProps) {
                   >
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
+
+                  <Link
+                    href="/journey"
+                    className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-[#003882]/30 dark:border-[#00E5FF]/35 bg-[#003882]/10 dark:bg-[#00E5FF]/10 text-[#003882] dark:text-[#00E5FF] hover:bg-[#003882] hover:text-white dark:hover:bg-[#00E5FF] dark:hover:text-[#06070A] font-bold uppercase tracking-wider text-xs transition-all"
+                  >
+                    <Compass className="w-4 h-4" aria-hidden="true" />
+                    <span>My Journey</span>
+                  </Link>
                 </div>
 
                 <div className="flex items-center gap-2 text-[10px] font-mono text-slate-500">

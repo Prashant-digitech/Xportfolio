@@ -42,19 +42,44 @@ export interface JourneyTimelineRecord {
   highlights?: string[];
 }
 
+export interface ChapterAssetPreview {
+  title: string;
+  subtitle: string;
+  image: string;
+  href: string;
+  tag: string;
+}
+
 export interface JourneyChapter {
   id: string;
   number: string;
   shortLabel: string;
   title: string;
+  themeLine: string;
   subtitle: string;
   period: string;
   story: string;
   illustration: string;
+  mobileIllustration: string;
+  particleMapUrl: string;
   illustrationAlt: string;
   chapterBadge: string;
+  layout: "right" | "left" | "wide" | "ecosystem";
+  accentColor: string;
+  secondaryAccent: string;
+  transitionText: string;
   keyPoints: string[];
+  achievements: string[];
   recordIds: string[];
+  relatedAssets?: ChapterAssetPreview[];
+}
+
+export interface JourneyCounterStat {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+  detail: string;
 }
 
 export interface CreativeMilestoneProject {
@@ -76,149 +101,357 @@ export interface JourneyRoadmapPhase {
   anchorId: string;
 }
 
+export const JOURNEY_COUNTERS: JourneyCounterStat[] = [
+  {
+    id: "counter-experience",
+    value: 10,
+    suffix: "+",
+    label: "Years of Experience",
+    detail: "Cross-disciplinary engineering, teaching, creative direction & product craft",
+  },
+  {
+    id: "counter-students",
+    value: 500,
+    suffix: "+",
+    label: "Students Trained",
+    detail: "Design, UI/UX, and Web cohorts mentored across Delhi & Vadodara",
+  },
+  {
+    id: "counter-credentials",
+    value: 17,
+    suffix: "",
+    label: "Verified Credentials",
+    detail: "B.E., M.Tech. Silver Medal (VTU), Google UX, Azure AI, EY, Arena & Cisco",
+  },
+  {
+    id: "counter-works",
+    value: 112,
+    suffix: "+",
+    label: "Curated Works",
+    detail: "12 UI/UX studies, 13 exhibition galleries, and 10 4K motion & VFX reels",
+  },
+];
+
 export const JOURNEY_AT_A_GLANCE = [
   {
-    label: "Academic Foundation",
+    label: "Established Experience",
+    value: "10+ Years",
+    detail: "Continuous evolution across engineering, education, visual design & UX systems",
+  },
+  {
+    label: "Academic Distinction",
     value: "B.E. & M.Tech.",
-    detail: "First Class B.E. (Gujarat Univ.) & M.Tech. Silver Medal / 2nd Rank (VTU)",
+    detail: "First Class B.E. (Gujarat Univ.) & M.Tech. Silver Medal / Rank 2 (VTU)",
   },
   {
     label: "Teaching & Mentorship",
-    value: "500+ Learners",
-    detail: "Design, UI/UX & Web Development cohorts across Delhi & Vadodara",
-  },
-  {
-    label: "Dedicated Design Craft",
-    value: "3+ Years",
-    detail: "12 UI/UX studies, 112 gallery artworks & 10 4K motion reels",
+    value: "500+ Trained",
+    detail: "Air Force School, Red & White Multimedia, and Ducat Pvt. Ltd. cohorts",
   },
   {
     label: "Verified Credentials",
     value: "17 Records",
-    detail: "Google UX, Microsoft Azure AI/AZ-900, EY, Arena, Cisco & academic files",
+    detail: "Original degrees, certificates, and offer letters preserved in archive",
   },
 ];
 
 export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
-    id: "chapter-foundations",
+    id: "chapter-01-foundation",
     number: "01",
-    shortLabel: "Foundations",
-    title: "The Beginning — Curiosity to Capability",
-    subtitle: "Analytical curiosity, science schooling, and mechanical systems thinking",
-    period: "2003 – 2007",
+    shortLabel: "Foundation",
+    title: "The Foundation",
+    themeLine: "ENGINEERING THE THINKING.",
+    subtitle: "Analytical discipline, mechanical blueprints, and systems optimization",
+    period: "2003 – 2014",
     story:
-      "Every meaningful journey begins with curiosity. Senior secondary science studies at Kendriya Vidyalaya No. 1 (Baroda) and four years of Mechanical Engineering at Parul Institute of Engineering & Technology (Gujarat University) forged a disciplined analytical mindset—turning curiosity about how physical systems work into structured technical capability.",
-    illustration: "/illustrations/journey/journey-foundations.svg",
+      "Every great creation begins with understanding how things work. My journey began with engineering, where I developed the discipline of analytical thinking, structured problem-solving, and understanding complex physical and production systems—culminating in an M.Tech. in Production Management (University 2nd Rank & Silver Medal at VTU).",
+    illustration: "/images/journey/chapter-01-foundation.webp",
+    mobileIllustration: "/images/journey/chapter-01-foundation-mobile.webp",
+    particleMapUrl: "/images/journey/chapter-01-foundation-particles.json",
     illustrationAlt:
-      "Editorial illustration of the explorer studying at a sunlit desk with books and distant mountains through a window.",
-    chapterBadge: "Chapter 01 // Curiosity & Engineering Roots",
+      "Cinematic 3D illustration of a mechanical engineering workshop where illuminated blueprints transform into glowing cyan digital particles.",
+    chapterBadge: "Chapter 01 // The Foundation",
+    layout: "right",
+    accentColor: "#00E5FF",
+    secondaryAccent: "#F5BA42",
+    transitionText:
+      "Mechanical blueprints gradually dissolve into luminous particles, carrying analytical rigor into the next chapter.",
     keyPoints: [
-      "CBSE Senior School Certificate (Mathematics, Physics, Chemistry, Biology) — KV No. 1 Baroda (2003)",
-      "Hands-on CNC Programming training under Govt. of Gujarat Hi-Tech Training Scheme (Jan 2007)",
       "B.E. Mechanical Engineering (First Class, 2003–2007) — Parul Institute / Gujarat University",
+      "M.Tech. Production Management (2010–2012, VTU) — First Class with Distinction, University 2nd Rank & Silver Medal",
+      "CNC Programming (Govt. of Gujarat, 2007), Pro/ENGINEER CADD (2009), C/C++ Grade A (2014)",
+      "Service Engineer at Cosmos Enterprises (Aug 2007 – Nov 2008) & Technical Support at MSM Hydropneumatic (Apr 2013 – Mar 2014)",
     ],
-    recordIds: ["edu-cbse-12", "cert-cnc-2007", "deg-be-mech"],
+    achievements: [
+      "VTU University Rank 2 & Silver Medal",
+      "Top 500 PGCET & Top 800 GCET",
+      "First Class B.E. & Distinction M.Tech.",
+    ],
+    recordIds: [
+      "edu-cbse-12",
+      "deg-be-mech",
+      "deg-mtech-vtu",
+      "cert-cnc-2007",
+      "cert-proe-2009",
+      "emp-cosmos",
+      "emp-msm",
+      "cert-cpp-2014",
+    ],
   },
   {
-    id: "chapter-education",
+    id: "chapter-02-educator",
     number: "02",
-    shortLabel: "MTech & Beyond",
-    title: "Deepening Knowledge — MTech & Beyond",
-    subtitle: "Systems optimization, academic excellence, and continuous technical upskilling",
-    period: "2009 – 2019",
-    story:
-      "Learning became more than a requirement. It became a way to understand systems, solve problems, and build a stronger technical foundation—from parametric 3D CAD modeling and a First Class with Distinction M.Tech. in Production Management (University Second Rank / Silver Medal at VTU) to C/C++ programming and Cisco network routing.",
-    illustration: "/illustrations/journey/journey-education.svg",
-    illustrationAlt:
-      "Editorial illustration of a modern university campus colonnade with the explorer carrying academic books.",
-    chapterBadge: "Chapter 02 // Systems & Academic Distinction",
-    keyPoints: [
-      "Top 500 PGCET (Karnataka, 2010) & Top 800 GCET (Gujarat, 2010) entrance rankings",
-      "M.Tech. Production Management (VTU, 2010–2012) — First Class with Distinction, University 2nd Rank / Silver Medal",
-      "Parametric CADD Pro/Engineer (2009), C/C++ Grade A (2014), and Cisco CCNA R&S Training (2018)",
-    ],
-    recordIds: ["cert-proe-2009", "deg-mtech-vtu", "cert-cpp-2014", "cert-ccna-2018"],
-  },
-  {
-    id: "chapter-professional",
-    number: "03",
-    shortLabel: "Professional Practice",
-    title: "Applying Learning — Professional Foundations",
-    subtitle: "Real-world engineering support, client diagnostics, and IT consulting",
-    period: "2007 – Present",
-    story:
-      "The next chapter was about transforming knowledge into practical experience—installing and supporting precision CNC machinery at Cosmos Pvt. Ltd., handling client technical support at MSM Hydropneumatic, delivering branding and web work, and consulting on graphics, UX, and digital infrastructure at Ducat Pvt. Ltd. in Delhi.",
-    illustration: "/illustrations/journey/journey-professional.svg",
-    illustrationAlt:
-      "Editorial illustration of a modern IT consulting workspace overlooking a skyline with dual monitors.",
-    chapterBadge: "Chapter 03 // Industry Execution & Consulting",
-    keyPoints: [
-      "Service Engineer / Graduate Engineer Trainee — Cosmos Enterprises / Cosmos Pvt. Ltd., Vadodara (Aug 2007 – Nov 2008)",
-      "Tech Support — MSM Hydropneumatic (Apr 2013 – Mar 2014) handling client technical and sales diagnostics",
-      "IT Consultant — Ducat Pvt. Ltd., Delhi (Aug 2024 – Present): UI/UX & Graphics consulting, demos, and student mentoring",
-    ],
-    recordIds: ["emp-cosmos", "emp-msm", "emp-ducat"],
-  },
-  {
-    id: "chapter-teaching",
-    number: "04",
-    shortLabel: "Teaching & Mentoring",
-    title: "Sharing Knowledge — Growing Together",
-    subtitle: "Empowering 500+ learners across engineering, computing, and design craft",
+    shortLabel: "Educator",
+    title: "The Educator",
+    themeLine: "KNOWLEDGE BECOMES IMPACT.",
+    subtitle: "Transforming technical precision into classroom mentorship & creative confidence",
     period: "2009 – Present",
     story:
-      "Knowledge becomes more meaningful when it is shared. Teaching across Sigma Institute, Air Force School Pune, Red & White Multimedia, and Ducat Pvt. Ltd. created an opportunity to guide 500+ students toward practical confidence, structured design thinking, and creative independence.",
-    illustration: "/illustrations/journey/journey-mentoring.svg",
+      "Knowledge becomes more meaningful when it is shared. Teaching gave me the opportunity to transform technical understanding into practical learning, guide students, and help others discover their creative potential—from lecturing in CNC systems and teaching Computer Science at Air Force School Pune to mentoring 500+ learners in UI/UX and Graphic Design.",
+    illustration: "/images/journey/chapter-02-educator.webp",
+    mobileIllustration: "/images/journey/chapter-02-educator-mobile.webp",
+    particleMapUrl: "/images/journey/chapter-02-educator-particles.json",
     illustrationAlt:
-      "Editorial illustration of a digital classroom where the explorer mentors learners in front of illuminated design boards.",
-    chapterBadge: "Chapter 04 // Pedagogy & 500+ Mentored Students",
+      "Cinematic 3D illustration of a technology educator in a dark digital lab with glowing cyan and violet knowledge particles flowing to student workstations.",
+    chapterBadge: "Chapter 02 // The Educator",
+    layout: "left",
+    accentColor: "#00E5FF",
+    secondaryAccent: "#8B5CF6",
+    transitionText:
+      "Knowledge particles radiate into individual light trails, transforming structured instruction into visual expression.",
     keyPoints: [
-      "Lecturer — Sigma Institute (Jan 2009 – Jan 2010): CNC machine & product management instruction",
-      "PGT Computer — Air Force School, Pune (Aug 2015 – Jul 2017): Computer science pedagogy & coordination",
-      "IT Faculty — Red & White Multimedia (Jan 2023 – Nov 2023) & IT Consultant/Mentor — Ducat Pvt. Ltd. (500+ students)",
+      "Lecturer — Sigma Institute (Jan 2009 – Jan 2010): CNC systems & production workflows",
+      "PGT Computer — Air Force School, Pune (Aug 2015 – Jul 2017): Computer science curriculum & coordination",
+      "IT Faculty — Red & White Multimedia (Jan 2023 – Nov 2023): Appreciation Letter for student training",
+      "IT Consultant & Design Mentor — Ducat Pvt. Ltd., Delhi (Aug 2024 – Present): 500+ students mentored across UI/UX & Graphics",
+    ],
+    achievements: [
+      "500+ Students Trained & Mentored",
+      "Appreciation Letter — Red & White",
+      "CCNA R&S & Multi-Cohort Leadership",
     ],
     recordIds: ["teach-sigma", "teach-airforce", "teach-redwhite", "emp-ducat"],
   },
   {
-    id: "chapter-creative",
-    number: "05",
-    shortLabel: "Creative Evolution",
-    title: "A Multidisciplinary Creative Journey",
-    subtitle: "Uniting UI/UX systems, visual art, 4K motion, AI workflows, and frontend code",
+    id: "chapter-03-creative-evolution",
+    number: "03",
+    shortLabel: "Creative Studio",
+    title: "The Creative Evolution",
+    themeLine: "FROM STRUCTURE TO VISUAL EXPRESSION.",
+    subtitle: "Graphic design, brand identity, movie posters, 4K editing & motion graphics",
     period: "2020 – Present",
     story:
-      "Different disciplines began to connect. Arena Animation training in Graphics, Web Design, Video Editing, and After Effects merged with Google UX Design, Microsoft Azure AI, and modern React/Next.js engineering—evolving into a cohesive practice spanning 12 UX studies, 112 artworks, 10 4K reels, and live client production.",
-    illustration: "/illustrations/journey/journey-creative-universe.svg",
+      "Engineering taught me how to think. Creativity taught me how to communicate. My journey expanded into graphic design, branding, visual storytelling, video editing, and motion graphics—producing theatrical movie posters, editorial spreads, vector brand systems, commercial 4K reels, and live client brand collateral.",
+    illustration: "/images/journey/chapter-03-creative-evolution.webp",
+    mobileIllustration: "/images/journey/chapter-03-creative-evolution-mobile.webp",
+    particleMapUrl: "/images/journey/chapter-03-creative-evolution-particles.json",
     illustrationAlt:
-      "Editorial illustration of a multidisciplinary creative studio with UI layouts, vector Bezier paths, and motion timelines.",
-    chapterBadge: "Chapter 05 // Design × Motion × Creative Technology",
+      "Cinematic 3D studio illustration showing blueprints dissolving into colorful digital artwork, vector Bezier curves, and motion editing timelines.",
+    chapterBadge: "Chapter 03 // The Creative Evolution",
+    layout: "wide",
+    accentColor: "#3B82F6",
+    secondaryAccent: "#8B5CF6",
+    transitionText:
+      "Artwork, typography, and motion timelines crystallize into structured digital interface panels.",
     keyPoints: [
-      "Implemented Client Production: VS VERONIXX Storefront & Offline ESC/POS Terminal + ARCSI Branding & Web",
-      "Product UX Flagships: DeepAstro (16 Boards), TradeX Pro, FutureMind, PresentX, CosmosX & SecureX",
-      "Visual & Motion Archive: 112 artworks across 13 gallery rooms, 68 Photoshop masters & 10 4K reels",
+      "Arena Certified Professional in Graphics, Web Design & Development (Distinction, 2021–2022)",
+      "Audio-Video Editing (Certificate of Merit) & Visual Effects in After Effects (Arena Animation, 2022)",
+      "ARCSI Brand Identity & Frontend Delivery (2022): logo, standees, banners, stationery & website",
+      "112 curated artworks across 13 gallery rooms, 68 Photoshop masters & 10 4K motion/VFX showreels",
     ],
-    recordIds: ["freelance-arcsi", "proj-veronixx", "proj-ux-suite", "cert-google-ux", "cert-ey-ai"],
+    achievements: [
+      "112 Curated Gallery Artworks",
+      "10 4K Motion & VFX Showreels",
+      "Arena Distinction & Merit",
+    ],
+    recordIds: ["cert-arena-web", "cert-arena-video", "cert-arena-vfx", "freelance-arcsi"],
+    relatedAssets: [
+      {
+        title: "Theatrical Movie Posters",
+        subtitle: "Chiaroscuro keyart & billing blocks",
+        image: "/images/graphics/movie poster.png",
+        href: "/gallery/posters",
+        tag: "9 Posters",
+      },
+      {
+        title: "Surreal Photo Manipulation",
+        subtitle: "16-bit compositing & matte art",
+        image: "/images/graphics/my-work/magazine1.png",
+        href: "/gallery/manipulation",
+        tag: "14 Works",
+      },
+      {
+        title: "Brand Identity & Vector Systems",
+        subtitle: "Geometric marks & style guides",
+        image: "/images/illustrator/portfolio-cover.png",
+        href: "/gallery/branding",
+        tag: "Brand Lab",
+      },
+      {
+        title: "VFX & 4K Motion Reels",
+        subtitle: "Premiere Pro, After Effects & DaVinci",
+        image: "/images/vfx_showreel_thumbnail.png",
+        href: "/motion",
+        tag: "10 Reels",
+      },
+    ],
   },
   {
-    id: "chapter-future",
-    number: "06",
-    shortLabel: "The Future",
-    title: "Continuing the Journey",
-    subtitle: "Aspirations at the intersection of human-centered UX, AI, and creative technology",
-    period: "2026 & Beyond",
+    id: "chapter-04-product-thinker",
+    number: "04",
+    shortLabel: "Product Thinker",
+    title: "The Product Thinker",
+    themeLine: "DESIGNING EXPERIENCES, NOT JUST INTERFACES.",
+    subtitle: "Research, information architecture, design systems & AI-assisted workflows",
+    period: "2022 – Present",
     story:
-      "The journey continues. The next chapter focuses on building meaningful digital products, advancing AI-assisted UX architectures, mentoring emerging creators, and shipping thoughtful software where engineering precision and visual craft work as one.",
-    illustration: "/illustrations/journey/journey-future.svg",
+      "Design became more than visual expression. I began thinking about people, products, interaction systems, and the complete experience behind every digital solution—combining Google UX Design methodology, user journey mapping, tokenized Figma architectures, and Microsoft Azure AI fundamentals.",
+    illustration: "/images/journey/chapter-04-product-thinker.webp",
+    mobileIllustration: "/images/journey/chapter-04-product-thinker-mobile.webp",
+    particleMapUrl: "/images/journey/chapter-04-product-thinker-particles.json",
     illustrationAlt:
-      "Editorial illustration of the explorer standing on a mountain viewpoint looking toward a luminous sunrise horizon.",
-    chapterBadge: "Chapter 06 // Horizon & Aspirations",
+      "Cinematic 3D illustration of a designer before floating glass wireframes, user journey diagrams, and luminous AI UX network connections.",
+    chapterBadge: "Chapter 04 // The Product Thinker",
+    layout: "right",
+    accentColor: "#00E5FF",
+    secondaryAccent: "#8B5CF6",
+    transitionText:
+      "Floating design interfaces connect through glowing luminous lines, forming an interconnected product ecosystem.",
     keyPoints: [
-      "Creative Technology & Production Engineering with React, Next.js, TypeScript, and Design Tokens",
-      "Human-Centered AI Experiences that pair transparent control with low cognitive load",
-      "Creative Education & Open Design Systems that elevate both teams and learners",
+      "Google UX Design Professional Certificate (8 Courses, 2026) — Empathize, Wireframe, Prototype & Test",
+      "Microsoft Certified: Azure AI Fundamentals (AI-900) & Azure Fundamentals (AZ-900) (2024)",
+      "EY & Microsoft AI Skills Passport (2026) & Data Visualization With Power BI (2024)",
+      "Lo-Fi to Mid-Fi to High-Fi progressions, design token hierarchies & interactive UX heuristic audits",
     ],
-    recordIds: [],
+    achievements: [
+      "Google 8-Course UX Certificate",
+      "Microsoft AI-900 & AZ-900 Certified",
+      "12 End-to-End UX Case Studies",
+    ],
+    recordIds: ["cert-google-ux", "cert-azure-ai", "cert-azure-az900", "cert-ey-ai", "cert-powerbi-2024"],
+    relatedAssets: [
+      {
+        title: "PresentX Lo-Fi Wireframes",
+        subtitle: "Structural outline-to-slide IA",
+        image: "/images/ux/presentx/presenterx_lofi_wireframe.png",
+        href: "/ux?project=presentx",
+        tag: "Wireframes",
+      },
+      {
+        title: "PresentX Design System",
+        subtitle: "Tokenized palette, type & elevation",
+        image: "/images/ux/presentx/presenterx_design_system.png",
+        href: "/ux?project=presentx",
+        tag: "Design Tokens",
+      },
+      {
+        title: "DeepAstro User Journey Flows",
+        subtitle: "Multi-flow Vedic guidance architecture",
+        image: "/images/ux/deepastro-user-journey-flows.jpg",
+        href: "/ux?project=deepastro",
+        tag: "User Flows",
+      },
+      {
+        title: "TradeX Pro Terminal System",
+        subtitle: "Obsidian signal tokens & WCAG AA",
+        image: "/images/ux/tradex/case-study-preview.png",
+        href: "/ux?project=tradex",
+        tag: "Fintech UX",
+      },
+    ],
+  },
+  {
+    id: "chapter-05-builder",
+    number: "05",
+    shortLabel: "The Builder",
+    title: "The Builder",
+    themeLine: "TURNING IDEAS INTO DIGITAL PRODUCTS.",
+    subtitle: "Uniting engineering precision, design craft, AI workflows & production code",
+    period: "2024 – Present",
+    story:
+      "Today, I bring together engineering thinking, teaching experience, visual craftsmanship, product design, and emerging technologies to conceptualize and build meaningful digital experiences—spanning celestial AI intelligence, quantitative fintech terminals, security consoles, operating systems, and live commercial retail software.",
+    illustration: "/images/journey/chapter-05-builder.webp",
+    mobileIllustration: "/images/journey/chapter-05-builder-mobile.webp",
+    particleMapUrl: "/images/journey/chapter-05-builder-particles.json",
+    illustrationAlt:
+      "Monumental cinematic 3D illustration of a designer overlooking an interconnected universe of floating product worlds and converging particle streams.",
+    chapterBadge: "Chapter 05 // The Builder",
+    layout: "ecosystem",
+    accentColor: "#00E5FF",
+    secondaryAccent: "#3B82F6",
+    transitionText:
+      "All five chapters emit luminous particle streams converging into one unified P monogram constellation.",
+    keyPoints: [
+      "Production Retail Software: VS VERONIXX web commerce + offline SQLite ESC/POS thermal billing",
+      "Flagship AI & Fintech UX Systems: DeepAstro (16 Boards), TradeX Pro, PresentX, SecureX, FutureMind, CosmosX & DesignOS",
+      "Frontend Stack & Certifications: Next.js, React, TypeScript, Tailwind CSS, JavaScript (LearnVern), CSS & HTML",
+      "Early Product Exploration: JobOS career clarity sketches & XPortfolio Living Creative Universe",
+    ],
+    achievements: [
+      "VS VERONIXX Live Retail POS",
+      "8+ Flagship Digital Product Ecosystems",
+      "Full-Stack React / Next.js Execution",
+    ],
+    recordIds: ["proj-veronixx", "proj-ux-suite", "cert-js-learnvern", "cert-css-2024", "cert-html-2021"],
+    relatedAssets: [
+      {
+        title: "DeepAstro",
+        subtitle: "Celestial intelligence & 16-board cosmic UX",
+        image: "/images/ux/deepastro/DeepAstro-page-01.png",
+        href: "/ux?project=deepastro",
+        tag: "Celestial AI",
+      },
+      {
+        title: "TradeX Pro",
+        subtitle: "Financial intelligence & order-depth visualization",
+        image: "/images/ux/tradex/case-study-preview.png",
+        href: "/ux?project=tradex",
+        tag: "FinTech HUD",
+      },
+      {
+        title: "PresentX",
+        subtitle: "Presentation systems & AI deck storytelling",
+        image: "/images/ux/presentx/presenterx_highfi_dashboard.png",
+        href: "/ux?project=presentx",
+        tag: "Slide OS",
+      },
+      {
+        title: "DesignOS",
+        subtitle: "Connected AI knowledge & telemetry OS",
+        image: "/images/ux/projects/Ux projects overview.png",
+        href: "/ux?project=designos",
+        tag: "Knowledge OS",
+      },
+      {
+        title: "FutureMind",
+        subtitle: "Adaptive career intelligence & skill mapping",
+        image: "/images/ux/futuremind/overview-case-study.png",
+        href: "/ux?project=futuremind",
+        tag: "Career AI",
+      },
+      {
+        title: "JobOS (Concept Sketch)",
+        subtitle: "Early career & opportunity discovery mark",
+        image: "/images/ux/jobos/sketch-logo.png",
+        href: "/ux?project=futuremind",
+        tag: "Concept Origin",
+      },
+      {
+        title: "SecureX",
+        subtitle: "Zero-trust cybersecurity & assessment console",
+        image: "/images/ux/projects/secureX.png",
+        href: "/ux?project=securex",
+        tag: "Security SOC",
+      },
+      {
+        title: "VS VERONIXX",
+        subtitle: "Production business storefront & offline POS",
+        image: "/images/clients/veronixx/veronixx.png",
+        href: "/ux?project=veronixx",
+        tag: "Live Production",
+      },
+    ],
   },
 ];
 
@@ -774,35 +1007,35 @@ export const CREATIVE_MILESTONE_PROJECTS: CreativeMilestoneProject[] = [
 export const JOURNEY_ROADMAP_PHASES: JourneyRoadmapPhase[] = [
   {
     phase: "Phase 01",
-    period: "2003 – 2007",
-    title: "Engineering Foundations",
-    focus: "Senior schooling (CBSE) & Mechanical Engineering (B.E. First Class, Gujarat Univ.)",
-    disciplines: ["Mathematics", "CAD", "CNC Programming"],
-    anchorId: "chapter-foundations",
+    period: "2003 – 2014",
+    title: "Engineering Foundations & M.Tech. Distinction",
+    focus: "CBSE XII, B.E. Mechanical (Gujarat Univ.), VTU M.Tech. Silver Medal / Rank 2, Cosmos & MSM",
+    disciplines: ["Mechanical CAD", "Production Management", "CNC & C++"],
+    anchorId: "chapter-01-foundation",
   },
   {
     phase: "Phase 02",
-    period: "2007 – 2014",
-    title: "Industry Support & M.Tech. Distinction",
-    focus: "Cosmos Enterprises, Sigma Lecturer, VTU M.Tech. Silver Medal / 2nd Rank & MSM Support",
-    disciplines: ["Production Management", "Pro/ENGINEER", "C / C++"],
-    anchorId: "chapter-education",
+    period: "2009 – Present",
+    title: "Educator & Technical Mentor",
+    focus: "Sigma Institute, Air Force School Pune, Red & White Multimedia, and Ducat Pvt. Ltd. (500+ mentored)",
+    disciplines: ["CS Pedagogy", "Design Critique", "500+ Learners"],
+    anchorId: "chapter-02-educator",
   },
   {
     phase: "Phase 03",
-    period: "2015 – 2022",
-    title: "Teaching & Visual Media Pivot",
-    focus: "PGT Computer (Pune), CCNA R&S, Arena Animation Distinction & ARCSI Brand/Web",
-    disciplines: ["Teaching", "Graphic Design", "Video & VFX"],
-    anchorId: "chapter-teaching",
+    period: "2020 – Present",
+    title: "Creative Studio & Visual Storytelling",
+    focus: "Arena Animation Distinction & Merit, ARCSI Brand/Web, 112 Artworks & 10 4K Showreels",
+    disciplines: ["Brand Identity", "Movie Posters", "Motion & VFX"],
+    anchorId: "chapter-03-creative-evolution",
   },
   {
     phase: "Phase 04",
-    period: "2023 – Present",
-    title: "UX Systems, Mentorship & Creative Tech",
-    focus: "Red & White Faculty, Ducat IT Consultant (500+ mentored), Google UX, Azure AI, VS Veronixx & 12 UX Studies",
-    disciplines: ["UI/UX Design", "Next.js & React", "AI Workflows"],
-    anchorId: "chapter-creative",
+    period: "2022 – Present",
+    title: "Product Thinking & Digital Building",
+    focus: "Google UX, Azure AI-900/AZ-900, EY AI Passport, VS Veronixx POS & 12 Product UX Studies",
+    disciplines: ["UI/UX Systems", "AI Workflows", "Next.js & React"],
+    anchorId: "chapter-05-builder",
   },
 ];
 

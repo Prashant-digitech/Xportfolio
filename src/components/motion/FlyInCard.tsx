@@ -59,7 +59,7 @@ export default function FlyInCard({
   onArrive,
 }: FlyInCardProps) {
   const prefersReduced = useReducedMotion();
-  const { preferences } = usePortfolio();
+  const { preferences, mounted } = usePortfolio();
   const [arrived, setArrived] = useState(false);
   const [flashActive, setFlashActive] = useState(false);
   const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -73,7 +73,7 @@ export default function FlyInCard({
     };
   }, []);
 
-  const motionDisabled = prefersReduced || preferences.motion === "minimal";
+  const motionDisabled = mounted && (Boolean(prefersReduced) || preferences.motion === "minimal");
   const resolvedDir: Exclude<FlyInDirection, "auto"> =
     direction === "auto" ? AUTO_SEQUENCE[index % AUTO_SEQUENCE.length] : direction;
 

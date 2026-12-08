@@ -60,10 +60,10 @@ export default function JourneyFinalCTA({ onBackToTop }: JourneyFinalCTAProps) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
       >
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0.92, y: 12 }}
-          whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-[#0B1220] via-[#111827] to-[#1A1F2B] border border-[#00E5FF]/35 text-white shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-6"
         >
           <div className="space-y-3 max-w-2xl">

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Briefcase, GraduationCap, Award, Users, Calendar, 
-  ChevronDown, ChevronUp, ArrowRight, CheckCircle2, Sparkles, ExternalLink
+  ChevronDown, ChevronUp, ArrowRight, CheckCircle2, Sparkles, ExternalLink, Compass
 } from "lucide-react";
 import { ProfileData } from "@/app/page";
 
@@ -199,6 +200,15 @@ export default function CareerTimeline({ profile }: CareerTimelineProps) {
           <p className="text-[#4B5563] dark:text-slate-300 mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed">
             From university Silver Medalist engineering roots to mentoring 500+ designers and architecting enterprise AI life platforms.
           </p>
+
+          <Link
+            href="/journey"
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/30 dark:border-[#00E5FF]/40 text-xs font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] hover:bg-[#003882] hover:text-white dark:hover:bg-[#00E5FF] dark:hover:text-[#06070A] transition-all"
+          >
+            <Compass className="w-4 h-4" aria-hidden="true" />
+            <span>Experience Full Interactive Career Journey</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
 
           {/* Filter Pills Separating Employment, Teaching, Projects, Certs & Education */}
           <div className="flex flex-wrap justify-center gap-2 mt-8">
