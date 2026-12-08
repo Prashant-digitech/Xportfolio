@@ -77,11 +77,12 @@ function isSkillsIntent(query: string): boolean {
 }
 
 function createWelcomeMessage(profile: ProfileData): Message {
+  const firstName = profile.name.split(" ")[0] || "Prashant";
   return {
     id: "welcome",
     sender: "bot",
     poweredBy: "local",
-    text: `Welcome! I'm ${profile.name.split(" ")[0]}'s Hybrid AI Project Search Assistant. Search any UX case study, movie poster, gallery room, 4K VFX reel, or ask about skills, credentials, and hiring.`,
+    text: `Welcome! I'm ${firstName}'s Hybrid AI Project Search Assistant. Search any UX case study, movie poster, gallery room, 4K VFX reel, or ask about skills, credentials, and hiring.`,
   };
 }
 
@@ -188,7 +189,8 @@ interface SearchResultCardProps {
   isSaved: boolean;
   onToggleSave: (shortlistId: string) => void;
   onOpen: () => void;
-  fxDisabled: boolean;
+  isInstantMotion: boolean;
+  isReducedOrMinimal: boolean;
   index: number;
 }
 
@@ -197,19 +199,28 @@ function SearchResultCard({
   isSaved,
   onToggleSave,
   onOpen,
-  fxDisabled,
+  isInstantMotion,
+  isReducedOrMinimal,
   index,
 }: SearchResultCardProps) {
   return (
     <motion.div
-      initial={fxDisabled ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={
+        isInstantMotion
+          ? false
+          : isReducedOrMinimal
+          ? { opacity: 0 }
+          : { opacity: 0, y: 8 }
+      }
+      animate={isReducedOrMinimal ? { opacity: 1 } : { opacity: 1, y: 0 }}
       transition={
-        fxDisabled
+        isInstantMotion
           ? { duration: 0 }
+          : isReducedOrMinimal
+          ? { duration: 0.12 }
           : { duration: 0.22, delay: Math.min(index * 0.04, 0.2) }
       }
-      className="group rounded-xl border border-white/12 bg-[#0B1220]/95 hover:border-[#00E5FF]/55 hover:shadow-[0_0_16px_rgba(0,229,255,0.14)] transition-all p-2.5 flex flex-col gap-2"
+      className="group rounded-xl border border-white/12 bg-[#0B1220]/95 hover:border-cyan-300/55 hover:shadow-[0_0_16px_rgba(0,229,255,0.14)] transition-all p-2.5 flex flex-col gap-2 min-w-0"
     >
       <div className="flex items-start gap-2.5 min-w-0">
         <div className="relative w-16 h-12 rounded-lg overflow-hidden bg-[#06070A] border border-white/10 shrink-0">
@@ -222,10 +233,13 @@ function SearchResultCard({
           />
         </div>
         <div className="min-w-0 flex-1">
-          <span className="inline-block px-1.5 py-0.5 rounded bg-[#00E5FF]/12 border border-[#00E5FF]/30 text-[9px] font-mono font-bold uppercase tracking-wider text-[#00E5FF] mb-0.5 max-w-full truncate">
+          <span
+            style={{ color: "#00E5FF" }}
+            className="inline-block px-1.5 py-0.5 rounded bg-[#00E5FF]/12 border border-[#00E5FF]/30 text-[9px] font-mono font-bold uppercase tracking-wider mb-0.5 max-w-full truncate"
+          >
             {item.categoryBadge}
           </span>
-          <h5 className="text-xs font-bold text-white leading-snug line-clamp-1">
+          <h5 className="keep-white text-xs font-bold text-white leading-snug line-clamp-1">
             {item.title}
           </h5>
           <p className="text-[10px] text-slate-400 leading-snug line-clamp-1">
@@ -260,7 +274,7 @@ function SearchResultCard({
               className={`px-2 py-1 rounded-lg border text-[10px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer ${
                 isSaved
                   ? "bg-[#00E5FF] text-black border-[#00E5FF]"
-                  : "bg-white/5 text-slate-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
+                  : "bg-white/5 text-slate-200 border-white/20 hover:border-cyan-300 hover:text-cyan-300"
               }`}
             >
               <Bookmark className="w-3 h-3" aria-hidden="true" />
@@ -293,8 +307,11 @@ export default function FloatingAssistant({
 }: FloatingAssistantProps) {
   const prefersReduced = useReducedMotion();
   const { isInShortlist, toggleShortlist, preferences } = usePortfolio();
-  const fxDisabled = Boolean(prefersReduced) || preferences.motion === "minimal";
-  const fullFx = !fxDisabled && preferences.motion === "full";
+  const isInstantMotion =
+    Boolean(prefersReduced) || preferences.motion === "minimal";
+  const isReducedOrMinimal =
+    isInstantMotion || preferences.motion === "reduced";
+  const fullFx = !isReducedOrMinimal && preferences.motion === "full";
 
   const [showScrollUp, setShowScrollUp] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
@@ -310,6 +327,19 @@ export default function FloatingAssistant({
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const activeControllerRef = useRef<AbortController | null>(null);
+  const msgCounterRef = useRef(0);
+
+  const nextMessageSeq = () => {
+    msgCounterRef.current += 1;
+    return `${Date.now()}-${msgCounterRef.current}`;
+  };
+
+  const closeAssistant = (restoreFocus = false) => {
+    setChatOpen(false);
+    if (restoreFocus) {
+      window.setTimeout(() => launcherRef.current?.focus(), 0);
+    }
+  };
 
   // Monitor scroll for Scroll-to-Top button visibility
   useEffect(() => {
@@ -331,13 +361,10 @@ export default function FloatingAssistant({
       }
 
       if (e.key === "Escape" && chatOpen) {
-        const focusWasInside = dialogRef.current?.contains(
-          document.activeElement
+        const focusWasInside = Boolean(
+          dialogRef.current?.contains(document.activeElement)
         );
-        setChatOpen(false);
-        if (focusWasInside) {
-          window.setTimeout(() => launcherRef.current?.focus(), 0);
-        }
+        closeAssistant(focusWasInside);
       }
     };
 
@@ -357,9 +384,9 @@ export default function FloatingAssistant({
   // Auto-scroll to latest message
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
-      behavior: fxDisabled ? "auto" : "smooth",
+      behavior: isReducedOrMinimal ? "auto" : "smooth",
     });
-  }, [messages, fxDisabled]);
+  }, [messages, isReducedOrMinimal]);
 
   // Abort any in-flight AI request on unmount
   useEffect(() => {
@@ -371,7 +398,7 @@ export default function FloatingAssistant({
   const handleScrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: fxDisabled ? "auto" : "smooth",
+      behavior: isReducedOrMinimal ? "auto" : "smooth",
     });
   };
 
@@ -404,14 +431,14 @@ export default function FloatingAssistant({
     }
 
     if (/\b(disable|exit|turn off|off)\s+recruiter(\s+mode)?\b/i.test(text)) {
-      const id = Date.now();
+      const seq = nextMessageSeq();
       onToggleRecruiterMode(false);
       setInputMsg("");
       setMessages((prev) => [
         ...prev,
-        { id: `user-${id}`, sender: "user", text },
+        { id: `user-${seq}`, sender: "user", text },
         {
-          id: `bot-${id}`,
+          id: `bot-${seq}`,
           sender: "bot",
           poweredBy: "local",
           text: "Recruiter Mode disabled. Restoring full interactive showcase and ambient animations.",
@@ -426,15 +453,15 @@ export default function FloatingAssistant({
       normalized === "enable recruiter" ||
       /\b(enable|activate|turn on|switch to)\s+recruiter(\s+mode)?\b/i.test(text)
     ) {
-      const id = Date.now();
+      const seq = nextMessageSeq();
       onToggleRecruiterMode(true);
       setInputMsg("");
       const recruiterMatches = searchPortfolio("recruiter", "all", 2);
       setMessages((prev) => [
         ...prev,
-        { id: `user-${id}`, sender: "user", text },
+        { id: `user-${seq}`, sender: "user", text },
         {
-          id: `bot-${id}`,
+          id: `bot-${seq}`,
           sender: "bot",
           poweredBy: "local",
           text: "Recruiter Mode is now active — displaying the fast-scan candidate dossier, verified credentials, and impact metrics.",
@@ -449,14 +476,14 @@ export default function FloatingAssistant({
       normalized === "resume pdf" ||
       /\b(download|open|get)\s+(my\s+)?resume(\s+pdf)?\b/i.test(text)
     ) {
-      const id = Date.now();
+      const seq = nextMessageSeq();
       setInputMsg("");
       const dossierMatches = searchPortfolio("recruiter", "all", 2);
       setMessages((prev) => [
         ...prev,
-        { id: `user-${id}`, sender: "user", text },
+        { id: `user-${seq}`, sender: "user", text },
         {
-          id: `bot-${id}`,
+          id: `bot-${seq}`,
           sender: "bot",
           poweredBy: "local",
           showResumeCard: true,
@@ -468,9 +495,9 @@ export default function FloatingAssistant({
     }
 
     // 2. Instant in-browser search (< 10ms) + local fallback synthesis
-    const stamp = Date.now();
-    const userMessageId = `user-${stamp}`;
-    const botMessageId = `bot-${stamp}`;
+    const seq = nextMessageSeq();
+    const userMessageId = `user-${seq}`;
+    const botMessageId = `bot-${seq}`;
 
     setLastSearchQuery(text);
     setInputMsg("");
@@ -581,19 +608,37 @@ export default function FloatingAssistant({
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[99] flex flex-col items-end space-y-3 sm:space-y-4">
       {/* 1. Scroll-To-Top Floating Button */}
       <AnimatePresence>
-        {showScrollUp && (
+        {showScrollUp && !chatOpen && (
           <motion.button
             type="button"
-            initial={fxDisabled ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 10 }}
-            animate={fxDisabled ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-            exit={fxDisabled ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 10 }}
-            transition={fxDisabled ? { duration: 0 } : { duration: 0.2 }}
-            whileHover={fxDisabled ? undefined : { scale: 1.08 }}
-            whileTap={fxDisabled ? undefined : { scale: 0.92 }}
+            initial={
+              isReducedOrMinimal
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.85, y: 10 }
+            }
+            animate={
+              isReducedOrMinimal
+                ? { opacity: 1 }
+                : { opacity: 1, scale: 1, y: 0 }
+            }
+            exit={
+              isReducedOrMinimal
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.85, y: 10 }
+            }
+            transition={
+              isInstantMotion
+                ? { duration: 0 }
+                : isReducedOrMinimal
+                ? { duration: 0.12 }
+                : { duration: 0.2 }
+            }
+            whileHover={isReducedOrMinimal ? undefined : { scale: 1.08 }}
+            whileTap={isReducedOrMinimal ? undefined : { scale: 0.92 }}
             onClick={handleScrollToTop}
             aria-label="Scroll to Top"
             title="Scroll to Top"
-            className="w-11 h-11 rounded-full bg-[#090D16]/90 backdrop-blur-md border border-[#F5BA42]/50 flex items-center justify-center text-[#F5BA42] cursor-pointer shadow-[0_0_16px_rgba(245,186,66,0.22)] hover:border-[#00E5FF] hover:text-[#00E5FF] hover:shadow-[0_0_20px_rgba(0,229,255,0.35)] transition-colors duration-200 z-[99]"
+            className="w-11 h-11 rounded-full bg-[#090D16]/90 backdrop-blur-md border border-[#F5BA42]/50 flex items-center justify-center text-[#F5BA42] cursor-pointer shadow-[0_0_16px_rgba(245,186,66,0.22)] hover:border-cyan-300 hover:text-cyan-300 hover:shadow-[0_0_20px_rgba(0,229,255,0.35)] transition-colors duration-200 z-[99]"
           >
             <ArrowUp className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
           </motion.button>
@@ -609,23 +654,25 @@ export default function FloatingAssistant({
             aria-modal="true"
             aria-label="PS AI Project Search Assistant"
             initial={
-              fxDisabled
+              isReducedOrMinimal
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.94, y: 18 }
             }
             animate={
-              fxDisabled
+              isReducedOrMinimal
                 ? { opacity: 1 }
                 : { opacity: 1, scale: 1, y: 0 }
             }
             exit={
-              fxDisabled
+              isReducedOrMinimal
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.94, y: 18 }
             }
             transition={
-              fxDisabled
+              isInstantMotion
                 ? { duration: 0 }
+                : isReducedOrMinimal
+                ? { duration: 0.12 }
                 : { type: "spring", stiffness: 320, damping: 26 }
             }
             className="w-[calc(100vw-2rem)] sm:w-[420px] h-[560px] max-h-[82vh] rounded-2xl p-[1.5px] bg-gradient-to-br from-[#00E5FF]/85 via-[#F5BA42]/80 to-[#00E5FF]/85 shadow-[0_18px_55px_rgba(0,0,0,0.65),0_0_34px_rgba(0,229,255,0.22)] flex flex-col overflow-hidden"
@@ -635,7 +682,10 @@ export default function FloatingAssistant({
               <div className="relative px-3.5 py-3 bg-gradient-to-r from-[#0B1220] via-[#101829] to-[#171323] border-b border-[#00E5FF]/25 flex items-center justify-between gap-2 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="relative w-9 h-9 rounded-xl p-[1px] bg-gradient-to-br from-[#00E5FF] to-[#F5BA42] shadow-[0_0_16px_rgba(0,229,255,0.35)] shrink-0">
-                    <div className="w-full h-full rounded-[11px] bg-[#060911] flex items-center justify-center text-[#00E5FF]">
+                    <div
+                      style={{ color: "#00E5FF" }}
+                      className="w-full h-full rounded-[11px] bg-[#060911] flex items-center justify-center"
+                    >
                       <Sparkles className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gradient-to-br from-[#F5BA42] to-[#00E5FF] text-black flex items-center justify-center shadow-md">
@@ -645,10 +695,13 @@ export default function FloatingAssistant({
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <h4 className="font-black text-xs tracking-wider uppercase text-white truncate">
+                      <h4 className="keep-white font-black text-xs tracking-wider uppercase text-white truncate">
                         PS AI Assistant
                       </h4>
-                      <span className="px-1.5 py-0.5 rounded bg-[#00E5FF]/15 border border-[#00E5FF]/40 text-[9px] font-mono font-bold text-[#00E5FF] uppercase">
+                      <span
+                        style={{ color: "#00E5FF" }}
+                        className="px-1.5 py-0.5 rounded bg-[#00E5FF]/15 border border-[#00E5FF]/40 text-[9px] font-mono font-bold uppercase"
+                      >
                         Hybrid
                       </span>
                     </div>
@@ -682,7 +735,7 @@ export default function FloatingAssistant({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setChatOpen(false)}
+                    onClick={() => closeAssistant(true)}
                     aria-label="Close AI Assistant"
                     title="Close AI Assistant (Esc)"
                     className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
@@ -709,7 +762,7 @@ export default function FloatingAssistant({
                       className={`px-2.5 py-1 rounded-full border text-[10px] font-mono transition-all cursor-pointer ${
                         isActive
                           ? "bg-gradient-to-r from-[#00E5FF] to-[#38BDF8] text-black font-bold border-[#00E5FF] shadow-[0_0_12px_rgba(0,229,255,0.3)]"
-                          : "bg-white/5 text-slate-300 border-white/15 hover:border-[#00E5FF]/50 hover:text-white"
+                          : "bg-white/5 text-slate-300 border-white/15 hover:border-cyan-300/50 hover:text-white"
                       }`}
                     >
                       {filter.label}
@@ -723,20 +776,23 @@ export default function FloatingAssistant({
                 role="log"
                 aria-live="polite"
                 aria-label="Assistant messages"
-                className="flex-1 min-h-0 p-3.5 overflow-y-auto space-y-3.5 no-scrollbar bg-[#060911]/80"
+                className="flex-1 min-h-0 p-3.5 overflow-y-auto overflow-x-hidden space-y-3.5 no-scrollbar bg-[#060911]/80"
               >
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`flex items-start gap-2 ${
+                    className={`flex items-start gap-2 min-w-0 ${
                       msg.sender === "user" ? "flex-row-reverse" : "flex-row"
                     }`}
                   >
                     <div
+                      style={
+                        msg.sender === "bot" ? { color: "#00E5FF" } : undefined
+                      }
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border ${
                         msg.sender === "user"
                           ? "bg-[#F5BA42]/15 border-[#F5BA42]/60 text-[#F5BA42]"
-                          : "bg-[#0E1626] border-[#00E5FF]/40 text-[#00E5FF]"
+                          : "bg-[#0E1626] border-[#00E5FF]/40"
                       }`}
                     >
                       {msg.sender === "user" ? (
@@ -752,7 +808,7 @@ export default function FloatingAssistant({
                       }`}
                     >
                       <div
-                        className={`rounded-2xl p-3 text-xs leading-relaxed ${
+                        className={`min-w-0 max-w-full break-words [overflow-wrap:anywhere] rounded-2xl p-3 text-xs leading-relaxed ${
                           msg.sender === "user"
                             ? "bg-gradient-to-r from-[#F5BA42] to-[#FCD34D] text-black font-semibold rounded-tr-none shadow-md"
                             : "bg-[#0F172A]/95 border border-white/10 text-slate-100 rounded-tl-none shadow-sm whitespace-pre-line"
@@ -761,11 +817,11 @@ export default function FloatingAssistant({
                         {msg.sender === "bot" && (msg.poweredBy || msg.isSynthesizing) && (
                           <div className="flex items-center justify-between gap-2 mb-1.5 pb-1.5 border-b border-white/8">
                             <span
-                              className={`inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider ${
-                                msg.poweredBy === "ai"
-                                  ? "text-[#00E5FF]"
-                                  : "text-[#F5BA42]"
-                              }`}
+                              style={{
+                                color:
+                                  msg.poweredBy === "ai" ? "#00E5FF" : "#F5BA42",
+                              }}
+                              className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider"
                             >
                               {msg.poweredBy === "ai" ? (
                                 <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
@@ -780,7 +836,10 @@ export default function FloatingAssistant({
                             </span>
 
                             {msg.isSynthesizing && (
-                              <span className="text-[9px] font-mono text-[#00E5FF]">
+                              <span
+                                style={{ color: "#00E5FF" }}
+                                className="text-[9px] font-mono"
+                              >
                                 Enhancing with AI…
                               </span>
                             )}
@@ -804,7 +863,10 @@ export default function FloatingAssistant({
                             className="mt-2.5 flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-gradient-to-r from-[#00E5FF]/15 via-[#11192B] to-[#F5BA42]/15 border border-[#00E5FF]/45 hover:border-[#00E5FF] transition-all"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <div className="w-8 h-8 rounded-lg bg-[#00E5FF]/20 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] shrink-0">
+                              <div
+                                style={{ color: "#00E5FF" }}
+                                className="w-8 h-8 rounded-lg bg-[#00E5FF]/20 border border-[#00E5FF]/40 flex items-center justify-center shrink-0"
+                              >
                                 <FileText className="w-4 h-4" aria-hidden="true" />
                               </div>
                               <div className="min-w-0">
@@ -832,7 +894,8 @@ export default function FloatingAssistant({
                               key={`${msg.id}-${item.id}`}
                               item={item}
                               index={idx}
-                              fxDisabled={fxDisabled}
+                              isInstantMotion={isInstantMotion}
+                              isReducedOrMinimal={isReducedOrMinimal}
                               isSaved={
                                 item.shortlistId
                                   ? isInShortlist(item.shortlistId)
@@ -869,7 +932,7 @@ export default function FloatingAssistant({
                       key={chip.label}
                       type="button"
                       onClick={() => void handleSendMessage(chip.label)}
-                      className="px-2 py-1 rounded-full border border-[#F5BA42]/30 bg-[#0F172A] hover:border-[#00E5FF] hover:text-[#00E5FF] text-[10px] font-medium text-[#F5BA42] transition-colors cursor-pointer flex items-center gap-1"
+                      className="px-2 py-1 rounded-full border border-[#F5BA42]/30 bg-[#0F172A] hover:border-cyan-300 hover:text-cyan-300 text-[10px] font-medium text-[#F5BA42] transition-colors cursor-pointer flex items-center gap-1"
                     >
                       {chip.icon === "briefcase" && (
                         <Briefcase className="w-2.5 h-2.5" aria-hidden="true" />
@@ -918,8 +981,8 @@ export default function FloatingAssistant({
       <motion.button
         ref={launcherRef}
         type="button"
-        whileHover={fxDisabled ? undefined : { scale: 1.06 }}
-        whileTap={fxDisabled ? undefined : { scale: 0.94 }}
+        whileHover={isReducedOrMinimal ? undefined : { scale: 1.06 }}
+        whileTap={isReducedOrMinimal ? undefined : { scale: 0.94 }}
         onClick={() => setChatOpen((prev) => !prev)}
         aria-label={chatOpen ? "Close AI Assistant" : "Open AI Assistant"}
         aria-expanded={chatOpen}
@@ -933,14 +996,14 @@ export default function FloatingAssistant({
           />
         )}
 
-        <span className="w-full h-full rounded-full bg-[#080C15] text-white flex items-center justify-center relative">
+        <span
+          style={{ color: "#00E5FF" }}
+          className="w-full h-full rounded-full bg-[#080C15] flex items-center justify-center relative"
+        >
           {chatOpen ? (
-            <X className="w-6 h-6 stroke-[2.5] text-[#00E5FF]" aria-hidden="true" />
+            <X className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
           ) : (
-            <MessageSquare
-              className="w-5 h-5 text-[#00E5FF]"
-              aria-hidden="true"
-            />
+            <MessageSquare className="w-5 h-5" aria-hidden="true" />
           )}
         </span>
 
