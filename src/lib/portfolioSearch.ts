@@ -224,7 +224,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/journey",
     tools: ["Design Thinking", "Systems Engineering", "Mentorship"],
     tags: ["journey", "story", "autobiography", "education", "certifications", "mtech", "teaching"],
-    shortlistId: "lab-journey",
   },
   {
     id: "lab-about",
@@ -238,7 +237,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/about",
     tools: ["Figma", "Next.js", "Photoshop CC", "After Effects"],
     tags: ["about", "skills", "universe", "philosophy", "bio", "certifications"],
-    shortlistId: "lab-about",
   },
   {
     id: "lab-experiments",
@@ -252,7 +250,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/experiments",
     tools: ["Next.js", "Canva Pro", "AI SDK", "Tailwind CSS"],
     tags: ["experiments", "ai lab", "websites", "deck", "slides", "evolution", "veronixx"],
-    shortlistId: "lab-experiments",
   },
   {
     id: "lab-recruiter",
@@ -266,7 +263,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/recruiter",
     tools: ["Resume PDF", "JD Matcher", "Portfolio Dossier"],
     tags: ["recruiter", "resume", "cv", "hire", "hiring", "cockpit", "dossier"],
-    shortlistId: "lab-recruiter",
   },
   {
     id: "lab-photoshop",
@@ -280,7 +276,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/photoshop",
     tools: ["Photoshop CC", "Illustrator CC", "Camera Raw", "InDesign CC"],
     tags: ["photoshop", "archive", "68", "graphics", "posters", "manipulation", "vault"],
-    shortlistId: "lab-photoshop",
   },
   {
     id: "lab-contact",
@@ -294,7 +289,6 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     href: "/contact",
     tools: ["Email", "LinkedIn", "Direct Inquiry"],
     tags: ["contact", "inquiries", "hire", "email", "collaboration", "message"],
-    shortlistId: "lab-contact",
   },
 ];
 
@@ -344,7 +338,7 @@ let cachedPortfolioItems: PortfolioSearchResult[] | null = null;
  */
 export function getAllPortfolioItems(): PortfolioSearchResult[] {
   if (cachedPortfolioItems) {
-    return cachedPortfolioItems;
+    return [...cachedPortfolioItems];
   }
 
   const items: PortfolioSearchResult[] = [];
@@ -426,7 +420,7 @@ export function getAllPortfolioItems(): PortfolioSearchResult[] {
   items.push(...CORE_PORTFOLIO_SECTIONS);
 
   cachedPortfolioItems = items;
-  return cachedPortfolioItems;
+  return [...cachedPortfolioItems];
 }
 
 function normalizeText(input: string): string {
@@ -567,13 +561,18 @@ export function searchPortfolio(
   filter: SearchCategoryFilter = "all",
   limit = 6
 ): PortfolioSearchResult[] {
+  const safeLimit = Math.max(0, limit);
+  if (safeLimit === 0) {
+    return [];
+  }
+
   const allItems = getAllPortfolioItems();
   const pool =
     filter === "all" ? allItems : allItems.filter((item) => item.category === filter);
 
   const normalizedQuery = normalizeText(query);
   if (!normalizedQuery) {
-    return getCuratedDefaults(pool, filter, limit);
+    return getCuratedDefaults(pool, filter, safeLimit);
   }
 
   const baseTokens = tokenizeQuery(normalizedQuery);
@@ -601,5 +600,5 @@ export function searchPortfolio(
     return a.index - b.index;
   });
 
-  return scored.slice(0, limit).map((entry) => entry.item);
+  return scored.slice(0, safeLimit).map((entry) => entry.item);
 }
