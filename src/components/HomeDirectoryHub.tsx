@@ -1,8 +1,8 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Layers,
@@ -15,12 +15,17 @@ import {
   CheckCircle2,
   GraduationCap,
   Bookmark,
+  LayoutGrid,
+  Sparkles,
 } from "lucide-react";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { uxProjectsList } from "@/data/uxProjects";
 import SmartProjectFinder from "@/components/SmartProjectFinder";
 import { usePortfolio } from "@/components/PortfolioContext";
 import { trackEvent } from "@/utils/telemetry";
+import FlyInCard from "@/components/motion/FlyInCard";
+import StarLightningCard, { type LightningAccent } from "@/components/motion/StarLightningCard";
+import CinematicSwiper from "@/components/motion/CinematicSwiper";
 
 const PORTAL_SIGNATURES: Record<string, string> = {
   deepastro: "hover:border-violet-400/70 dark:hover:border-violet-400 hover:shadow-[0_14px_40px_-10px_rgba(139,92,246,0.28)]",
@@ -29,6 +34,76 @@ const PORTAL_SIGNATURES: Record<string, string> = {
   cosmosx: "hover:border-indigo-400 dark:hover:border-indigo-400 hover:shadow-[0_14px_40px_-10px_rgba(99,102,241,0.28)]",
   veronixx: "hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-[0_14px_40px_-10px_rgba(16,185,129,0.25)]",
 };
+
+const FLAGSHIP_ACCENT: Record<string, LightningAccent> = {
+  deepastro: "violet",
+  tradex: "gold",
+  futuremind: "cyan",
+  cosmosx: "violet",
+  veronixx: "emerald",
+};
+
+type ViewMode = "grid" | "swiper";
+
+type FlagshipProject = (typeof FEATURED_UX_FLAGSHIPS)[number];
+
+interface CreativeDiscipline {
+  title: string;
+  href: string;
+  count: string;
+  desc: string;
+  image: string;
+}
+
+function ViewModeToggle({
+  mode,
+  onChange,
+  swiperFirst = false,
+  ariaLabel,
+}: {
+  mode: ViewMode;
+  onChange: (next: ViewMode) => void;
+  swiperFirst?: boolean;
+  ariaLabel: string;
+}) {
+  const options: Array<{ id: ViewMode; label: string; icon: ReactNode }> = swiperFirst
+    ? [
+        { id: "swiper", label: "3D Swiper", icon: <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> },
+        { id: "grid", label: "Grid", icon: <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" /> },
+      ]
+    : [
+        { id: "grid", label: "Grid", icon: <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" /> },
+        { id: "swiper", label: "3D Swiper", icon: <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> },
+      ];
+
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="inline-flex items-center rounded-xl bg-gray-100 dark:bg-[#111827] p-1 border border-gray-200 dark:border-[#2A3441]"
+    >
+      {options.map((opt) => {
+        const active = mode === opt.id;
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => onChange(opt.id)}
+            aria-pressed={active}
+            className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+              active
+                ? "bg-white dark:bg-[#1A1F2B] text-[#003882] dark:text-[#00E5FF] shadow-sm border border-gray-200/80 dark:border-[#00E5FF]/35"
+                : "text-gray-700 dark:text-[#CBD5E1] hover:text-[#0A0F1D] dark:hover:text-white border border-transparent"
+            }`}
+          >
+            {opt.icon}
+            <span>{opt.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 const FEATURED_UX_FLAGSHIPS = [
   {
@@ -85,10 +160,12 @@ const FEATURED_UX_FLAGSHIPS = [
 
 export default function HomeDirectoryHub() {
   const { isInShortlist, toggleShortlist } = usePortfolio();
+  const [uxViewMode, setUxViewMode] = useState<ViewMode>("grid");
+  const [disciplineViewMode, setDisciplineViewMode] = useState<ViewMode>("swiper");
   const getCat = (id: string) => CREATIVE_CATEGORIES.find((c) => c.id === id);
 
   // 12 Explicit Creative Disciplines Directory (Section 5.C)
-  const creativeDisciplines = [
+  const creativeDisciplines: CreativeDiscipline[] = [
     {
       title: "UI/UX Design",
       href: "/ux",
@@ -175,15 +252,145 @@ export default function HomeDirectoryHub() {
     },
   ];
 
+  const renderFlagshipCard = (proj: FlagshipProject, idx: number, isActive = false) => {
+    const isLead = idx === 0 && uxViewMode === "grid";
+    const saved = isInShortlist(`ux-${proj.id}`);
+    const portalClass =
+      PORTAL_SIGNATURES[proj.id] || "hover:border-[#003882] dark:hover:border-[#00E5FF]";
+
+    return (
+      <StarLightningCard
+        accent={FLAGSHIP_ACCENT[proj.id] ?? "cyan"}
+        activeFlash={isActive}
+        className="h-full rounded-2xl"
+      >
+        <div className="relative h-full">
+          <button
+            type="button"
+            onClick={() => toggleShortlist(`ux-${proj.id}`)}
+            aria-pressed={saved}
+            aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
+            className={`absolute top-3 left-28 z-30 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
+              saved
+                ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                : "bg-black/75 text-gray-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
+            }`}
+          >
+            <Bookmark className="w-3 h-3" aria-hidden="true" />
+            <span>{saved ? "Saved" : "Save"}</span>
+          </button>
+
+          <Link
+            href={`/ux?project=${proj.id}`}
+            onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
+            className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-md transition-all duration-300 ${portalClass} ${
+              isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
+            }`}
+          >
+            <div
+              className={`relative overflow-hidden bg-[#0A0E17] ${
+                isLead ? "lg:col-span-7 aspect-[16/10] lg:min-h-[340px]" : "aspect-[16/10] w-full"
+              }`}
+            >
+              <Image
+                src={proj.image}
+                alt={proj.title}
+                fill
+                sizes={isLead ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 50vw"}
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
+                SPEC // {proj.num}
+              </div>
+              <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase max-w-[125px] sm:max-w-[220px] truncate">
+                {proj.badge}
+              </div>
+            </div>
+
+            <div className={`p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4 ${isLead ? "lg:col-span-5" : ""}`}>
+              <div className="space-y-2.5">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block">
+                  {proj.discipline}
+                </span>
+                <h3 className={`${isLead ? "text-2xl sm:text-3xl" : "text-xl"} font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2`}>
+                  <span>{proj.title}</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
+                  {proj.summary}
+                </p>
+                <div className="pt-2">
+                  <span className="inline-block px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-700 dark:text-[#CBD5E1]">
+                    {proj.spec}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
+                <span className="flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  Open Case Study Deck
+                </span>
+                <span>Inspect →</span>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </StarLightningCard>
+    );
+  };
+
+  const renderDisciplineCard = (item: CreativeDiscipline, isActive = false) => (
+    <StarLightningCard accent="gold" activeFlash={isActive} className="h-full rounded-2xl">
+      <Link
+        href={item.href}
+        className="group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col"
+      >
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+          <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-extrabold text-[#00E5FF] uppercase">
+            {item.count}
+          </div>
+        </div>
+
+        <div className="p-4 flex-grow flex flex-col justify-between space-y-2.5">
+          <div>
+            <h3 className="text-base font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2">
+              <span>{item.title}</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:opacity-100" />
+            </h3>
+            <p className="text-xs text-gray-600 dark:text-[#94A3B8] mt-1 line-clamp-2 leading-relaxed">
+              {item.desc}
+            </p>
+          </div>
+
+          <div className="pt-2.5 border-t border-gray-100 dark:border-[#2A3441] text-[10px] font-mono font-bold uppercase text-[#003882] dark:text-[#00E5FF] flex items-center justify-between">
+            <span>Open Section</span>
+            <span>View →</span>
+          </div>
+        </div>
+      </Link>
+    </StarLightningCard>
+  );
+
   return (
-    <div className="bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white font-sans">
+    <div className="bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white font-sans overflow-x-clip">
       {/* ── B. SELECTED WORK (TOP 4 FLAGSHIP PROJECTS) ── */}
       <section
         id="work"
         className="py-16 sm:py-20 border-t border-gray-200 dark:border-[#2A3441]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#003882]/10 dark:bg-[#00E5FF]/10 border border-[#003882]/20 dark:border-[#00E5FF]/30 text-[#003882] dark:text-[#00E5FF] text-xs font-mono font-bold uppercase tracking-widest">
                 <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
@@ -197,105 +404,43 @@ export default function HomeDirectoryHub() {
               </p>
             </div>
 
-            <Link
-              href="/ux"
-              className="px-5 py-3 rounded-xl border border-[#003882] dark:border-[#00E5FF] bg-[#003882] hover:bg-[#002B66] dark:bg-[#00E5FF] dark:hover:bg-[#00C8E0] text-white dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-all shrink-0"
-            >
-              <span>Explore All {uxProjectsList.length} UI/UX Projects</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <ViewModeToggle
+                mode={uxViewMode}
+                onChange={setUxViewMode}
+                ariaLabel="Selected UI/UX Work view mode"
+              />
+              <Link
+                href="/ux"
+                className="px-5 py-3 rounded-xl border border-[#003882] dark:border-[#00E5FF] bg-[#003882] hover:bg-[#002B66] dark:bg-[#00E5FF] dark:hover:bg-[#00C8E0] text-white dark:text-[#06070A] font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-md transition-all shrink-0"
+              >
+                <span>Explore All {uxProjectsList.length} UI/UX Projects</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {FEATURED_UX_FLAGSHIPS.map((proj, idx) => {
-              const isLead = idx === 0;
-              const saved = isInShortlist(`ux-${proj.id}`);
-              const portalClass = PORTAL_SIGNATURES[proj.id] || "hover:border-[#003882] dark:hover:border-[#00E5FF]";
-              return (
-                <motion.div
+          {uxViewMode === "grid" ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              {FEATURED_UX_FLAGSHIPS.map((proj, idx) => (
+                <FlyInCard
                   key={proj.id}
-                  initial={{ opacity: 1, y: 0 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.3, delay: idx * 0.04 }}
-                  className={`relative ${isLead ? "md:col-span-2" : ""}`}
+                  index={idx}
+                  className={idx === 0 ? "md:col-span-2 h-full" : "h-full"}
                 >
-                  <button
-                    type="button"
-                    onClick={() => toggleShortlist(`ux-${proj.id}`)}
-                    aria-pressed={saved}
-                    aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
-                    className={`absolute top-3 left-28 z-20 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
-                      saved
-                        ? "bg-[#00E5FF] text-black border-[#00E5FF]"
-                        : "bg-black/75 text-gray-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
-                    }`}
-                  >
-                    <Bookmark className="w-3 h-3" aria-hidden="true" />
-                    <span>{saved ? "Saved" : "Save"}</span>
-                  </button>
-
-                  <Link
-                    href={`/ux?project=${proj.id}`}
-                    onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
-                    className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-md transition-all duration-300 ${portalClass} ${
-                      isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
-                    }`}
-                  >
-                    <div
-                      className={`relative overflow-hidden bg-[#0A0E17] ${
-                        isLead ? "lg:col-span-7 aspect-[16/10] lg:min-h-[340px]" : "aspect-[16/10] w-full"
-                      }`}
-                    >
-                      <Image
-                        src={proj.image}
-                        alt={proj.title}
-                        fill
-                        sizes={isLead ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 50vw"}
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
-
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
-                        SPEC // {proj.num}
-                      </div>
-                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase">
-                        {proj.badge}
-                      </div>
-                    </div>
-
-                    <div className={`p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4 ${isLead ? "lg:col-span-5" : ""}`}>
-                      <div className="space-y-2.5">
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block">
-                          {proj.discipline}
-                        </span>
-                        <h3 className={`${isLead ? "text-2xl sm:text-3xl" : "text-xl"} font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2`}>
-                          <span>{proj.title}</span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </h3>
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
-                          {proj.summary}
-                        </p>
-                        <div className="pt-2">
-                          <span className="inline-block px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-700 dark:text-[#CBD5E1]">
-                            {proj.spec}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
-                        <span className="flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                          Open Case Study Deck
-                        </span>
-                        <span>Inspect →</span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
+                  {renderFlagshipCard(proj, idx)}
+                </FlyInCard>
+              ))}
+            </div>
+          ) : (
+            <CinematicSwiper
+              items={FEATURED_UX_FLAGSHIPS}
+              keyExtractor={(proj) => proj.id}
+              variant="coverflow"
+              ariaLabel="Selected UI/UX flagship case studies"
+              renderSlide={(proj, idx, isActive) => renderFlagshipCard(proj, idx, isActive)}
+            />
+          )}
         </div>
       </section>
 
@@ -308,7 +453,7 @@ export default function HomeDirectoryHub() {
         className="py-16 sm:py-20 border-t border-gray-200 dark:border-[#2A3441] bg-gray-50/70 dark:bg-[#111827]/40"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-mono font-bold uppercase tracking-widest">
                 <Palette className="w-3.5 h-3.5" aria-hidden="true" />
@@ -322,63 +467,42 @@ export default function HomeDirectoryHub() {
               </p>
             </div>
 
-            <Link
-              href="/gallery"
-              className="px-5 py-3 rounded-xl border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] hover:border-[#00E5FF] font-extrabold text-xs uppercase tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] inline-flex items-center gap-2 shadow-sm transition-all shrink-0"
-            >
-              <Layers className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
-              <span>All {CREATIVE_CATEGORIES.length} Exhibition Rooms</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {creativeDisciplines.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.3, delay: Math.min(idx * 0.03, 0.25) }}
+            <div className="flex flex-wrap items-center gap-3">
+              <ViewModeToggle
+                mode={disciplineViewMode}
+                onChange={setDisciplineViewMode}
+                swiperFirst
+                ariaLabel="Explore All Disciplines view mode"
+              />
+              <Link
+                href="/gallery"
+                className="px-5 py-3 rounded-xl border border-gray-300 dark:border-[#2A3441] bg-white dark:bg-[#1A1F2B] hover:border-[#00E5FF] font-extrabold text-xs uppercase tracking-wider text-[#0A0F1D] dark:text-[#F8FAFC] inline-flex items-center gap-2 shadow-sm transition-all shrink-0"
               >
-                <Link
-                  href={item.href}
-                  className="group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-                    <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-extrabold text-[#00E5FF] uppercase">
-                      {item.count}
-                    </div>
-                  </div>
-
-                  <div className="p-4 flex-grow flex flex-col justify-between space-y-2.5">
-                    <div>
-                      <h3 className="text-base font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2">
-                        <span>{item.title}</span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0 opacity-70 group-hover:opacity-100" />
-                      </h3>
-                      <p className="text-xs text-gray-600 dark:text-[#94A3B8] mt-1 line-clamp-2 leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-2.5 border-t border-gray-100 dark:border-[#2A3441] text-[10px] font-mono font-bold uppercase text-[#003882] dark:text-[#00E5FF] flex items-center justify-between">
-                      <span>Open Section</span>
-                      <span>View →</span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                <Layers className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
+                <span>All {CREATIVE_CATEGORIES.length} Exhibition Rooms</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
+
+          {disciplineViewMode === "swiper" ? (
+            <CinematicSwiper
+              items={creativeDisciplines}
+              keyExtractor={(item) => item.title}
+              variant="coverflow"
+              autoplay
+              ariaLabel="Explore all 12 creative disciplines"
+              renderSlide={(item, _idx, isActive) => renderDisciplineCard(item, isActive)}
+            />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {creativeDisciplines.map((item, idx) => (
+                <FlyInCard key={item.title} index={idx} className="h-full">
+                  {renderDisciplineCard(item)}
+                </FlyInCard>
+              ))}
+            </div>
+          )}
 
           {/* Complete 13-Category Deep Links Strip */}
           <div className="p-5 rounded-2xl bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] space-y-3">

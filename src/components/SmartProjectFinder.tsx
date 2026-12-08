@@ -7,6 +7,8 @@ import { Compass, ArrowUpRight, Sparkles, Layers } from "lucide-react";
 import { uxProjectsList } from "@/data/uxProjects";
 import { CREATIVE_CATEGORIES } from "@/data/gallery/categories";
 import { trackEvent } from "@/utils/telemetry";
+import FlyInCard from "@/components/motion/FlyInCard";
+import StarLightningCard from "@/components/motion/StarLightningCard";
 
 interface FinderTrack {
   id: string;
@@ -262,7 +264,7 @@ export default function SmartProjectFinder() {
   return (
     <section
       aria-labelledby="smart-finder-heading"
-      className="py-14 sm:py-16 border-t border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#080B12] transition-colors"
+      className="py-14 sm:py-16 border-t border-gray-200 dark:border-[#2A3441] bg-white dark:bg-[#080B12] transition-colors overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header */}
@@ -337,46 +339,53 @@ export default function SmartProjectFinder() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {recommendations.map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={() => trackEvent("project_open", item.title, item.href)}
-                className="group rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col"
+            {recommendations.map((item, idx) => (
+              <FlyInCard
+                key={`${selectedTrackId}-${item.id}`}
+                index={idx}
+                className="h-full"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
-                  <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase max-w-[180px] truncate">
-                    {item.badge}
-                  </span>
-                </div>
+                <StarLightningCard accent="cyan" className="h-full rounded-2xl">
+                  <Link
+                    href={item.href}
+                    onClick={() => trackEvent("project_open", item.title, item.href)}
+                    className="group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] hover:border-[#003882] dark:hover:border-[#00E5FF] shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0E17]">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/80 border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase max-w-[180px] truncate">
+                        {item.badge}
+                      </span>
+                    </div>
 
-                <div className="p-4 flex-grow flex flex-col justify-between space-y-2.5">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block mb-1 truncate">
-                      {item.discipline}
-                    </span>
-                    <h3 className="text-sm font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-gray-600 dark:text-[#94A3B8] mt-1 line-clamp-2 leading-relaxed">
-                      {item.subtitle}
-                    </p>
-                  </div>
+                    <div className="p-4 flex-grow flex flex-col justify-between space-y-2.5">
+                      <div>
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block mb-1 truncate">
+                          {item.discipline}
+                        </span>
+                        <h3 className="text-sm font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors line-clamp-1">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-gray-600 dark:text-[#94A3B8] mt-1 line-clamp-2 leading-relaxed">
+                          {item.subtitle}
+                        </p>
+                      </div>
 
-                  <div className="pt-2.5 border-t border-gray-100 dark:border-[#2A3441] text-[10px] font-mono font-bold uppercase text-[#003882] dark:text-[#00E5FF] flex items-center justify-between">
-                    <span>Open Verified Project</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
+                      <div className="pt-2.5 border-t border-gray-100 dark:border-[#2A3441] text-[10px] font-mono font-bold uppercase text-[#003882] dark:text-[#00E5FF] flex items-center justify-between">
+                        <span>Open Verified Project</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </div>
+                    </div>
+                  </Link>
+                </StarLightningCard>
+              </FlyInCard>
             ))}
           </div>
         </div>
