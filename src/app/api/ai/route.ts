@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ai, checkAIHealth } from "@/ai";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const health = await checkAIHealth();
