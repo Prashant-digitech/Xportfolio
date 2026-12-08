@@ -725,4 +725,63 @@ html.dark .spatial-surface-3 {
   background-position: right center;
 }
 
+/* ==========================================================================
+   CINEMATIC STAR & LIGHTNING CARD TRAIL + SWIPER OVERRIDES
+   ========================================================================== */
+@keyframes lightningFlash {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+@keyframes starSparkDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--spark-x, 18px), var(--spark-y, -22px), 0) scale(1.1) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+.lightning-arc-active {
+  stroke-dasharray: 320;
+  animation: lightningFlash 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.star-spark-particle {
+  animation: starSparkDrift var(--spark-dur, 1.3s) ease-out infinite;
+  animation-delay: var(--spark-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.swiper-cinematic .swiper-pagination-bullet {
+  background: rgba(148, 163, 184, 0.55);
+  opacity: 1;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.swiper-cinematic .swiper-pagination-bullet-active {
+  background: #00e5ff;
+  transform: scale(1.35);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+}
+
+
 
