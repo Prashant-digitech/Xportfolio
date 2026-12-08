@@ -211,15 +211,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setUploadModalOpen(true);
     });
 
-    const [activeVideo, setActiveVideo] = useState<VideoPlayerPayload | null>(null);
-  const openVideoPlayer = useCallback((video: VideoPlayerPayload) => {
-    setActiveVideo(video);
-  }, []);
-  const closeVideoPlayer = useCallback(() => {
-    setActiveVideo(null);
-  }, []);
-
-  return () => {
+    return () => {
       window.removeEventListener("keydown", handleKeyDown);
       if (typeof unsubscribeElectron === "function") unsubscribeElectron();
     };
