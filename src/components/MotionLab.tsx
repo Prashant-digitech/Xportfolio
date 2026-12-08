@@ -75,7 +75,7 @@ export default function MotionLab() {
   const slowMoRef = useRef<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
-  const { isInShortlist, toggleShortlist } = usePortfolio();
+  const { isInShortlist, toggleShortlist, openVideoPlayer } = usePortfolio();
 
   /* ─── Scroll-trigger refs ─────────────────────────────── */
   const sectionRef = useRef<HTMLElement>(null);
@@ -287,9 +287,17 @@ export default function MotionLab() {
       setCinemaReelId(proj.id);
       setShowreelCinemaOpen(true);
     } else {
-      setActiveModalProject(proj);
+      openVideoPlayer({
+        title: proj.title,
+        subtitle: proj.role,
+        videoUrl: proj.videoUrl,
+        poster: proj.poster,
+        category: proj.category,
+        duration: proj.duration,
+        description: proj.description,
+      });
     }
-  }, []);
+  }, [openVideoPlayer]);
 
   /* ─── Pause inline player when project changes ────────── */
   useEffect(() => {

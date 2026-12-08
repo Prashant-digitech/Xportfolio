@@ -39,6 +39,16 @@ export const DEFAULT_PROFILE: ProfileData = {
   focus: ["AI UX", "Design Systems", "Creative Direction"],
 };
 
+export interface VideoPlayerPayload {
+  title: string;
+  subtitle?: string;
+  videoUrl: string;
+  poster?: string;
+  category?: string;
+  duration?: string;
+  description?: string;
+}
+
 interface PortfolioContextValue {
   profile: ProfileData;
   updateProfile: (next: ProfileData) => void;
@@ -67,6 +77,9 @@ interface PortfolioContextValue {
   preferences: ExperiencePreferences;
   updatePreferences: (next: ExperiencePreferences) => void;
   mounted: boolean;
+  activeVideo: VideoPlayerPayload | null;
+  openVideoPlayer: (video: VideoPlayerPayload) => void;
+  closeVideoPlayer: () => void;
 }
 
 const SHORTLIST_STORAGE_KEY = "xportfolio_session_shortlist_v1";
@@ -198,7 +211,15 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       setUploadModalOpen(true);
     });
 
-    return () => {
+    const [activeVideo, setActiveVideo] = useState<VideoPlayerPayload | null>(null);
+  const openVideoPlayer = useCallback((video: VideoPlayerPayload) => {
+    setActiveVideo(video);
+  }, []);
+  const closeVideoPlayer = useCallback(() => {
+    setActiveVideo(null);
+  }, []);
+
+  return () => {
       window.removeEventListener("keydown", handleKeyDown);
       if (typeof unsubscribeElectron === "function") unsubscribeElectron();
     };
@@ -303,6 +324,14 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const [activeVideo, setActiveVideo] = useState<VideoPlayerPayload | null>(null);
+  const openVideoPlayer = useCallback((video: VideoPlayerPayload) => {
+    setActiveVideo(video);
+  }, []);
+  const closeVideoPlayer = useCallback(() => {
+    setActiveVideo(null);
+  }, []);
+
   return (
     <PortfolioContext.Provider
       value={{
@@ -333,6 +362,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
         preferences,
         updatePreferences,
         mounted,
+        activeVideo,
+        openVideoPlayer,
+        closeVideoPlayer,
       }}
     >
       {children}

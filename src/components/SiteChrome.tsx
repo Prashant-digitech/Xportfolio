@@ -4,22 +4,21 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { usePortfolio } from "@/components/PortfolioContext";
-import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import FloatingAssistant from "@/components/FloatingAssistant";
-import SmartUploadModal from "@/components/SmartUploadModal";
-import CommandPalette from "@/components/CommandPalette";
-import VisitorJourneyNavigator from "@/components/VisitorJourneyNavigator";
-import ExperienceControlCenter from "@/components/ExperienceControlCenter";
-import RecruiterLayout from "@/components/RecruiterLayout";
 import TelemetryTracker from "@/components/TelemetryTracker";
-import AdaptiveStorytelling from "@/components/AdaptiveStorytelling";
-import MyShortlistDrawer from "@/components/MyShortlistDrawer";
 
-const BackgroundParticles = dynamic(() => import("@/components/BackgroundParticles"), {
-  ssr: false,
-});
+const BackgroundParticles = dynamic(() => import("@/components/BackgroundParticles"), { ssr: false });
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
+const FloatingAssistant = dynamic(() => import("@/components/FloatingAssistant"), { ssr: false });
+const SmartUploadModal = dynamic(() => import("@/components/SmartUploadModal"), { ssr: false });
+const CommandPalette = dynamic(() => import("@/components/CommandPalette"), { ssr: false });
+const VisitorJourneyNavigator = dynamic(() => import("@/components/VisitorJourneyNavigator"), { ssr: false });
+const ExperienceControlCenter = dynamic(() => import("@/components/ExperienceControlCenter"), { ssr: false });
+const RecruiterLayout = dynamic(() => import("@/components/RecruiterLayout"), { ssr: false });
+const AdaptiveStorytelling = dynamic(() => import("@/components/AdaptiveStorytelling"), { ssr: false });
+const MyShortlistDrawer = dynamic(() => import("@/components/MyShortlistDrawer"), { ssr: false });
+const GlobalVideoPlayerModal = dynamic(() => import("@/components/GlobalVideoPlayerModal"), { ssr: false });
 
 function resolveAtmosphere(pathname: string): string {
   if (pathname.startsWith("/ux")) return "editorial";
@@ -51,6 +50,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     preferences,
     updatePreferences,
     mounted,
+    activeVideo,
+    closeVideoPlayer,
   } = usePortfolio();
 
   return (
@@ -91,15 +92,26 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           onToggleRecruiterMode={toggleRecruiterMode}
         />
 
-        <SmartUploadModal
-          isOpen={uploadModalOpen}
-          onClose={() => setUploadModalOpen(false)}
-        />
+        {uploadModalOpen && (
+          <SmartUploadModal
+            isOpen={uploadModalOpen}
+            onClose={() => setUploadModalOpen(false)}
+          />
+        )}
 
-        <CommandPalette
-          isOpen={commandPaletteOpen}
-          onClose={() => setCommandPaletteOpen(false)}
-        />
+        {activeVideo && (
+          <GlobalVideoPlayerModal
+            video={activeVideo}
+            onClose={closeVideoPlayer}
+          />
+        )}
+
+        {commandPaletteOpen && (
+          <CommandPalette
+            isOpen={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+          />
+        )}
 
         {mounted && !recruiterMode && (
           <VisitorJourneyNavigator

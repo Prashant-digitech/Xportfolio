@@ -1,6 +1,7 @@
 "use client";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import DisciplineHero from "@/components/DisciplineHero";
 import MotionLab from "@/components/MotionLab";
 import SectionSeparator from "@/components/SectionSeparator";
 
@@ -8,15 +9,25 @@ export default function MotionPage() {
   return (
     <div className="min-h-screen pt-20 pb-16 bg-[#FAFAF7] dark:bg-[#06070A] text-[#111318] dark:text-white">
       <Breadcrumbs items={[{ label: "Motion, Video & VFX Lab" }]} backHref="/" backLabel="Home" />
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC]">
-          Motion Graphics &amp; <span className="text-[#003882] dark:text-[#00E5FF]">4K Film Lab</span>
-        </h1>
-        <p className="text-sm text-gray-600 dark:text-[#94A3B8] mt-2 max-w-2xl">
-          Commercial brand spots, movie trailers, 3D CGI compositing breakdowns, speed ramping, and multi-track sound design.
-        </p>
-      </header>
-      <MotionLab />
+      <DisciplineHero
+        badge="Video Editing & Motion"
+        title="Motion Graphics &"
+        highlight="4K Film Lab"
+        subtitle="Commercial brand spots, movie trailers, 3D CGI compositing breakdowns, speed ramping, and multi-track sound design — click any video to play it directly inside the app."
+        accentColor="#EC4899"
+        stats={[
+          { label: "4K Showreels", value: "6+" },
+          { label: "Playback", value: "In-App" },
+          { label: "Pipeline", value: "Premiere / AE" },
+        ]}
+        promptTitle="Video Editing & VFX Prompt"
+        promptText={`Act as a Senior Film Editor & Motion Director. Create a 45-second storyboard for [Brand/Topic] with beat-synced pacing cuts, 3D camera tracking callouts, LUT color-grading direction, and spatial sound design cues.`}
+        ctaLabel="Watch Video Projects"
+        ctaHref="#projects"
+      />
+      <div id="projects">
+        <MotionLab />
+      </div>
       <SectionSeparator />
     </div>
   );

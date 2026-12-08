@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import DisciplineHero from "@/components/DisciplineHero";
 import FlyerScrollOverlay from "@/components/FlyerScrollOverlay";
 
 export interface PhotoshopArtwork {
@@ -916,6 +917,23 @@ export default function PhotoshopGallery() {
         ]}
         backHref="/gallery"
         backLabel="All 13 Galleries"
+      />
+
+      <DisciplineHero
+        badge="Graphics & Print Vault"
+        title="Graphic Design &"
+        highlight="Visual Systems"
+        subtitle="68+ curated graphic design works spanning print flyers, advertising campaigns, editorial layouts, photo compositing, and retouching — filtered exclusively to Graphics."
+        accentColor="#D4A017"
+        stats={[
+          { label: "Graphic Works", value: "68+" },
+          { label: "Print Spec", value: "300 DPI" },
+          { label: "Tools", value: "PS / AI / ID" },
+        ]}
+        promptTitle="Graphics & Art Direction Prompt"
+        promptText={`Act as a Senior Brand & Print Art Director. Design a high-contrast [Flyer/Poster/Campaign] layout for [Brand] using a Swiss grid, 300 DPI CMYK hierarchy, focal typography, and clear visual scan path.`}
+        ctaLabel="Browse Graphic Works"
+        ctaHref="#projects"
       />
 
       {/* Decorative glows */}
