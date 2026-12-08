@@ -7,6 +7,11 @@ import { usePortfolio } from "@/components/PortfolioContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TelemetryTracker from "@/components/TelemetryTracker";
+import MotionProvider from "@/components/motion/MotionProvider";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import PageTransition from "@/components/motion/PageTransition";
+
+const CinematicPreloader = dynamic(() => import("@/components/motion/CinematicPreloader"), { ssr: false });
 
 const BackgroundParticles = dynamic(() => import("@/components/BackgroundParticles"), { ssr: false });
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
@@ -55,8 +60,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   } = usePortfolio();
 
   return (
-    <div data-atmosphere={atmosphere} className="xportfolio-atmosphere relative min-h-screen transition-colors duration-300">
-      <TelemetryTracker />
+    <MotionProvider>
+      <div data-atmosphere={atmosphere} className="xportfolio-atmosphere relative min-h-screen transition-colors duration-300">
+        <CinematicPreloader />
+        <ScrollProgress />
+        <TelemetryTracker />
       {mounted && preferences.motion === "full" && (
         <div aria-hidden="true" className="xportfolio-grain" />
       )}
@@ -79,7 +87,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         />
 
         <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none w-full max-w-full overflow-x-clip">
-          {recruiterMode ? <RecruiterLayout profile={profile} /> : children}
+          {recruiterMode ? <RecruiterLayout profile={profile} /> : <PageTransition>{children}</PageTransition>}
           {!recruiterMode && <AdaptiveStorytelling />}
         </main>
 
@@ -137,5 +145,6 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         />
       </div>
     </div>
+    </MotionProvider>
   );
 }
