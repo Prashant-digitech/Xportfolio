@@ -90,7 +90,7 @@ function ViewModeToggle({
             type="button"
             onClick={() => onChange(opt.id)}
             aria-pressed={active}
-            className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3 py-2 min-h-[44px] rounded-lg text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
               active
                 ? "bg-white dark:bg-[#1A1F2B] text-[#003882] dark:text-[#00E5FF] shadow-sm border border-gray-200/80 dark:border-[#00E5FF]/35"
                 : "text-gray-700 dark:text-[#CBD5E1] hover:text-[#0A0F1D] dark:hover:text-white border border-transparent"
@@ -264,79 +264,83 @@ export default function HomeDirectoryHub() {
         activeFlash={isActive}
         className="h-full rounded-2xl"
       >
-        <div className="relative h-full">
-          <button
-            type="button"
-            onClick={() => toggleShortlist(`ux-${proj.id}`)}
-            aria-pressed={saved}
-            aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
-            className={`absolute top-3 left-28 z-30 px-2.5 py-1 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
-              saved
-                ? "bg-[#00E5FF] text-black border-[#00E5FF]"
-                : "bg-black/75 text-gray-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
+        <div
+          className={`group relative h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-md transition-all duration-300 ${portalClass} ${
+            isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
+          }`}
+        >
+          <div
+            className={`relative overflow-hidden bg-[#0A0E17] ${
+              isLead ? "lg:col-span-7 aspect-[16/10] lg:min-h-[340px]" : "aspect-[16/10] w-full"
             }`}
           >
-            <Bookmark className="w-3 h-3" aria-hidden="true" />
-            <span>{saved ? "Saved" : "Save"}</span>
-          </button>
+            <Image
+              src={proj.image}
+              alt={proj.title}
+              fill
+              sizes={isLead ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 50vw"}
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
-          <Link
-            href={`/ux?project=${proj.id}`}
-            onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
-            className={`group h-full rounded-2xl overflow-hidden bg-white dark:bg-[#1A1F2B] border border-gray-200 dark:border-[#2A3441] shadow-md transition-all duration-300 ${portalClass} ${
-              isLead ? "grid grid-cols-1 lg:grid-cols-12" : "flex flex-col"
-            }`}
-          >
-            <div
-              className={`relative overflow-hidden bg-[#0A0E17] ${
-                isLead ? "lg:col-span-7 aspect-[16/10] lg:min-h-[340px]" : "aspect-[16/10] w-full"
+            <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
+              <span className="shrink-0 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
+                SPEC // {proj.num}
+              </span>
+              <span className="min-w-0 truncate px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase">
+                {proj.badge}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => toggleShortlist(`ux-${proj.id}`)}
+              aria-pressed={saved}
+              aria-label={saved ? `Remove ${proj.title} from shortlist` : `Save ${proj.title} to shortlist`}
+              className={`absolute bottom-3 right-3 z-30 px-3 py-1.5 rounded-full border backdrop-blur-md text-[10px] font-mono font-bold uppercase flex items-center gap-1 transition-all cursor-pointer ${
+                saved
+                  ? "bg-[#00E5FF] text-black border-[#00E5FF]"
+                  : "bg-black/80 text-gray-200 border-white/20 hover:border-[#00E5FF] hover:text-[#00E5FF]"
               }`}
             >
-              <Image
-                src={proj.image}
-                alt={proj.title}
-                fill
-                sizes={isLead ? "(max-width: 1024px) 100vw, 60vw" : "(max-width: 768px) 100vw, 50vw"}
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+              <Bookmark className="w-3 h-3" aria-hidden="true" />
+              <span>{saved ? "Saved" : "Save"}</span>
+            </button>
+          </div>
 
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#00E5FF] uppercase">
-                SPEC // {proj.num}
-              </div>
-              <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#F5BA42] uppercase max-w-[125px] sm:max-w-[220px] truncate">
-                {proj.badge}
+          <div className={`p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4 ${isLead ? "lg:col-span-5" : ""}`}>
+            <div className="space-y-2.5">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block">
+                {proj.discipline}
+              </span>
+              <h3 className={`${isLead ? "text-2xl sm:text-3xl" : "text-xl"} font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2`}>
+                <Link
+                  href={`/ux?project=${proj.id}`}
+                  onClick={() => trackEvent("project_open", `Home Flagship: ${proj.title}`, `/ux?project=${proj.id}`)}
+                  className="after:absolute after:inset-0 after:z-10"
+                >
+                  {proj.title}
+                </Link>
+                <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
+                {proj.summary}
+              </p>
+              <div className="pt-2">
+                <span className="inline-block px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-700 dark:text-[#CBD5E1]">
+                  {proj.spec}
+                </span>
               </div>
             </div>
 
-            <div className={`p-6 sm:p-7 flex-grow flex flex-col justify-between space-y-4 ${isLead ? "lg:col-span-5" : ""}`}>
-              <div className="space-y-2.5">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#003882] dark:text-[#00E5FF] block">
-                  {proj.discipline}
-                </span>
-                <h3 className={`${isLead ? "text-2xl sm:text-3xl" : "text-xl"} font-black uppercase tracking-tight text-[#0A0F1D] dark:text-[#F8FAFC] group-hover:text-[#003882] dark:group-hover:text-[#00E5FF] transition-colors flex items-center justify-between gap-2`}>
-                  <span>{proj.title}</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
-                  {proj.summary}
-                </p>
-                <div className="pt-2">
-                  <span className="inline-block px-2.5 py-1 rounded-lg bg-gray-100 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] text-[10px] font-mono text-gray-700 dark:text-[#CBD5E1]">
-                    {proj.spec}
-                  </span>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
-                <span className="flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                  Open Case Study Deck
-                </span>
-                <span>Inspect →</span>
-              </div>
+            <div className="pt-3 border-t border-gray-100 dark:border-[#2A3441] flex items-center justify-between text-xs font-mono font-bold text-[#003882] dark:text-[#00E5FF] uppercase">
+              <span className="flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                Open Case Study Deck
+              </span>
+              <span>Inspect →</span>
             </div>
-          </Link>
+          </div>
         </div>
       </StarLightningCard>
     );
