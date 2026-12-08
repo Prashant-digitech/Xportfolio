@@ -178,12 +178,14 @@ test.describe("Swiper, StarLightning, FlyIn & AI Search Chatbot E2E", () => {
 
     const deepAstroOpen = dialog.getByRole("link", {
       name: "Open DeepAstro",
+      exact: true,
     });
     await expect(deepAstroOpen).toBeVisible();
     await expect(deepAstroOpen).toHaveAttribute("href", "/ux?project=deepastro");
 
     const deepAstroSave = dialog.getByRole("button", {
       name: "Save DeepAstro to shortlist",
+      exact: true,
     });
     await expect(deepAstroSave).toBeVisible();
     await deepAstroSave.click();
@@ -191,6 +193,7 @@ test.describe("Swiper, StarLightning, FlyIn & AI Search Chatbot E2E", () => {
     await expect(
       dialog.getByRole("button", {
         name: "Remove DeepAstro from shortlist",
+        exact: true,
       })
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
@@ -263,7 +266,7 @@ test.describe("Swiper, StarLightning, FlyIn & AI Search Chatbot E2E", () => {
     ).toBeVisible();
 
     // 4. Navigate cleanly via clickable visual card Open link
-    await deepAstroOpen.click();
+    await deepAstroOpen.first().click();
     await expect(page).toHaveURL(/\/ux\?project=deepastro/);
     await expect(dialog).toBeHidden();
   });
