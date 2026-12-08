@@ -6,7 +6,6 @@ import type { Swiper as SwiperInstance } from "swiper";
 import {
   EffectCoverflow,
   EffectCards,
-  Navigation,
   Pagination,
   Autoplay,
   Keyboard,
@@ -54,6 +53,8 @@ export default function CinematicSwiper<T>({
 
   return (
     <div
+      role="region"
+      aria-roledescription="carousel"
       data-cinematic-swiper={variant}
       aria-label={ariaLabel}
       className={`relative swiper-cinematic overflow-x-clip ${className}`}
@@ -71,24 +72,27 @@ export default function CinematicSwiper<T>({
           <button
             type="button"
             onClick={() => swiperRef.current?.slidePrev()}
+            disabled={activeIndex === 0}
             aria-label="Previous slide"
-            className="w-9 h-9 rounded-full border border-gray-300 dark:border-[#2A3441] bg-white/90 dark:bg-[#111827]/90 hover:border-[#00E5FF] text-[#0A0F1D] dark:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-9 h-9 rounded-full border border-gray-300 dark:border-[#2A3441] bg-white/90 dark:bg-[#111827]/90 hover:border-[#00E5FF] text-[#0A0F1D] dark:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => swiperRef.current?.slideNext()}
+            disabled={activeIndex >= items.length - 1}
             aria-label="Next slide"
-            className="w-9 h-9 rounded-full border border-gray-300 dark:border-[#2A3441] bg-white/90 dark:bg-[#111827]/90 hover:border-[#00E5FF] text-[#0A0F1D] dark:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm"
+            className="w-9 h-9 rounded-full border border-gray-300 dark:border-[#2A3441] bg-white/90 dark:bg-[#111827]/90 hover:border-[#00E5FF] text-[#0A0F1D] dark:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
       <Swiper
-        modules={[EffectCoverflow, EffectCards, Navigation, Pagination, Autoplay, Keyboard, A11y]}
+        key={`${variant}-${reduceMotion ? "reduced" : "full"}-${autoplay ? "auto" : "manual"}`}
+        modules={[EffectCoverflow, EffectCards, Pagination, Autoplay, Keyboard, A11y]}
         onSwiper={(sw) => {
           swiperRef.current = sw;
         }}
@@ -96,11 +100,13 @@ export default function CinematicSwiper<T>({
           setActiveIndex(sw.realIndex);
           onSlideChange?.(sw.realIndex);
         }}
+        initialSlide={activeIndex}
+        speed={preferences.motion === "minimal" || prefersReduced ? 0 : 300}
         effect={reduceMotion ? "slide" : isCards ? "cards" : "coverflow"}
         grabCursor
-        centeredSlides={!isCards}
-        slidesPerView={isCards ? 1 : "auto"}
-        spaceBetween={isCards ? 0 : 24}
+        centeredSlides={reduceMotion || !isCards}
+        slidesPerView={isCards && !reduceMotion ? 1 : "auto"}
+        spaceBetween={isCards && !reduceMotion ? 0 : 24}
         keyboard={{ enabled: true }}
         pagination={{ clickable: true }}
         autoplay={
@@ -126,7 +132,13 @@ export default function CinematicSwiper<T>({
         {items.map((item, idx) => (
           <SwiperSlide
             key={keyExtractor(item, idx)}
-            className={isCards ? "!w-full max-w-md mx-auto" : "!w-[85%] sm:!w-[420px] lg:!w-[480px]"}
+            className={
+              isCards
+                ? reduceMotion
+                  ? "!w-full max-w-md"
+                  : "!w-full max-w-md mx-auto"
+                : "!w-[85%] sm:!w-[420px] lg:!w-[480px]"
+            }
           >
             {renderSlide(item, idx, idx === activeIndex)}
           </SwiperSlide>
