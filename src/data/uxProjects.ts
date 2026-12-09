@@ -2550,6 +2550,263 @@ export const uxProjectsList: UXProject[] = [
       ],
     },
   },
+  {
+    id: "edutrack",
+    title: "EduTrack AI",
+    subtitle: "Education Management, Student Assessment & Performance Intelligence",
+    category: "uiux",
+    featured: true,
+    credibilityBadge: "IMPLEMENTED",
+    image: "/images/ux/edutrack/dashboard.png",
+    gallery: [
+      {
+        url: "/images/ux/edutrack/dashboard.png",
+        title: "Command Center Overview Dashboard",
+        caption: "Real-time cohort analytics, skill radar, grade distribution, and priority support alerts across 6 design & tech courses.",
+      },
+      {
+        url: "/images/ux/edutrack/marks-grid.png",
+        title: "Smart Marks Entry Grid",
+        caption: "Spreadsheet-grade Tab/Enter keyboard grid with instant autosave, bulk paste, and incomplete-mark integrity protection.",
+      },
+      {
+        url: "/images/ux/edutrack/insights.png",
+        title: "Growth Insights & AI Diagnostics",
+        caption: "Automated class hurdle detection, individual coaching insights, and longitudinal progress trajectories.",
+      },
+      {
+        url: "/images/ux/edutrack/student-portal.png",
+        title: "Student Portal & Credential Hub",
+        caption: "Read-only student view with verified scorecards, attendance history, and downloadable digital credentials.",
+      },
+      {
+        url: "/images/ux/edutrack/battle-arena.png",
+        title: "Candidate Battle Arena & Hireability Match",
+        caption: "Interactive peer benchmarking and MNC placement readiness evaluation across technical & soft skills.",
+      },
+    ],
+    summary: "Centralized education management and student-performance intelligence platform combining an Excel-like Smart Marks Grid, 60-mark practical & 50-MCQ assessment engines, Google Forms/Sheets live sync, and multi-LLM AI coaching.",
+    tags: ["EdTech", "SaaS", "AI Platform", "Design Systems", "Analytics", "Desktop App"],
+    statsBadge: "IMPLEMENTED • 6 COURSES • DESKTOP & WEB",
+    recruiterSummary: {
+      project: "EduTrack AI",
+      type: "Production EdTech & Assessment Platform (React + TypeScript + Electron)",
+      contribution: "Sole Product Designer & Full-Stack Engineer — End-to-End UX, Grading Engine & AI Copilot",
+      process: "Domain Audit -> Role-Based IA -> Keyboard-First Marks Grid -> Automated Excel/Google Sync -> Production Release",
+      evidence: "Implemented desktop/web application with real cohort telemetry, 6-course ownership isolation, and automated ExcelJS/Google Apps Script sync.",
+    },
+    whyItMatters: {
+      productThinking: "Eliminated fragmented spreadsheets by unifying direct marks entry, Google Forms/Sheets sync, and automated report generation under one source of truth.",
+      uxThinking: "Designed a zero-friction keyboard-first Smart Marks Grid (Tab/Enter navigation, bulk paste, blank-cell safety) so trainers grade cohorts in seconds.",
+      designCraft: "High-contrast dark command center with Recharts visualizations, clear status badges (DRAFT/VERIFIED/PUBLISHED/INCOMPLETE), and responsive cards.",
+    },
+    caseStudy: {
+      overview: "EduTrack AI is a centralized education and student-performance monitoring platform built to manage students, courses, batches, subjects, assessments, marks, attendance, and automated reporting across UI/UX Design, Photoshop, Figma, Illustrator, Canva, and CorelDRAW.",
+      clientType: "Design & Tech Training Academy / EdTech Platform",
+      role: "Lead Product Designer & Engineer",
+      duration: "6 Weeks (End-to-End Build)",
+      tools: ["React 18", "TypeScript", "Tailwind CSS", "Recharts", "ExcelJS", "Electron", "Google Apps Script"],
+      deliverables: [
+        "Command Center Analytics Dashboard",
+        "Smart Marks Entry Grid (Spreadsheet UX)",
+        "60-Mark Practical & 50-MCQ Exam Engines",
+        "Google Forms & Sheets Live Sync",
+        "Automated ExcelJS Workbook Factory",
+        "Student Portal & Digital Credentials",
+      ],
+      metrics: [
+        { label: "Courses Isolated", value: "6", detail: "UI/UX, Figma, Photoshop, Illustrator, Canva, CorelDRAW" },
+        { label: "Assessment Modes", value: "10", detail: "MCQ, Theory, Practical, Viva, Portfolio & Final" },
+        { label: "Calculation Integrity", value: "100%", detail: "Server-side grading with zero blank-as-zero errors" },
+      ],
+      problem: {
+        statement: "Trainers juggled disconnected Google Forms, manual Excel sheets, and paper scorecards, leading to duplicate student entries, formula breaks, and delayed feedback.",
+        points: [
+          "Blank or incomplete marks were frequently counted as 0, skewing class averages and pass rates.",
+          "Switching between Google Sheets and local Excel workbooks caused version drift across batches.",
+          "Students lacked transparent visibility into skill gaps like Communication vs Technical Knowledge.",
+        ],
+        userQuote: "\"Enter Marks Once. Track Everything. Generate Reports Automatically.\"",
+      },
+      solution: {
+        statement: "Unified dual-input assessment architecture (Direct SmartMarksGrid + Google Apps Script live sync) backed by a strict calculation engine and AI coaching.",
+        highlights: [
+          { title: "Keyboard-First Smart Marks Grid", desc: "Tab/Enter cell navigation, instant autosave, bulk paste, and explicit INCOMPLETE state protection." },
+          { title: "Course Ownership Isolation", desc: "Every course maintains isolated enrollment, grading rules, Excel workbooks, and historical records." },
+          { title: "Multi-Dimension Skill Radar", desc: "Breaks down Confidence, Technical Knowledge, Communication, and Engagement to surface priority coaching needs." },
+        ],
+      },
+      research: {
+        summary: "Synthesized trainer grading workflows across 6 design cohorts (13+ UI/UX students and 50-question Photoshop MCQ evaluations) to eliminate repetitive data entry.",
+        scopeMetrics: [
+          { label: "Roles Modeled", value: "5 RBAC Tiers" },
+          { label: "Workflows Unified", value: "Marks + Sync + Reports" },
+        ],
+        personas: [
+          {
+            name: "Lead Design Trainer",
+            role: "Cohort Instructor & Evaluator",
+            goal: "Grade 15+ practical portfolios rapidly without losing data or breaking formulas.",
+            painPoint: "Manual spreadsheet copy-pasting and calculating weighted averages across 4 skill criteria.",
+          },
+          {
+            name: "Design Student",
+            role: "UI/UX & Creative Learner",
+            goal: "Understand exact strengths, skill gaps, and placement readiness.",
+            painPoint: "Receiving only a final total score without actionable breakdown.",
+          },
+        ],
+        insights: [
+          "Trainers prefer keyboard-only Tab/Enter entry over clicking dropdowns for every student row.",
+          "Incomplete evaluations must be visually flagged as INCOMPLETE rather than defaulted to zero.",
+          "Combining 4 skill axes (Confidence, Tech Knowledge, Communication, Engagement) reveals exact class hurdles.",
+        ],
+      },
+      informationArchitecture: {
+        description: "Organized into three clear functional zones in the left rail: Core Platform, Evaluation & Analytics, and Intelligence & Automation.",
+        hierarchy: [
+          "Core Platform (Overview Dashboard, Courses & Batches, Student Management, Student Portal, Identity Intelligence)",
+          "Evaluation & Analytics (Central Test Centre, Candidate Battle Arena, MNC Placement Match, Smart Marks Entry, Scorecards, Insights, Progress, Reports)",
+          "Intelligence & Automation (Google Integration, Enterprise Excel Factory, Voice Command Centre, Marksheet OCR Vision)",
+        ],
+      },
+      designSystem: {
+        theme: "High-Contrast Academic Command Dark",
+        colors: [
+          { name: "Obsidian Surface", hex: "#0B0F19", role: "Primary Application Canvas" },
+          { name: "Elevated Card", hex: "#111827", role: "Telemetry & Grid Containers" },
+          { name: "Cyan Telemetry", hex: "#06B6D4", role: "Active Focus & Primary Actions" },
+          { name: "Emerald Pass", hex: "#10B981", role: "Pass Rate & Verified Status" },
+        ],
+        typography: "Inter UI Sans + Tabular Monospace for Marks & Percentages",
+        principles: [
+          "Zero-ambiguity status badges (PASS / INCOMPLETE / VERIFIED)",
+          "Spreadsheet-grade keyboard ergonomics for rapid marks entry",
+          "Progressive disclosure from class-level radar to individual student scorecards",
+        ],
+      },
+      keyFeatures: [
+        {
+          title: "Overview Command Center",
+          desc: "Live KPI strip (Evaluated, Class Average, Highest/Lowest Score, Pass Rate, Incomplete count) paired with Skill Radar and Grade Distribution.",
+          screenImg: "/images/ux/edutrack/dashboard.png",
+          tags: ["Analytics", "Recharts", "KPIs"],
+        },
+        {
+          title: "Smart Marks Entry Grid",
+          desc: "High-speed marks matrix with automatic total, percentage, grade, and pass/incomplete computation.",
+          screenImg: "/images/ux/edutrack/marks-grid.png",
+          tags: ["Spreadsheet UX", "Autosave", "Validation"],
+        },
+        {
+          title: "Student Portal & Battle Arena",
+          desc: "Read-only student credential hub alongside peer benchmarking and MNC hireability scoring.",
+          screenImg: "/images/ux/edutrack/student-portal.png",
+          tags: ["Student Portal", "Credentials", "Hireability"],
+        },
+      ],
+      impact: {
+        summary: "Consolidated trainer grading, Google Forms/Sheets synchronization, Excel workbook generation, and AI-assisted student coaching into a single desktop & web platform.",
+        stats: [
+          { number: "6", label: "Courses Unified" },
+          { number: "100%", label: "Blank-Cell Safety" },
+          { number: "50-MCQ", label: "Exam Engine" },
+          { number: "1-Click", label: "Excel & PDF Export" },
+        ],
+      },
+    },
+  },
+  {
+    id: "jobos",
+    title: "JobOS",
+    subtitle: "AI-First Career & Job Application Operating System",
+    category: "uiux",
+    featured: false,
+    credibilityBadge: "EXPLORATION",
+    image: "/images/ux/jobos/sketch-logo.png",
+    gallery: [
+      {
+        url: "/images/ux/jobos/sketch-logo.png",
+        title: "JobOS Brandmark & Concept Identity",
+        caption: "Early conceptual brandmark and spatial workflow exploration for an AI-assisted job search operating system.",
+      },
+    ],
+    summary: "Early-stage product architecture and brandmark exploration for an AI-powered job search workspace unifying application tracking, resume tailoring, and interview prep.",
+    tags: ["Product Concept", "AI Workflow", "Career Tech", "Identity"],
+    statsBadge: "CONCEPT • CASE STUDY ARCHIVE",
+    recruiterSummary: {
+      project: "JobOS",
+      type: "Product Exploration & Identity Concept",
+      contribution: "Product Concept, Information Architecture & Brandmark Sketch",
+      process: "Problem Framing -> Concept Architecture -> Identity Sketch",
+      evidence: "Conceptual brandmark and product blueprint archived in case study portfolio.",
+    },
+    caseStudy: {
+      overview: "JobOS explores how fragmented job boards, spreadsheets, and resume versions can be unified into a single operating system with contextual AI assistance.",
+      clientType: "Self-Initiated Product Exploration",
+      role: "Product Designer",
+      duration: "2 Weeks (Concept Sprint)",
+      tools: ["Figma", "Illustrator", "System Architecture"],
+      deliverables: ["Concept Identity Mark", "Workflow Architecture", "Core Module Map"],
+      metrics: [
+        { label: "Workflow Stage", value: "Concept", detail: "Brandmark & IA Foundation" },
+      ],
+      problem: {
+        statement: "Job seekers lose track of tailored resumes, follow-up dates, and interview prep across dozens of browser tabs.",
+        points: [
+          "No unified link between job descriptions, tailored resume snapshots, and recruiter follow-ups.",
+        ],
+      },
+      solution: {
+        statement: "A modular career OS that pairs each target role with versioned proof-of-work and interview readiness checklists.",
+        highlights: [
+          { title: "Unified Role Pipeline", desc: "Tracks applications from discovery to offer with contextual notes." },
+        ],
+      },
+      research: {
+        summary: "Derived from mentoring 500+ design students navigating portfolio applications and ATS screening.",
+        personas: [
+          {
+            name: "Active Job Seeker",
+            role: "Product / UI/UX Candidate",
+            goal: "Tailor applications quickly without losing track of submissions.",
+            painPoint: "Managing 20+ open tabs and scattered PDF versions.",
+          },
+        ],
+        insights: [
+          "Candidates need one workspace connecting role requirements to relevant portfolio case studies.",
+        ],
+      },
+      informationArchitecture: {
+        description: "Three-pillar workspace: Role Pipeline, Tailored Proof-of-Work, and Interview Prep.",
+        hierarchy: ["Pipeline Board", "Role Brief & Fit Score", "Portfolio Snapshot Selector"],
+      },
+      designSystem: {
+        theme: "Editorial Minimal Dark",
+        colors: [
+          { name: "Ink Surface", hex: "#0B0F17", role: "Primary Background" },
+          { name: "Signal Cyan", hex: "#00E5FF", role: "Active Stage Accent" },
+        ],
+        typography: "Geometric Sans + Monospace Status Tags",
+        principles: ["Clarity over clutter", "Fast keyboard triage"],
+      },
+      keyFeatures: [
+        {
+          title: "JobOS Brandmark & Concept",
+          desc: "Foundational identity mark and modular operating system concept.",
+          screenImg: "/images/ux/jobos/sketch-logo.png",
+          tags: ["Identity", "Concept"],
+        },
+      ],
+      impact: {
+        summary: "Served as the conceptual precursor to PathWise and FutureMind career intelligence modules.",
+        stats: [
+          { number: "01", label: "Concept Blueprint" },
+          { number: "3", label: "Core Pillars" },
+        ],
+      },
+    },
+  },
 ];
 
 

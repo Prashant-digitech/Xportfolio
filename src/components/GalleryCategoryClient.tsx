@@ -334,6 +334,41 @@ export default function GalleryCategoryClient({ slug }: GalleryCategoryClientPro
                   {disciplinePersonality.focusText}
                 </span>
               </div>
+
+              {/* Expertise Completion & Remaining Projects Bar (Heuristic H1) */}
+              {(() => {
+                const published = category.items.length;
+                const target = Math.max(published, category.targetCount || published);
+                const remaining = Math.max(0, target - published);
+                const percent = target > 0 ? Math.min(100, Math.round((published / target) * 100)) : 100;
+                return (
+                  <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0F1624] border border-gray-200 dark:border-[#2A3441] max-w-xl space-y-2">
+                    <div className="flex items-center justify-between text-xs font-mono">
+                      <span className="font-bold text-[#0A0F1D] dark:text-white tabular-nums">
+                        {percent}% Milestone Complete ({published} / {target} works)
+                      </span>
+                      <span
+                        className={`font-bold tabular-nums ${
+                          remaining === 0
+                            ? "text-emerald-600 dark:text-emerald-400"
+                            : "text-amber-600 dark:text-amber-400"
+                        }`}
+                      >
+                        {remaining === 0 ? "Target Reached ✓" : `${remaining} more remaining`}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${percent}%`,
+                          backgroundColor: remaining === 0 ? "#10B981" : category.accent,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">

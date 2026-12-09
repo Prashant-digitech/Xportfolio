@@ -11,6 +11,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "EDITORIAL / TYPOGRAPHY / LAYOUT",
     accent: "#00E5FF",
     tags: ["Editorial", "Magazine", "Typography", "Print", "InDesign", "Layout"],
+    targetCount: 12,
     items: [
       {
         id: "mag-vogue-fashion",
@@ -160,6 +161,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "DYNAMIC / MODULAR / CAMPAIGN",
     accent: "#3B82F6",
     tags: ["Social Media", "Instagram", "Carousels", "Campaigns", "Ads"],
+    targetCount: 10,
     items: [
       {
         id: "soc-brand-post",
@@ -264,6 +266,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "CINEMATIC / DRAMATIC / LARGE TYPOGRAPHY",
     accent: "#E11D48",
     tags: ["Movie Poster", "Theatrical", "Keyart", "Cinema", "Photoshop"],
+    targetCount: 12,
     items: [
       {
         id: "post-flagship-keyart",
@@ -413,6 +416,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "IMMERSIVE / ATMOSPHERIC / MATTE ART",
     accent: "#8B5CF6",
     tags: ["Compositing", "Matte Painting", "Photo Manipulation", "Surreal", "Photoshop"],
+    targetCount: 16,
     items: [
       {
         id: "manip-solitary-cosmic",
@@ -637,6 +641,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "PRINT / STRUCTURED / DIRECT-RESPONSE",
     accent: "#D4AF37",
     tags: ["Flyer", "Print", "Brochure", "CMYK", "Marketing", "Event"],
+    targetCount: 10,
     items: [
       {
         id: "flyer-direct-response",
@@ -741,6 +746,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "SYSTEMATIC / GRID-BASED / TOKEN ARCHITECTURE",
     accent: "#10B981",
     tags: ["Branding", "Brand Identity", "Guidelines", "Stationery", "Tokens", "Illustrator"],
+    targetCount: 8,
     items: [
       {
         id: "brand-corp-architecture",
@@ -830,6 +836,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "MINIMAL / GEOMETRIC / OPTICAL BALANCE",
     accent: "#6366F1",
     tags: ["Logo", "Wordmark", "Monogram", "Vector", "Geometry", "Grid"],
+    targetCount: 10,
     items: [
       {
         id: "logo-geometric-mark",
@@ -949,6 +956,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "COMMERCIAL / PRODUCT KEYART / BILLBOARD READY",
     accent: "#F59E0B",
     tags: ["Advertising", "Commercial", "Product Ad", "Keyart", "Billboard", "Photoshop"],
+    targetCount: 12,
     items: [
       {
         id: "ad-belle-luxury",
@@ -1143,6 +1151,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "TECHNICAL / PRESERVATION / 16-BIT COLOR",
     accent: "#EC4899",
     tags: ["Retouching", "Color Grading", "Frequency Separation", "Camera Raw", "Photoshop"],
+    targetCount: 10,
     items: [
       {
         id: "ret-beauty-before-after",
@@ -1262,6 +1271,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "VISIONARY / CONCEPTUAL / FINE ART",
     accent: "#14B8A6",
     tags: ["Digital Art", "Surrealism", "Concept Art", "Illustration", "Photoshop"],
+    targetCount: 12,
     items: [
       {
         id: "art-imagination-reality",
@@ -1411,6 +1421,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "BESPOKE / TACTILE / LUXURY STATIONERY",
     accent: "#A855F7",
     tags: ["Invitation", "Stationery", "Collateral", "Gold Foil", "Event", "Print"],
+    targetCount: 10,
     items: [
       {
         id: "col-invitation-master",
@@ -1530,6 +1541,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "EXECUTIVE / STORYTELLING / STRATEGY",
     accent: "#F5C84B",
     tags: ["Presentation", "Deck", "Canva", "Product Strategy", "Slides", "Pitch"],
+    targetCount: 10,
     items: [
       {
         id: "deck-slide-01",
@@ -1649,6 +1661,7 @@ export const CREATIVE_CATEGORIES: GalleryCategory[] = [
     discipline: "VECTOR ART / BRAND COLLATERAL / PRINT PACKAGING",
     accent: "#FF9A00",
     tags: ["Illustrator CC", "Vector Art", "Brochures", "Packaging", "Brand Identity", "Print Ready"],
+    targetCount: 16,
     items: [
       {
         id: "ill-two-fold-brochure",

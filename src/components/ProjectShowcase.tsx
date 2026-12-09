@@ -377,6 +377,36 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
       year: "2026",
       valueProposition: "Tactile modal journey with atmospheric astral portal aesthetics and authentic chart calculations."
     },
+    // 12: EduTrack AI
+    {
+      num: "12",
+      title: "EduTrack AI",
+      category: "uiux",
+      description: "Centralized education management and student-performance intelligence platform combining a keyboard-first Smart Marks Grid, 60-mark practical & 50-MCQ engines, and live Google/Excel sync.",
+      img: "/images/ux/edutrack/dashboard.png",
+      caseStudy: "Explore Case Study",
+      figmaUrl: "#work",
+      uxProjectId: "edutrack",
+      statsBadge: "Implemented • 6 Courses • Desktop & Web",
+      role: "Lead Product Designer & Full-Stack Engineer",
+      year: "2026",
+      valueProposition: "Unifies trainer marks entry, automated ExcelJS/Google Sheets sync, and multi-dimension skill diagnostics."
+    },
+    // 13: JobOS
+    {
+      num: "13",
+      title: "JobOS",
+      category: "uiux",
+      description: "AI-first career and job application operating system uniting role tracking, tailored proof-of-work snapshots, and interview readiness.",
+      img: "/images/ux/jobos/sketch-logo.png",
+      caseStudy: "Explore Concept",
+      figmaUrl: "#work",
+      uxProjectId: "jobos",
+      statsBadge: "Product Concept • Case Study Archive",
+      role: "Product Designer & Identity Architect",
+      year: "2025",
+      valueProposition: "Streamlines fragmented job applications by connecting role briefs directly to versioned portfolio proof."
+    },
 
     // Real Graphics Design Works from Desktop
     { 
@@ -1189,7 +1219,7 @@ export default function ProjectShowcase({ profile }: ProjectShowcaseProps) {
               </div>
               <CinematicSwiper
                 key={`${activeFilter}-${sortOption}-${filteredProjects.length}-${filteredProjects[0]?.title ?? "empty"}`}
-                items={filteredProjects.slice(0, 12)}
+                items={filteredProjects.slice(0, 16)}
                 keyExtractor={(p) => p.title}
                 variant="coverflow"
                 ariaLabel="UI/UX Case Studies 3D Carousel"
