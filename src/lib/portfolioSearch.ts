@@ -219,7 +219,7 @@ const CORE_PORTFOLIO_SECTIONS: PortfolioSearchResult[] = [
     category: "lab",
     categoryBadge: "Portfolio Section",
     description:
-      "Illustrated autobiography tracing B.E. Mechanical Engineering and M.Tech. (University 2nd Rank / Silver Medal, VTU) through mentoring 500+ learners and senior AI-native UX product design.",
+      "Illustrated autobiography tracing B.E. Mechanical Engineering and M.Tech. (University 2nd Rank / Silver Medal, VTU) through mentoring 2,000+ learners and senior AI-native UX product design.",
     image: "/images/illustrator/about-me.png",
     href: "/journey",
     tools: ["Design Thinking", "Systems Engineering", "Mentorship"],

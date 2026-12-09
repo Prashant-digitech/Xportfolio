@@ -77,7 +77,7 @@ export default function JourneyHero({ onStartJourney, onViewRoadmap }: JourneyHe
               transition={{ duration: instant ? 0 : 0.55, delay: instant ? 0 : 0.14 }}
               className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-xl"
             >
-              An evolving journey through engineering, education, creativity, design and digital innovation. From engineering foundations to teaching 500+ learners, crafting visual stories, and shipping digital ecosystems.
+              An evolving journey through engineering, education, creativity, design and digital innovation. From engineering foundations to teaching 2,000+ learners, crafting visual stories, and shipping digital ecosystems.
             </motion.p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

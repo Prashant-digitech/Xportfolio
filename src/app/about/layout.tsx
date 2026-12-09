@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About, Career Timeline & Verified Credentials | Prashant Sisodhiya",
     description:
-      "Explore Prashant Sisodhiya's multidisciplinary journey, 500+ student teaching impact, skill constellation, and credentials.",
+      "Explore Prashant Sisodhiya's multidisciplinary journey, 2,000+ student teaching impact, skill constellation, and credentials.",
     url: "https://xportfolio-sigma.vercel.app/about",
     images: [{ url: "/images/profile/pic.png" }],
   },

@@ -115,7 +115,7 @@ export default function ClientTrust() {
     : testimonials.filter(t => t.category === activeCategory);
 
   const metrics = [
-    { title: "Students Mentored", value: "500+", label: "Ducat & design cohorts", icon: <Users className="w-5 h-5 text-[#D4AF37]" /> },
+    { title: "Students Mentored", value: "2,000+", label: "Ducat & design cohorts", icon: <Users className="w-5 h-5 text-[#D4AF37]" /> },
     { title: "Student Rating", value: "4.9/5", label: "Ducat Vikaspuri reviews", icon: <Heart className="w-5 h-5 text-neon-violet" /> },
     { title: "Course Curriculum", value: "Industry UX", label: "Figma, Adobe CC, Next.js", icon: <Activity className="w-5 h-5 text-[#D4AF37]" /> },
     { title: "Placement Rate", value: "95%+", label: "Portfolio-ready careers", icon: <Trophy className="w-5 h-5 text-neon-blue" /> },

@@ -41,7 +41,7 @@ const LENS_CONFIGS: LensDefinition[] = [
     id: "recruiter",
     label: "Recruiter Lens",
     roleTag: "Hiring · Credentials · Fit",
-    headline: "Fast-track evaluation: verified MTech academic roots, 3+ years dedicated UX/visual craft, 500+ mentored designers, and resume.",
+    headline: "Fast-track evaluation: verified MTech academic roots, 3+ years dedicated UX/visual craft, 2,000+ mentored designers, and resume.",
     emphasis: ["Introduction", "3+ Yrs Experience", "Capability DNA", "Selected Work", "Official CV", "Contact"],
     primaryRoute: { label: "Open Recruiter Hiring Cockpit", href: "/recruiter" },
     secondaryRoute: { label: "Download Resume (PDF)", href: "/resume.pdf" },

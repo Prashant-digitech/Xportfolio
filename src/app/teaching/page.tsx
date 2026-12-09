@@ -17,7 +17,7 @@ export default function TeachingPage() {
         accentColor="#10B981"
         stats={[
           { label: "Workshops", value: "25+" },
-          { label: "Students Mentored", value: "200+" },
+          { label: "Students Mentored", value: "2,000+" },
           { label: "Focus", value: "UI/UX & Motion" },
         ]}
         promptTitle="Teaching & Curriculum Prompt"

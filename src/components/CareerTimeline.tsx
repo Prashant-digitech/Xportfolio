@@ -73,17 +73,17 @@ const MILESTONES: Milestone[] = [
     title: "IT Consultant & Design Mentor",
     organization: "Ducat Pvt. Ltd. (Vikaspuri, Delhi)",
     roleType: "teaching",
-    badge: "TEACHING · 500+ MENTORED",
+    badge: "TEACHING · 2,000+ MENTORED",
     badgeColor: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
     summary: "Instructed design and digital infrastructure cohorts on UI/UX workflows, Figma auto-layout, Adobe Creative Cloud, and portfolio execution.",
     details: {
       responsibilities: [
-        "Mentored 500+ design students across practical hands-on UX research, wireframing, color theory, and typography.",
+        "Mentored 2,000+ design students across practical hands-on UX research, wireframing, color theory, and typography.",
         "Conducted structured portfolio reviews, visual critiques, and responsive design system labs.",
         "Guided learners transitioning from graphic design tools into product thinking and web execution."
       ],
       skillsUsed: ["Design Pedagogy", "Figma Auto-Layout", "Adobe CC", "UX Heuristics", "Portfolio Critique"],
-      deliverables: ["500+ Mentored Design Learners", "Structured Cohort Curriculum", "Hands-On Labs"]
+      deliverables: ["2,000+ Mentored Design Learners", "Structured Cohort Curriculum", "Hands-On Labs"]
     },
     highlight: "Verified employment & teaching milestone (IT Consultant, Ducat Pvt. Ltd., Delhi)."
   },
@@ -198,7 +198,7 @@ export default function CareerTimeline({ profile }: CareerTimelineProps) {
           </h2>
           <div className="w-16 h-[2px] bg-gold mt-4 shadow-[0_0_12px_#D4AF37]" />
           <p className="text-[#4B5563] dark:text-slate-300 mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed">
-            From university Silver Medalist engineering roots to mentoring 500+ designers and architecting enterprise AI life platforms.
+            From university Silver Medalist engineering roots to mentoring 2,000+ designers and architecting enterprise AI life platforms.
           </p>
 
           <Link
@@ -215,7 +215,7 @@ export default function CareerTimeline({ profile }: CareerTimelineProps) {
             {[
               { id: "all", label: "All Milestones (7)" },
               { id: "employment", label: "Employment & Consulting" },
-              { id: "teaching", label: "Teaching (500+)" },
+              { id: "teaching", label: "Teaching (2,000+)" },
               { id: "projects", label: "Product & UX Works" },
               { id: "certifications", label: "Technical Certs" },
               { id: "education", label: "University Education" },

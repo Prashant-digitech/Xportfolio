@@ -35,7 +35,7 @@ const ROUTE_SYNONYMS: { href: string; label: string; patterns: string[] }[] = [
   { href: "/about", label: "About Prashant", patterns: ["about", "who is prashant", "bio", "profile"] },
   { href: "/contact", label: "Contact", patterns: ["contact", "hire", "email", "message", "reach out", "connect"] },
   { href: "/recruiter", label: "Recruiter Dossier", patterns: ["recruiter", "hiring", "dossier", "interview"] },
-  { href: "/teaching", label: "Teaching & Mentorship", patterns: ["teaching", "mentor", "mentorship", "students", "500 designers"] },
+  { href: "/teaching", label: "Teaching & Mentorship", patterns: ["teaching", "mentor", "mentorship", "students", "2000 designers", "2000 students"] },
   { href: "/experiments", label: "Design Experiments", patterns: ["experiments", "playground", "lab"] },
   { href: "/resume.pdf", label: "Resume PDF", patterns: ["resume", "cv", "curriculum vitae"] },
 ];

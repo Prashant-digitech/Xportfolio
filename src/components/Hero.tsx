@@ -39,7 +39,7 @@ export default function Hero({ profile }: HeroProps) {
     { value: `${uxProjectsList.length}`, label: "UX Case Studies", icon: <Briefcase className="w-5 h-5 text-gold" /> },
     { value: "10+", label: "Verified Certs", icon: <CheckCircle className="w-5 h-5 text-gold" /> },
     { value: "3+", label: "Years Design Craft", icon: <Award className="w-5 h-5 text-gold" /> },
-    { value: "500+", label: "Designers Mentored", icon: <Users className="w-5 h-5 text-gold" /> },
+    { value: "2,000+", label: "Designers Mentored", icon: <Users className="w-5 h-5 text-gold" /> },
   ];
 
   const nameParts = profile.name.split(" ");
@@ -100,7 +100,7 @@ export default function Hero({ profile }: HeroProps) {
                 UI/UX Projects &bull; Graphic Design &bull; Motion &amp; Visual Storytelling
               </p>
               <p className="text-[#1E293B] dark:text-[#CBD5E1] text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K motion commercials. Combining an engineering foundation (MTech Silver Medalist, VTU) with 3+ years of dedicated UI/UX &amp; visual craft and 500+ mentored designers.
+                Designing high-clarity digital products, brand identity systems, theatrical keyart, and 4K motion commercials. Combining an engineering foundation (MTech Silver Medalist, VTU) with 3+ years of dedicated UI/UX &amp; visual craft and 2,000+ mentored designers.
               </p>
             </motion.div>
 

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "My Journey — Illustrated Career Autobiography | Prashant Sisodhiya",
   description:
-    "Every Chapter Shaped the Craft. Explore the 6-chapter illustrated career autobiography, academic honors, industry experience, 500+ mentored students, and verified credentials of Prashant Sisodhiya.",
+    "Every Chapter Shaped the Craft. Explore the 6-chapter illustrated career autobiography, academic honors, industry experience, 2,000+ mentored students, and verified credentials of Prashant Sisodhiya.",
   alternates: { canonical: "https://xportfolio-sigma.vercel.app/journey" },
   openGraph: {
     title: "My Journey — Illustrated Career Autobiography | Prashant Sisodhiya",

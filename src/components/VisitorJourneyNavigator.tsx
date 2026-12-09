@@ -80,13 +80,13 @@ export const VISITOR_JOURNEYS: Record<Exclude<VisitorJourneyId, "all">, VisitorJ
     id: "student",
     title: "Design Student / Learner",
     roleBadge: "Pedagogy & Design Systems Lens",
-    tagline: "500+ cohort instruction, Figma token workflows, case study anatomy, and career trajectory.",
+    tagline: "2,000+ cohort instruction, Figma token workflows, case study anatomy, and career trajectory.",
     accent: "#10B981",
     icon: GraduationCap,
     milestones: [
       { title: "UX Research & Process", targetId: "/ux#process", desc: "Empathy mapping, user flows, and wireframing best practices" },
       { title: "Design Systems & Tokens", targetId: "/ux#figma-lab", desc: "Mathematical grid alignment, color contrast, and component libraries" },
-      { title: "500+ Student Cohort Pedagogy", targetId: "/about", desc: "Classroom instruction experience at Ducat Vikaspuri" },
+      { title: "2,000+ Student Cohort Pedagogy", targetId: "/about", desc: "Classroom instruction experience at Ducat Vikaspuri" },
       { title: "Skill Map & Knowledge Constellation", targetId: "/about#skills", desc: "Interrelated technical skill vectors and suggested projects" },
       { title: "Canva Design Deck (26 Slides)", targetId: "/experiments#presentation-deck", desc: "Full slide deck breaking down design system ROI" }
     ]

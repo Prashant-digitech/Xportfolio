@@ -551,7 +551,7 @@ export default function HomeDirectoryHub() {
                 Engineering Rigor Meets Creative Craft
               </h2>
               <p className="text-sm text-gray-600 dark:text-[#94A3B8] leading-relaxed">
-                With an MTech in Production Management (University Silver Medalist, VTU), 3+ years of multidisciplinary product &amp; brand design practice, and 500+ design students mentored at Ducat Vikaspuri, Prashant connects user empathy, visual systems, and clean frontend delivery.
+                With an MTech in Production Management (University Silver Medalist, VTU), 3+ years of multidisciplinary product &amp; brand design practice, and 2,000+ design students mentored at Ducat Vikaspuri, Prashant connects user empathy, visual systems, and clean frontend delivery.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -561,7 +561,7 @@ export default function HomeDirectoryHub() {
                 </div>
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] flex items-center gap-2.5">
                   <GraduationCap className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span className="text-xs font-bold">500+ Students Mentored</span>
+                  <span className="text-xs font-bold">2,000+ Students Mentored</span>
                 </div>
                 <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#111827] border border-gray-200 dark:border-[#2A3441] flex items-center gap-2.5">
                   <Cpu className="w-4 h-4 text-amber-400 shrink-0" />

@@ -22,7 +22,7 @@ export default function AboutPage() {
           About, Career Timeline &amp; <span className="text-[#003882] dark:text-[#00E5FF]">Skills</span>
         </h1>
         <p className="text-sm text-gray-600 dark:text-[#94A3B8] mt-2 max-w-2xl">
-          Verified career progression, academic MTech Silver Medal background, 500+ students mentored, interactive 8-group skill map, and industry credentials.
+          Verified career progression, academic MTech Silver Medal background, 2,000+ students mentored, interactive 8-group skill map, and industry credentials.
         </p>
       </header>
       <About profile={profile} />

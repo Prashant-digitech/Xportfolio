@@ -18,7 +18,7 @@ export default function JourneyTeachingSection() {
         <div className="max-w-2xl space-y-2">
           <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#003882] dark:text-[#00E5FF] inline-flex items-center gap-1.5">
             <Users className="w-4 h-4" aria-hidden="true" />
-            <span>Teaching &amp; Mentoring · 500+ Learners Guided</span>
+            <span>Teaching &amp; Mentoring · 2,000+ Learners Guided</span>
           </span>
           <h2
             id="journey-teaching-heading"
@@ -32,7 +32,7 @@ export default function JourneyTeachingSection() {
         </div>
 
         <div className="px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
-          500+ Students Mentored Across Cohorts
+          2,000+ Students Mentored Across Cohorts
         </div>
       </div>
 

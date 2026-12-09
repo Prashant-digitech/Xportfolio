@@ -121,7 +121,7 @@ function buildLocalAnswer(
       query
     )
   ) {
-    return `${profile.name} is an ${profile.title} based in ${profile.location} with ${profile.experience} of experience and ${profile.projects} shipped projects. Holding a B.E. in Mechanical Engineering and an M.Tech. in Production Management (VTU 2nd Rank / Silver Medal), he unites AI-native UX systems, React/Next.js engineering, visual brand direction, and 4K motion VFX — having mentored 500+ learners.`;
+    return `${profile.name} is an ${profile.title} based in ${profile.location} with ${profile.experience} of experience and ${profile.projects} shipped projects. Holding a B.E. in Mechanical Engineering and an M.Tech. in Production Management (VTU 2nd Rank / Silver Medal), he unites AI-native UX systems, React/Next.js engineering, visual brand direction, and 4K motion VFX — having mentored 2,000+ learners.`;
   }
 
   if (matches.length > 0) {
@@ -176,7 +176,7 @@ function buildGroundedSystemPrompt(
   return [
     `You are PS AI Assistant, the futuristic portfolio & project-search assistant for ${profile.name}.`,
     `Verified Profile: ${profile.title} | Location: ${profile.location} | Experience: ${profile.experience} | Shipped: ${profile.projects} | Contact: ${profile.email}, ${profile.phone}.`,
-    `Verified Education & Credentials: B.E. Mechanical Engineering (Gujarat University), M.Tech. Production Management (VTU University 2nd Rank / Silver Medalist), 500+ learners mentored, 17 verified credentials (Google UX, Microsoft Azure AI/AZ-900, EY, Arena Animation, Cisco CCNA).`,
+    `Verified Education & Credentials: B.E. Mechanical Engineering (Gujarat University), M.Tech. Production Management (VTU University 2nd Rank / Silver Medalist), 2,000+ learners mentored, 17 verified credentials (Google UX, Microsoft Azure AI/AZ-900, EY, Arena Animation, Cisco CCNA).`,
     `Verified Technical Stack: HTML, CSS, JavaScript, TypeScript, React JS, Next.js, Tailwind CSS, Bootstrap, PHP, WordPress.`,
     `Verified Design & Motion Tools: Figma, Adobe Photoshop CC, Illustrator CC, After Effects, Premiere Pro, DaVinci Resolve, Canva Pro.`,
     `Top Matched Portfolio Items for this query:\n${catalogContext}`,

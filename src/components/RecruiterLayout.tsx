@@ -385,7 +385,7 @@ VERIFICATION TICKET STATUS:
         {[
           { k: "Experience & Roots", v: "3+ Yrs UX · MTech", sub: "Dedicated Product UX + BE/MTech Silver Medal" },
           { k: "Documented Work", v: `${uxProjectsList.length} UX · 112 Visuals`, sub: "Case boards, identity, posters & 4K reels" },
-          { k: "Design Pedagogy", v: "500+ Alumni Mentored", sub: "Ducat & Arena curriculum instruction" },
+          { k: "Design Pedagogy", v: "2,000+ Alumni Mentored", sub: "Ducat & Arena curriculum instruction" },
           { k: "Engagement Scope", v: "Immediate Availability", sub: "Global Remote / Relocation · Direct Proof" },
         ].map((item) => (
           <div

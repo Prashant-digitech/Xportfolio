@@ -2764,7 +2764,7 @@ export const uxProjectsList: UXProject[] = [
         ],
       },
       research: {
-        summary: "Derived from mentoring 500+ design students navigating portfolio applications and ATS screening.",
+        summary: "Derived from mentoring 2,000+ design students navigating portfolio applications and ATS screening.",
         personas: [
           {
             name: "Active Job Seeker",

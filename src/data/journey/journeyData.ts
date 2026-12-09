@@ -111,7 +111,7 @@ export const JOURNEY_COUNTERS: JourneyCounterStat[] = [
   },
   {
     id: "counter-students",
-    value: 500,
+    value: 2000,
     suffix: "+",
     label: "Students Trained",
     detail: "Design, UI/UX, and Web cohorts mentored across Delhi & Vadodara",
@@ -145,7 +145,7 @@ export const JOURNEY_AT_A_GLANCE = [
   },
   {
     label: "Teaching & Mentorship",
-    value: "500+ Trained",
+    value: "2,000+ Trained",
     detail: "Air Force School, Red & White Multimedia, and Ducat Pvt. Ltd. cohorts",
   },
   {
@@ -208,7 +208,7 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
     subtitle: "Transforming technical precision into classroom mentorship & creative confidence",
     period: "2009 – Present",
     story:
-      "Knowledge becomes more meaningful when it is shared. Teaching gave me the opportunity to transform technical understanding into practical learning, guide students, and help others discover their creative potential—from lecturing in CNC systems and teaching Computer Science at Air Force School Pune to mentoring 500+ learners in UI/UX and Graphic Design.",
+      "Knowledge becomes more meaningful when it is shared. Teaching gave me the opportunity to transform technical understanding into practical learning, guide students, and help others discover their creative potential—from lecturing in CNC systems and teaching Computer Science at Air Force School Pune to mentoring 2,000+ learners in UI/UX and Graphic Design.",
     illustration: "/images/journey/chapter-02-educator.webp",
     mobileIllustration: "/images/journey/chapter-02-educator-mobile.webp",
     particleMapUrl: "/images/journey/chapter-02-educator-particles.json",
@@ -224,10 +224,10 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
       "Lecturer — Sigma Institute (Jan 2009 – Jan 2010): CNC systems & production workflows",
       "PGT Computer — Air Force School, Pune (Aug 2015 – Jul 2017): Computer science curriculum & coordination",
       "IT Faculty — Red & White Multimedia (Jan 2023 – Nov 2023): Appreciation Letter for student training",
-      "IT Consultant & Design Mentor — Ducat Pvt. Ltd., Delhi (Aug 2024 – Present): 500+ students mentored across UI/UX & Graphics",
+      "IT Consultant & Design Mentor — Ducat Pvt. Ltd., Delhi (Aug 2024 – Present): 2,000+ students mentored across UI/UX & Graphics",
     ],
     achievements: [
-      "500+ Students Trained & Mentored",
+      "2,000+ Students Trained & Mentored",
       "Appreciation Letter — Red & White",
       "CCNA R&S & Multi-Cohort Leadership",
     ],
@@ -625,14 +625,14 @@ export const JOURNEY_RECORDS: JourneyTimelineRecord[] = [
     startDate: "Aug 2024",
     endDate: "Present",
     description:
-      "Counselling and live demos for Graphics & UI/UX, consultation on digital marketing graphics, and hands-on training across UI/UX, graphic design, and web development (500+ cumulative students mentored across cohorts).",
+      "Counselling and live demos for Graphics & UI/UX, consultation on digital marketing graphics, and hands-on training across UI/UX, graphic design, and web development (2,000+ cumulative students mentored across cohorts).",
     evidenceSource: "public/resume.pdf, src/components/About.tsx & src/components/CareerTimeline.tsx",
     verificationStatus: "Resume Verified",
     displayOrder: 10,
     highlights: [
       "UI/UX, Figma, Graphic Design & Web Development cohort training",
       "Digital marketing & creative workflow consultation",
-      "500+ students mentored across structured studio cohorts",
+      "2,000+ students mentored across structured studio cohorts",
     ],
   },
 
@@ -1017,8 +1017,8 @@ export const JOURNEY_ROADMAP_PHASES: JourneyRoadmapPhase[] = [
     phase: "Phase 02",
     period: "2009 – Present",
     title: "Educator & Technical Mentor",
-    focus: "Sigma Institute, Air Force School Pune, Red & White Multimedia, and Ducat Pvt. Ltd. (500+ mentored)",
-    disciplines: ["CS Pedagogy", "Design Critique", "500+ Learners"],
+    focus: "Sigma Institute, Air Force School Pune, Red & White Multimedia, and Ducat Pvt. Ltd. (2,000+ mentored)",
+    disciplines: ["CS Pedagogy", "Design Critique", "2,000+ Learners"],
     anchorId: "chapter-02-educator",
   },
   {

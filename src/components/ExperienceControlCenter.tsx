@@ -642,7 +642,7 @@ export default function ExperienceControlCenter({
                     { id: "recruiter", label: "Talent Recruiter", badge: "HIRING FOCUS", desc: "Experience timeline, verified credentials, resume, and enterprise leadership." },
                     { id: "client", label: "Potential Client", badge: "COMMERCIAL FOCUS", desc: "Production POS systems, branding suites, motion commercials, and ROI." },
                     { id: "director", label: "Creative Director", badge: "AESTHETICS FOCUS", desc: "Deep case study storytelling, design systems, and craft heuristics." },
-                    { id: "student", label: "Design Student / Learner", badge: "PEDAGOGY FOCUS", desc: "500+ mentored alumni, UX heuristics, and foundational design principles." },
+                    { id: "student", label: "Design Student / Learner", badge: "PEDAGOGY FOCUS", desc: "2,000+ mentored alumni, UX heuristics, and foundational design principles." },
                   ].map((j) => {
                     const isSelected = currentJourney === j.id;
                     return (
