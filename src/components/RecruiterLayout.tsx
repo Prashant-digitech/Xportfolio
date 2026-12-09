@@ -296,7 +296,7 @@ VERIFICATION TICKET STATUS:
       
       {/* ── 01: STICKY RECRUITER QUICK SCAN BAR (Req 28) ── */}
       <div className="sticky top-16 z-30 mb-8 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-white/95 dark:bg-[#07090E]/95 backdrop-blur-md border-y border-black/10 dark:border-gold/25 shadow-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto gap-4 scrollbar-none">
+        <div className="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar gap-4 pb-1">
           <div className="flex items-center space-x-2 shrink-0">
             <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
             <span className="text-[10px] font-mono font-black uppercase tracking-widest text-[#B8941F] dark:text-gold">

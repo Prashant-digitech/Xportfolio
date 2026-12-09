@@ -116,7 +116,7 @@ export default function CanvaPortfolioDeck() {
       </div>
 
       {/* Category Pills */}
-      <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+      <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar pb-4 mb-8">
         {CANVA_CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.key;
           return (

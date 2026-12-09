@@ -150,7 +150,7 @@ export default function VisitorJourneyNavigator({
   return (
     <>
       {/* ── Journey Guide Dock (Desktop Only — Mobile uses Experience Control Center to avoid overlapping floating buttons) ── */}
-      <aside aria-label="Visitor exploration path" className="hidden md:block fixed bottom-5 left-4 sm:left-6 z-40 font-sans select-none">
+      <aside aria-label="Visitor exploration path" className="hidden md:block fixed bottom-20 left-4 sm:left-6 z-30 font-sans select-none">
         <AnimatePresence>
           {currentJourney !== "all" && activeConfig && (
             <motion.div

@@ -252,7 +252,7 @@ export default function FlyerScrollOverlay({
           </div>
 
           {/* ── Quick Jump Bar (Sticky under header) ────────────────── */}
-          <div className="bg-[#0D121F]/80 border-b border-white/5 px-4 sm:px-8 py-2 flex items-center justify-start gap-2 overflow-x-auto text-xs font-mono no-scrollbar z-10 w-full">
+          <div className="bg-[#0D121F]/80 border-b border-white/5 px-4 sm:px-8 py-2 flex items-center justify-start gap-2 overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar text-xs font-mono z-10 w-full">
             <span className="text-gray-400 uppercase tracking-widest text-[10px] font-bold shrink-0">
               Jump To Flyer:
             </span>

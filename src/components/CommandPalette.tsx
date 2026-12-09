@@ -273,7 +273,7 @@ export default function CommandPalette({
 
           {/* ── Filter Pills & Natural-Language Suggestions ── */}
           <div className="px-5 py-2.5 bg-[#06070A] border-b border-[#2A3441]/50 space-y-2">
-            <div className="flex items-center space-x-2 overflow-x-auto scrollbar-none">
+            <div className="flex items-center space-x-2 overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar pb-1">
               {[
                 { id: "all", label: "All Items" },
                 { id: "product", label: "Product UX" },

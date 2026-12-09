@@ -597,6 +597,22 @@ html.dark .adaptive-card {
   scrollbar-width: none;
 }
 
+/* Subtle Thin Horizontal Scrollbar for Mobile/Desktop Tab Strips */
+.thin-x-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.35) transparent;
+}
+.thin-x-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+.thin-x-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-x-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.35);
+  border-radius: 9999px;
+}
+
 /* Slide in animation */
 @keyframes slide-in-right {
   from { transform: translateX(100%); }

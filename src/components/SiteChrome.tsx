@@ -16,6 +16,7 @@ const CinematicPreloader = dynamic(() => import("@/components/motion/CinematicPr
 const BackgroundParticles = dynamic(() => import("@/components/BackgroundParticles"), { ssr: false });
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 const FloatingAssistant = dynamic(() => import("@/components/FloatingAssistant"), { ssr: false });
+const VoiceAssistantDock = dynamic(() => import("@/components/VoiceAssistantDock"), { ssr: false });
 const SmartUploadModal = dynamic(() => import("@/components/SmartUploadModal"), { ssr: false });
 const CommandPalette = dynamic(() => import("@/components/CommandPalette"), { ssr: false });
 const VisitorJourneyNavigator = dynamic(() => import("@/components/VisitorJourneyNavigator"), { ssr: false });
@@ -99,6 +100,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           recruiterMode={recruiterMode}
           onToggleRecruiterMode={toggleRecruiterMode}
         />
+
+        <VoiceAssistantDock />
 
         {uploadModalOpen && (
           <SmartUploadModal

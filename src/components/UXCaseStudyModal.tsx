@@ -373,7 +373,7 @@ export default function UXCaseStudyModal({
         <nav 
           aria-label="Case Study Section Navigation"
           role="tablist"
-          className="flex-shrink-0 px-4 sm:px-8 py-2.5 bg-[#0A0E1C] border-b border-white/5 overflow-x-auto no-scrollbar flex items-center space-x-2"
+          className="flex-shrink-0 px-4 sm:px-8 py-2.5 bg-[#0A0E1C] border-b border-white/5 overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar flex items-center space-x-2"
         >
           {tabs.map((tab) => (
             <button

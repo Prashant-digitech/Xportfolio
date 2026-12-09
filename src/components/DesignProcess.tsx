@@ -330,7 +330,7 @@ export default function DesignProcess() {
         </div>
 
         {/* Horizontal journey timeline steps */}
-        <div className="w-full overflow-x-auto no-scrollbar pb-4 mb-8">
+        <div className="w-full overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar pb-4 mb-8">
           <div className="flex items-center justify-start lg:justify-center gap-3 min-w-max px-2">
             {steps.map((s, idx) => {
               const isSelected = activeStep === idx;

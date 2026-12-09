@@ -246,7 +246,7 @@ export default function ExperienceControlCenter({
           </div>
 
           {/* Tab Navigation Strip */}
-          <div className="flex items-center space-x-1 px-4 sm:px-6 pt-3 pb-2 border-b border-[#2A3441]/60 bg-[#070B14] overflow-x-auto no-scrollbar shrink-0">
+          <div className="flex items-center space-x-1 px-4 sm:px-6 pt-3 pb-2 border-b border-[#2A3441]/60 bg-[#070B14] overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar shrink-0">
             {tabs.map((t) => {
               const IconComp = t.icon;
               const isActive = activeTab === t.id;

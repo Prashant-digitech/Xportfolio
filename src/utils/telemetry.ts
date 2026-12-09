@@ -8,7 +8,8 @@ export type TelemetryEventType =
   | "contact_cta"
   | "resume_download"
   | "finder_select"
-  | "process_stage";
+  | "process_stage"
+  | "voice_assistant_query";
 
 export interface TelemetryEventRecord {
   id: string;

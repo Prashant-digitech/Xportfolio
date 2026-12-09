@@ -379,7 +379,7 @@ export default function CreativeProcessExplorer() {
         <div
           role="tablist"
           aria-label="Creative Process Chapters"
-          className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar"
+          className="flex items-center gap-2 overflow-x-auto touch-pan-x overscroll-x-contain thin-x-scrollbar pb-2"
         >
           {stages.map((stage, idx) => {
             const Icon = stage.icon;

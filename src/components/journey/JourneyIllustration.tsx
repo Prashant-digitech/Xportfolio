@@ -75,7 +75,7 @@ export default function JourneyIllustration({
 
       {themeLine && (
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#06070A]/80 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold uppercase tracking-wider text-[#F8FAFC]">
-          <span className="truncate">{themeLine}</span>
+          <span className="line-clamp-2 sm:truncate leading-snug">{themeLine}</span>
           <span className="shrink-0" style={{ color: accentColor }}>
             16:9 // 3D
           </span>
